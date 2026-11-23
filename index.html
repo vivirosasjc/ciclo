@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Ciclo</title>
+<meta name="theme-color" content="#b04a62">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meu Ciclo">
+<style>
+:root{
+  --bg:#fbf6f4; --card:#fff; --ink:#2e2226; --muted:#7d6b70; --line:#eadfdc;
+  --rose:#b04a62; --rose-soft:#f6e3e7; --lav:#7a5ea8; --lav-soft:#ece6f5;
+  --teal:#2f7d78; --teal-soft:#e0f0ee; --amber:#b9772a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--rose);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
+header small{opacity:.85;font-size:13px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 110px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;padding:9px 2px 8px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--rose);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.big{font-size:44px;font-weight:700;color:var(--rose);line-height:1}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;background:var(--rose-soft);color:var(--rose)}
+.pill.lav{background:var(--lav-soft);color:var(--lav)}
+.pill.teal{background:var(--teal-soft);color:var(--teal)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;background:var(--rose);color:#fff}
+.btn.sec{background:var(--rose-soft);color:var(--rose)}
+.btn.lav{background:var(--lav);color:#fff}
+.btn.ghost{background:none;color:var(--muted);border:1px solid var(--line)}
+.btn.danger{background:#fbe4e4;color:#a33}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+input[type=date],input[type=number],input[type=time],input[type=text],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.lav.on{background:var(--lav);border-color:var(--lav)}
+.chip.teal.on{background:var(--teal);border-color:var(--teal)}
+.chip .x{margin-left:6px;opacity:.6}
+.check{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--rose-soft);margin-top:12px;cursor:pointer;font-weight:600;color:var(--rose)}
+.check input{width:20px;height:20px;accent-color:var(--rose)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted)}
+.list .it{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.list .it:first-child{border-top:0}
+.days{margin-top:8px;font-size:14px}
+.days .d{padding:8px 10px;border-radius:10px;background:var(--bg);margin-top:6px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.chartwrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hide{display:none!important}
+#report{display:none}
+@media print{
+  body{background:#fff}
+  header,nav,main,.toast{display:none!important}
+  #report{display:block;padding:0;font-size:12px;color:#000}
+  #report h1{font-size:18px;margin:0 0 4px}
+  #report h3{font-size:14px;margin:18px 0 6px;break-after:avoid}
+  #report table{width:100%;border-collapse:collapse;margin:6px 0}
+  #report th,#report td{border:1px solid #ccc;padding:3px 5px;text-align:left;vertical-align:top}
+  #report th{background:#f3eef0}
+  #report .cyc{break-inside:avoid-page}
+  #report svg{max-width:100%;height:auto}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Meu Ciclo</h1>
+  <small id="hdrSub"></small>
+</header>
+
+<main>
+  <!-- HOJE -->
+  <section id="v-hoje"></section>
+
+  <!-- REGISTRAR -->
+  <section id="v-reg" class="hide">
+    <div class="card">
+      <label class="f" style="margin-top:0">Data</label>
+      <input type="date" id="rData">
+      <div class="muted" id="rInfo" style="margin-top:6px"></div>
+      <label class="check"><input type="checkbox" id="rDia1"> Dia 1 do ciclo (menstruação começou)</label>
+
+      <label class="f">Fluxo menstrual</label>
+      <div class="chips" id="rFluxo"></div>
+
+      <label class="f">Sintomas</label>
+      <div class="chips" id="rSint"></div>
+
+      <label class="f">Muco cervical</label>
+      <div class="chips" id="rMuco"></div>
+
+      <label class="f">Temperatura basal (°C)</label>
+      <div class="two">
+        <input type="number" id="rTemp" step="0.01" min="34" max="40" inputmode="decimal" placeholder="ex.: 36,45">
+        <input type="time" id="rHora" title="Hora da medição">
+      </div>
+
+      <label class="f">Remédios tomados</label>
+      <div class="chips" id="rRem"></div>
+
+      <label class="f">Observações</label>
+      <textarea id="rNota" placeholder="Algo que queira lembrar ou contar para a médica"></textarea>
+
+      <div class="row" style="margin-top:16px">
+        <button class="btn" style="flex:1" onclick="salvarRegistro()">Salvar</button>
+        <button class="btn danger" id="rDel" onclick="apagarRegistro()">Apagar dia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRÁFICO -->
+  <section id="v-graf" class="hide">
+    <div class="card">
+      <h2>Temperatura basal</h2>
+      <select id="gCiclo" onchange="renderGrafico()"></select>
+      <div class="chartwrap" id="gChart" style="margin-top:12px"></div>
+      <div class="legend">
+        <span><i style="background:var(--rose-soft)"></i>Menstruação</span>
+        <span><i style="background:var(--lav-soft)"></i><span id="gLegMed">Utrogestan</span></span>
+        <span><i style="background:var(--amber);border-radius:50%"></i>Pico</span>
+      </div>
+      <div class="muted" id="gInfo" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section id="v-hist" class="hide"></section>
+
+  <!-- MAIS -->
+  <section id="v-mais" class="hide">
+    <div class="card">
+      <h2>Relatório para a médica</h2>
+      <div class="muted">Gera uma página pronta para imprimir ou salvar em PDF, com a duração dos ciclos, gráficos de temperatura e todos os registros do período.</div>
+      <label class="f">Período</label>
+      <select id="repQtd">
+        <option value="3">Últimos 3 ciclos</option>
+        <option value="6" selected>Últimos 6 ciclos</option>
+        <option value="12">Últimos 12 ciclos</option>
+        <option value="0">Todos os ciclos</option>
+      </select>
+      <button class="btn full" style="margin-top:12px" onclick="gerarRelatorio()">Gerar relatório / PDF</button>
+    </div>
+
+    <div class="card">
+      <h2>Seu nome (aparece no relatório)</h2>
+      <input type="text" id="cNome" placeholder="Nome" onchange="S.cfg.nome=this.value.trim();save()">
+    </div>
+
+    <div class="card">
+      <h2>Plano do remédio</h2>
+      <div class="muted">O app calcula em cada ciclo quando começar e quando parar.</div>
+      <label class="f">Remédio</label>
+      <select id="cMed" onchange="S.cfg.med=this.value;save();toast('Plano atualizado')"></select>
+      <div class="two">
+        <div><label class="f">Começa no dia do ciclo</label><input type="number" id="cIni" min="1" max="60" onchange="S.cfg.medInicio=Math.max(1,+this.value||1);save()"></div>
+        <div><label class="f">Por quantos dias</label><input type="number" id="cDias" min="1" max="60" onchange="S.cfg.medDias=Math.max(1,+this.value||1);save()"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lista de sintomas</h2>
+      <div class="chips" id="cSint"></div>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
+        <input type="text" id="cSintNovo" placeholder="Novo sintoma">
+        <button class="btn sec" onclick="addLista('sintomas','cSintNovo')">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lista de remédios</h2>
+      <div class="chips" id="cRem"></div>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
+        <input type="text" id="cRemNovo" placeholder="ex.: Ácido fólico 400mcg">
+        <button class="btn sec" onclick="addLista('remedios','cRemNovo')">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <div class="muted">Seus dados ficam só neste aparelho. Faça um backup de vez em quando (ou para passar para outro celular).</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sec" onclick="exportar()">Baixar backup</button>
+        <button class="btn ghost" onclick="document.getElementById('imp').click()">Restaurar backup</button>
+        <input type="file" id="imp" accept=".json,application/json" class="hide" onchange="importar(this)">
+      </div>
+      <div class="muted" id="ultBackup" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <button class="btn danger full" onclick="apagarTudo()">Apagar todos os dados</button>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-v="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="3" r="1.5" fill="currentColor"/></svg>Hoje</button>
+  <button data-v="reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
+  <button data-v="graf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 3 8-8"/><path d="M3 21h18"/></svg>Gráfico</button>
+  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Histórico</button>
+  <button data-v="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button>
+</nav>
+
+<div id="report"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DADOS ================== */
+const KEY = 'meuciclo-v1';
+const FLUXO = ['Escape', 'Leve', 'Moderado', 'Intenso'];
+const MUCO = ['Seco / ausente', 'Pegajoso', 'Cremoso', 'Aquoso', 'Clara de ovo'];
+const DEF = {
+  starts: [],         // datas do dia 1 de cada ciclo (AAAA-MM-DD)
+  days: {},           // registros por data
+  cfg: {
+    nome: '',
+    med: 'Utrogestan', medInicio: 18, medDias: 10,
+    sintomas: ['Cólica', 'Dor de cabeça', 'Inchaço', 'Seios sensíveis', 'Náusea', 'Dor lombar', 'Cansaço', 'Irritabilidade', 'Acne', 'Enxaqueca'],
+    remedios: ['Utrogestan'],
+    ultimoBackup: null
+  }
+};
+let S = load();
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d) return { starts: d.starts || [], days: d.days || {}, cfg: Object.assign(JSON.parse(JSON.stringify(DEF.cfg)), d.cfg || {}) };
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEF));
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+/* ================== DATAS ================== */
+const pad = n => String(n).padStart(2, '0');
+const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const utc = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);          // b - a em dias
+const addD = (s, n) => { const t = new Date(utc(s) + n * 864e5); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); };
+const br = s => s.split('-').reverse().join('/');
+const brc = s => { const p = s.split('-'); return p[2] + '/' + p[1]; };
+const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const sem = s => SEM[new Date(utc(s)).getUTCDay()];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n, c = 2) => Number(n).toFixed(c).replace('.', ',');
+
+/* ================== CICLOS ================== */
+function ciclos() {
+  const s = [...new Set(S.starts)].sort();
+  return s.map((st, i) => {
+    const nx = s[i + 1];
+    return { n: i + 1, start: st, end: nx ? addD(nx, -1) : null, len: nx ? diff(st, nx) : null };
+  });
+}
+function cicloDe(data) {
+  const cs = ciclos();
+  for (let i = cs.length - 1; i >= 0; i--) if (cs[i].start <= data) return cs[i];
+  return null;
+}
+function media() {
+  const l = ciclos().filter(c => c.len).slice(-6).map(c => c.len);
+  return l.length ? { val: Math.round(l.reduce((a, b) => a + b) / l.length), n: l.length, min: Math.min(...l), max: Math.max(...l) } : null;
+}
+function janelaMed(c) {
+  const ini = addD(c.start, S.cfg.medInicio - 1);
+  return { ini, fim: addD(ini, S.cfg.medDias - 1) };
+}
+const tomou = (data) => (S.days[data]?.remedios || []).includes(S.cfg.med);
+function diasDoCiclo(c) {
+  const fim = c.end || (hoje() > c.start ? hoje() : c.start);
+  const out = [];
+  for (let d = c.start; d <= fim; d = addD(d, 1)) out.push(d);
+  // inclui registros futuros do ciclo em andamento, se houver
+  if (!c.end) Object.keys(S.days).filter(k => k > fim).sort().forEach(k => out.push(k));
+  return out;
+}
+const temRegistro = r => r && (r.fluxo || r.muco || r.temp || r.nota || (r.sintomas || []).length || (r.remedios || []).length);
+
+/* ================== NAVEGAÇÃO ================== */
+let viewAtual = 'hoje';
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
+function ir(v, opt) {
+  viewAtual = v;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  ['hoje', 'reg', 'graf', 'hist', 'mais'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
+  window.scrollTo(0, 0);
+  if (v === 'hoje') renderHoje();
+  if (v === 'reg') abrirRegistro(opt?.vazio ? '' : (opt?.data || hoje()), opt);
+  if (v === 'graf') prepGrafico(opt?.ciclo);
+  if (v === 'hist') renderHist();
+  if (v === 'mais') renderMais();
+  renderHeader();
+}
+function renderHeader() {
+  const c = cicloDe(hoje());
+  document.getElementById('hdrSub').textContent = c ? `Dia ${diff(c.start, hoje()) + 1} do ciclo · ${br(hoje())}` : 'Comece marcando o dia 1';
+}
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
+
+/* ================== HOJE ================== */
+function renderHoje() {
+  const el = document.getElementById('v-hoje');
+  const t = hoje();
+  const c = cicloDe(t);
+  if (!c) {
+    el.innerHTML = `<div class="card"><h2>Bem-vinda</h2>
+      <p>Para começar, registre o <b>dia 1</b> do seu ciclo atual (o primeiro dia da menstruação). Se quiser, registre também os dias 1 dos ciclos anteriores que você lembrar — assim o app já calcula a duração média.</p>
+      <button class="btn full" onclick="ir('reg',{vazio:true})">Marcar dia 1</button></div>`;
+    return;
+  }
+  const dia = diff(c.start, t) + 1;
+  const m = media();
+  const j = janelaMed(c);
+  const med = esc(S.cfg.med);
+  let medHtml;
+  if (t < j.ini) {
+    const falta = diff(t, j.ini);
+    medHtml = `<div>Começa em <b>${brc(j.ini)}</b> (${sem(j.ini)}, dia ${S.cfg.medInicio} do ciclo)</div>
+      <div class="muted">${falta === 1 ? 'Amanhã!' : 'Faltam ' + falta + ' dias'} · último dia ${brc(j.fim)}</div>`;
+  } else if (t <= j.fim) {
+    const k = diff(j.ini, t) + 1;
+    const ok = tomou(t);
+    medHtml = `<div><b>Dia ${k} de ${S.cfg.medDias}</b> · termina em ${brc(j.fim)} (${sem(j.fim)})</div>
+      <button class="btn ${ok ? 'sec' : 'lav'} full" style="margin-top:10px" onclick="toggleMedHoje()">${ok ? '✓ Tomei hoje' : 'Marcar que tomei hoje'}</button>`;
+  } else {
+    let tomados = 0; for (let d = j.ini; d <= j.fim; d = addD(d, 1)) if (tomou(d)) tomados++;
+    medHtml = `<div>Terminou em <b>${brc(j.fim)}</b></div><div class="muted">Registrado em ${tomados} de ${S.cfg.medDias} dias</div>`;
+  }
+  let prevHtml = '';
+  if (m) {
+    const prox = addD(c.start, m.val);
+    const fp = diff(t, prox);
+    prevHtml = `<div class="card"><h2>Próximo ciclo</h2>
+      <div>Previsão do próximo dia 1: <b>${brc(prox)}</b> (${sem(prox)})</div>
+      <div class="muted">${fp > 0 ? 'Em ' + fp + ' dias' : fp === 0 ? 'Hoje' : 'Previsão passou há ' + (-fp) + ' dias'} · estimativa pela média dos últimos ${m.n} ciclo${m.n > 1 ? 's' : ''}</div></div>`;
+  }
+  const ult = ciclos().filter(x => x.len).slice(-1)[0];
+  const r = S.days[t];
+  let resumo = '<span class="muted">Nada registrado hoje ainda.</span>';
+  if (temRegistro(r)) resumo = resumoDia(r);
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="row between">
+        <div><div class="big">Dia ${dia}</div><div class="muted" style="margin-top:6px">do ciclo · começou em ${br(c.start)}</div></div>
+        ${dia > 1 ? `<button class="btn sec" onclick="marcarDia1Hoje()">Menstruou<br>hoje</button>` : ''}
+      </div>
+    </div>
+    <div class="card" style="border-color:#d9cdea"><h2 style="color:var(--lav)">${med}</h2>${medHtml}</div>
+    ${prevHtml}
+    <div class="card"><h2>Duração dos ciclos</h2>
+      <div class="two">
+        <div class="stat"><b>${ult ? ult.len + ' dias' : '—'}</b><span>último ciclo</span></div>
+        <div class="stat"><b>${m ? m.val + ' dias' : '—'}</b><span>${m ? `média (${m.min}–${m.max})` : 'média'}</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+      <div style="margin-top:10px">${resumo}</div></div>`;
+}
+function resumoDia(r) {
+  const p = [];
+  if (r.fluxo) p.push(`<span class="pill">Fluxo ${esc(r.fluxo.toLowerCase())}</span>`);
+  (r.sintomas || []).forEach(s => p.push(`<span class="pill">${esc(s)}</span>`));
+  if (r.muco) p.push(`<span class="pill teal">Muco: ${esc(r.muco.toLowerCase())}</span>`);
+  if (r.temp) p.push(`<span class="pill teal">${num(r.temp)} °C${r.hora ? ' · ' + esc(r.hora) : ''}</span>`);
+  (r.remedios || []).forEach(s => p.push(`<span class="pill lav">${esc(s)}</span>`));
+  let h = `<div class="chips">${p.join('')}</div>`;
+  if (r.nota) h += `<div class="muted" style="margin-top:6px">${esc(r.nota)}</div>`;
+  return h;
+}
+function toggleMedHoje() {
+  const t = hoje();
+  const r = S.days[t] || (S.days[t] = {});
+  r.remedios = r.remedios || [];
+  const i = r.remedios.indexOf(S.cfg.med);
+  if (i >= 0) r.remedios.splice(i, 1); else r.remedios.push(S.cfg.med);
+  limpar(t); save(); renderHoje();
+  toast(i >= 0 ? 'Desmarcado' : 'Registrado ✓');
+}
+function marcarDia1Hoje() {
+  if (!confirm('Marcar hoje (' + br(hoje()) + ') como dia 1 de um novo ciclo?')) return;
+  const t = hoje();
+  if (!S.starts.includes(t)) S.starts.push(t);
+  save();
+  ir('reg', { data: t });
+  toast('Novo ciclo iniciado');
+}
+
+/* ================== REGISTRAR ================== */
+let F = {};
+function abrirRegistro(data, opt) {
+  if (!data) {   // "dia 1 antigo": usuária escolhe a data
+    F = { data: '', fluxo: '', sintomas: [], muco: '', remedios: [] };
+    ['rData', 'rTemp', 'rHora', 'rNota'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('rDia1').checked = true;
+    document.getElementById('rDel').classList.add('hide');
+    document.getElementById('rInfo').textContent = 'Escolha a data do dia 1 acima.';
+    desenharChips();
+    return;
+  }
+  const r = S.days[data] || {};
+  F = {
+    data,
+    fluxo: r.fluxo || '',
+    sintomas: [...(r.sintomas || [])],
+    muco: r.muco || '',
+    remedios: [...(r.remedios || [])]
+  };
+  document.getElementById('rData').value = data;
+  document.getElementById('rDia1').checked = S.starts.includes(data) || !!opt?.dia1;
+  document.getElementById('rTemp').value = r.temp ?? '';
+  document.getElementById('rHora').value = r.hora || '';
+  document.getElementById('rNota').value = r.nota || '';
+  document.getElementById('rDel').classList.toggle('hide', !temRegistro(r) && !S.starts.includes(data));
+  infoData();
+  desenharChips();
+}
+document.getElementById('rData').onchange = e => {
+  const v = e.target.value; if (!v) return;
+  const manter = document.getElementById('rDia1').checked && !F.data;   // vindo de "dia 1 antigo"
+  abrirRegistro(v, { dia1: manter });
+};
+function infoData() {
+  const c = cicloDe(F.data);
+  let t = sem(F.data) + ', ' + br(F.data);
+  if (c) {
+    t += ` · dia ${diff(c.start, F.data) + 1} do ciclo`;
+    const j = janelaMed(c);
+    if (F.data >= j.ini && F.data <= j.fim) t += ` · ${S.cfg.med} (dia ${diff(j.ini, F.data) + 1}/${S.cfg.medDias})`;
+  }
+  document.getElementById('rInfo').textContent = t;
+}
+function chipsHtml(opts, sel, cls, key, multi) {
+  return opts.map(o => {
+    const on = multi ? sel.includes(o) : sel === o;
+    return `<button type="button" class="chip ${cls} ${on ? 'on' : ''}" onclick="tg('${key}', ${JSON.stringify(o).replace(/"/g, '&quot;')}, ${multi})">${esc(o)}</button>`;
+  }).join('');
+}
+function desenharChips() {
+  document.getElementById('rFluxo').innerHTML = chipsHtml(FLUXO, F.fluxo, '', 'fluxo', false);
+  const sint = [...new Set([...S.cfg.sintomas, ...F.sintomas])];
+  document.getElementById('rSint').innerHTML = chipsHtml(sint, F.sintomas, '', 'sintomas', true);
+  document.getElementById('rMuco').innerHTML = chipsHtml(MUCO, F.muco, 'teal', 'muco', false);
+  const rem = [...new Set([...S.cfg.remedios, ...F.remedios])];
+  document.getElementById('rRem').innerHTML = chipsHtml(rem, F.remedios, 'lav', 'remedios', true);
+}
+function tg(key, val, multi) {
+  if (multi) { const i = F[key].indexOf(val); i >= 0 ? F[key].splice(i, 1) : F[key].push(val); }
+  else F[key] = F[key] === val ? '' : val;
+  desenharChips();
+}
+function salvarRegistro() {
+  const d = F.data;
+  if (!d) { alert('Escolha a data.'); return; }
+  const tempRaw = document.getElementById('rTemp').value.replace(',', '.');
+  const temp = tempRaw ? parseFloat(tempRaw) : null;
+  if (temp !== null && (isNaN(temp) || temp < 34 || temp > 40)) { alert('Confira a temperatura (ex.: 36,45).'); return; }
+  S.days[d] = {
+    fluxo: F.fluxo, sintomas: F.sintomas, muco: F.muco,
+    temp, hora: document.getElementById('rHora').value,
+    remedios: F.remedios, nota: document.getElementById('rNota').value.trim()
+  };
+  const dia1 = document.getElementById('rDia1').checked;
+  if (dia1 && !S.starts.includes(d)) S.starts.push(d);
+  if (!dia1) S.starts = S.starts.filter(x => x !== d);
+  limpar(d); save();
+  toast('Salvo ✓');
+  ir('hoje');
+}
+function apagarRegistro() {
+  if (!confirm('Apagar os registros de ' + br(F.data) + '?' + (S.starts.includes(F.data) ? '\nEste dia também deixa de ser dia 1 de ciclo.' : ''))) return;
+  delete S.days[F.data];
+  S.starts = S.starts.filter(x => x !== F.data);
+  save(); toast('Apagado'); ir('hoje');
+}
+function limpar(d) {
+  const r = S.days[d];
+  if (r) { if (!r.temp) { delete r.temp; delete r.hora; } if (!temRegistro(r)) delete S.days[d]; }
+}
+
+/* ================== GRÁFICO ================== */
+function prepGrafico(ciclo) {
+  const sel = document.getElementById('gCiclo');
+  const cs = ciclos().reverse();
+  document.getElementById('gLegMed').textContent = S.cfg.med;
+  if (!cs.length) { sel.innerHTML = ''; document.getElementById('gChart').innerHTML = '<div class="muted">Marque o dia 1 de um ciclo para ver o gráfico.</div>'; document.getElementById('gInfo').textContent = ''; return; }
+  sel.innerHTML = cs.map(c => `<option value="${c.start}">Ciclo de ${br(c.start)}${c.len ? ' · ' + c.len + ' dias' : ' · atual'}</option>`).join('');
+  if (ciclo) sel.value = ciclo;
+  renderGrafico();
+}
+function renderGrafico() {
+  const st = document.getElementById('gCiclo').value;
+  const c = ciclos().find(x => x.start === st);
+  const g = grafico(c, 400, 260);
+  document.getElementById('gChart').innerHTML = g.svg;
+  document.getElementById('gInfo').innerHTML = g.info;
+}
+function pontosTemp(c) {
+  return diasDoCiclo(c).filter(d => S.days[d]?.temp).map(d => ({ d, x: diff(c.start, d) + 1, y: S.days[d].temp }));
+}
+function grafico(c, W, H) {
+  const pts = pontosTemp(c);
+  if (pts.length < 2) return { svg: `<div class="muted" style="padding:20px 0;text-align:center">${pts.length ? 'Só 1 temperatura registrada neste ciclo.' : 'Nenhuma temperatura registrada neste ciclo.'}<br>Com 2 ou mais registros o gráfico aparece aqui.</div>`, info: '' };
+  const atual = c.len || (diff(c.start, hoje()) + 1);
+  const xMax = Math.max(atual, ...pts.map(p => p.x), c.len ? 0 : 28);
+  let yMin = Math.min(...pts.map(p => p.y)), yMax = Math.max(...pts.map(p => p.y));
+  yMin = Math.floor((yMin - 0.1) * 10) / 10; yMax = Math.ceil((yMax + 0.1) * 10) / 10;
+  if (yMax - yMin < 0.6) { const m = (yMax + yMin) / 2; yMin = Math.floor((m - 0.3) * 10) / 10; yMax = Math.ceil((m + 0.3) * 10) / 10; }
+  const L = 36, R = 10, T = 26, B = 32, w = W - L - R, h = H - T - B;
+  const X = x => L + (x - 0.5) / xMax * w;
+  const Y = y => T + (yMax - y) / (yMax - yMin) * h;
+  const colW = w / xMax;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">`;
+  // faixas: menstruação e remédio
+  for (let x = 1; x <= xMax; x++) {
+    const d = addD(c.start, x - 1);
+    const r = S.days[d];
+    if (r?.fluxo && r.fluxo !== 'Escape') s += `<rect x="${L + (x - 1) * colW}" y="${T}" width="${colW + 0.6}" height="${h}" fill="#f6e3e7"/>`;
+  }
+  const j = janelaMed(c);
+  const mi = diff(c.start, j.ini) + 1, mf = diff(c.start, j.fim) + 1;
+  if (mi <= xMax) {
+    const a = L + (mi - 1) * colW, b = L + Math.min(mf, xMax) * colW;
+    s += `<rect x="${a}" y="${T}" width="${b - a}" height="${h}" fill="#ece6f5" opacity=".85"/>`;
+    s += `<text x="${a + 3}" y="${T - 8}" fill="#7a5ea8" font-size="10">${esc(S.cfg.med)} (dia ${mi}–${mf})</text>`;
+  }
+  // grade horizontal
+  const passo = (yMax - yMin) > 1.2 ? 0.2 : 0.1;
+  for (let v = yMin; v <= yMax + 1e-9; v += passo) {
+    const vv = Math.round(v * 10) / 10;
+    s += `<line x1="${L}" x2="${L + w}" y1="${Y(vv)}" y2="${Y(vv)}" stroke="#eadfdc" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${Y(vv) + 3.5}" text-anchor="end" fill="#7d6b70">${num(vv, 1)}</text>`;
+  }
+  // eixo x
+  const pX = xMax > 40 ? 5 : xMax > 24 ? 3 : 2;
+  for (let x = 1; x <= xMax; x++) {
+    if (x === 1 || x % pX === 0) s += `<text x="${X(x)}" y="${T + h + 15}" text-anchor="middle" fill="#7d6b70">${x}</text>`;
+  }
+  s += `<text x="${L + w / 2}" y="${H - 3}" text-anchor="middle" fill="#7d6b70">dia do ciclo</text>`;
+  s += `<line x1="${L}" x2="${L + w}" y1="${T + h}" y2="${T + h}" stroke="#cdbfbb"/>`;
+  // linha de temperatura
+  s += `<polyline fill="none" stroke="#2f7d78" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => X(p.x) + ',' + Y(p.y)).join(' ')}"/>`;
+  // pico
+  const pico = pts.reduce((a, b) => b.y > a.y ? b : a);
+  pts.forEach(p => {
+    const isP = p === pico;
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${isP ? 6 : 3.5}" fill="${isP ? '#b9772a' : '#2f7d78'}" stroke="#fff" stroke-width="1.5"><title>Dia ${p.x} · ${brc(p.d)} · ${num(p.y)} °C</title></circle>`;
+  });
+  const lx = Math.min(Math.max(X(pico.x), L + 40), L + w - 40);
+  s += `<text x="${lx}" y="${Y(pico.y) - 11}" text-anchor="middle" fill="#b9772a" font-weight="700">${num(pico.y)}°</text>`;
+  s += `</svg>`;
+  const media = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+  const info = `<b>Pico:</b> ${num(pico.y)} °C no dia ${pico.x} do ciclo (${brc(pico.d)}) · ${pts.length} medições · média ${num(media)} °C`;
+  return { svg: s, info };
+}
+
+/* ================== HISTÓRICO ================== */
+let abertos = new Set();
+function renderHist() {
+  const el = document.getElementById('v-hist');
+  const cs = ciclos().reverse();
+  const m = media();
+  let h = `<div class="card"><div class="row between"><h2 style="margin:0">Ciclos</h2><button class="btn sec" onclick="ir('reg',{vazio:true})">+ Dia 1 antigo</button></div>`;
+  if (m) h += `<div class="muted" style="margin-top:6px">Média: ${m.val} dias (variação ${m.min}–${m.max}) nos últimos ${m.n}</div>`;
+  if (!cs.length) h += `<div class="muted" style="margin-top:10px">Nenhum ciclo registrado ainda.</div>`;
+  h += `<div class="list" style="margin-top:6px">`;
+  cs.forEach(c => {
+    const dias = diasDoCiclo(c).filter(d => temRegistro(S.days[d]));
+    const temps = dias.filter(d => S.days[d].temp).length;
+    const dur = c.len ? `<b>${c.len} dias</b>` : `<span class="pill">em andamento · dia ${diff(c.start, hoje()) + 1}</span>`;
+    const ab = abertos.has(c.start);
+    h += `<div class="it" onclick="abrirCiclo('${c.start}')">
+      <div class="row between"><div><b>${br(c.start)}</b>${c.end ? ' → ' + br(c.end) : ''}</div><div>${dur}</div></div>
+      <div class="muted">${dias.length} dia${dias.length !== 1 ? 's' : ''} com registro · ${temps} temperatura${temps !== 1 ? 's' : ''}</div>
+      ${ab ? `<div class="days" onclick="event.stopPropagation()">
+        ${temps >= 2 ? `<button class="btn sec full" style="margin:6px 0" onclick="ir('graf',{ciclo:'${c.start}'})">Ver gráfico de temperatura</button>` : ''}
+        ${dias.map(d => `<div class="d" onclick="ir('reg',{data:'${d}'})"><div class="row between"><b>Dia ${diff(c.start, d) + 1}</b><span class="muted">${sem(d)} ${brc(d)}</span></div>${resumoDia(S.days[d])}</div>`).join('') || '<div class="muted">Sem registros neste ciclo.</div>'}
+      </div>` : ''}
+    </div>`;
+  });
+  h += `</div></div>`;
+  el.innerHTML = h;
+}
+function abrirCiclo(s) { abertos.has(s) ? abertos.delete(s) : abertos.add(s); renderHist(); }
+
+/* ================== MAIS / AJUSTES ================== */
+function renderMais() {
+  document.getElementById('cNome').value = S.cfg.nome || '';
+  document.getElementById('cMed').innerHTML = S.cfg.remedios.map(r => `<option ${r === S.cfg.med ? 'selected' : ''}>${esc(r)}</option>`).join('');
+  document.getElementById('cIni').value = S.cfg.medInicio;
+  document.getElementById('cDias').value = S.cfg.medDias;
+  listaChips('sintomas', 'cSint');
+  listaChips('remedios', 'cRem');
+  document.getElementById('ultBackup').textContent = S.cfg.ultimoBackup ? 'Último backup: ' + br(S.cfg.ultimoBackup) : 'Nenhum backup feito ainda.';
+}
+function listaChips(k, id) {
+  document.getElementById(id).innerHTML = S.cfg[k].map((s, i) => `<button class="chip" onclick="remLista('${k}',${i})">${esc(s)}<span class="x">✕</span></button>`).join('');
+}
+function addLista(k, id) {
+  const inp = document.getElementById(id); const v = inp.value.trim();
+  if (!v) return;
+  if (!S.cfg[k].includes(v)) S.cfg[k].push(v);
+  inp.value = ''; save(); renderMais();
+}
+function remLista(k, i) {
+  const v = S.cfg[k][i];
+  if (k === 'remedios' && v === S.cfg.med) { alert('Este é o remédio do plano. Escolha outro no "Plano do remédio" antes de remover.'); return; }
+  if (!confirm('Remover "' + v + '" da lista? (Os registros antigos continuam.)')) return;
+  S.cfg[k].splice(i, 1); save(); renderMais();
+}
+function exportar() {
+  S.cfg.ultimoBackup = hoje(); save();
+  const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'meuciclo-backup-' + hoje() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  renderMais();
+}
+function importar(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (!d.starts || !d.days) throw 0;
+      if (!confirm('Substituir os dados deste aparelho pelos do backup?')) return;
+      localStorage.setItem(KEY, JSON.stringify(d)); S = load(); toast('Backup restaurado'); ir('hoje');
+    } catch (e) { alert('Arquivo de backup inválido.'); }
+    inp.value = '';
+  };
+  rd.readAsText(f);
+}
+function apagarTudo() {
+  if (!confirm('Apagar TODOS os dados do app neste aparelho? Isso não pode ser desfeito.')) return;
+  if (!confirm('Tem certeza? Recomendo baixar um backup antes.')) return;
+  localStorage.removeItem(KEY); S = load(); ir('hoje');
+}
+
+/* ================== RELATÓRIO ================== */
+function gerarRelatorio() {
+  const qtd = +document.getElementById('repQtd').value;
+  let cs = ciclos();
+  if (!cs.length) { alert('Ainda não há ciclos registrados.'); return; }
+  if (qtd) cs = cs.slice(-qtd);
+  const m = media();
+  const nome = S.cfg.nome ? esc(S.cfg.nome) : '';
+  let h = `<h1>Relatório do ciclo menstrual${nome ? ' — ' + nome : ''}</h1>
+    <div>Gerado em ${br(hoje())} · período: ${br(cs[0].start)} a ${br(hoje())}</div>
+    <div>Plano: ${esc(S.cfg.med)} do dia ${S.cfg.medInicio} ao dia ${S.cfg.medInicio + S.cfg.medDias - 1} do ciclo (${S.cfg.medDias} dias)</div>
+    <h3>Resumo dos ciclos</h3>
+    <table><tr><th>Dia 1</th><th>Duração</th><th>${esc(S.cfg.med)} (previsto)</th><th>${esc(S.cfg.med)} registrado</th><th>Temperaturas</th><th>Pico da temperatura</th></tr>`;
+  cs.forEach(c => {
+    const j = janelaMed(c);
+    let tom = 0; diasDoCiclo(c).forEach(d => { if (tomou(d)) tom++; });
+    const pts = pontosTemp(c);
+    const pico = pts.length ? pts.reduce((a, b) => b.y > a.y ? b : a) : null;
+    h += `<tr><td>${br(c.start)}</td><td>${c.len ? c.len + ' dias' : 'em andamento (dia ' + (diff(c.start, hoje()) + 1) + ')'}</td>
+      <td>${brc(j.ini)} a ${brc(j.fim)}</td><td>${tom} dia${tom !== 1 ? 's' : ''}</td><td>${pts.length}</td>
+      <td>${pico ? num(pico.y) + ' °C (dia ' + pico.x + ')' : '—'}</td></tr>`;
+  });
+  h += `</table>`;
+  if (m) h += `<div>Duração média: <b>${m.val} dias</b> (mín. ${m.min}, máx. ${m.max}; últimos ${m.n} ciclos completos)</div>`;
+  cs.slice().reverse().forEach(c => {
+    const dias = diasDoCiclo(c).filter(d => temRegistro(S.days[d]));
+    h += `<div class="cyc"><h3>Ciclo iniciado em ${br(c.start)}${c.len ? ' — ' + c.len + ' dias' : ' — em andamento'}</h3>`;
+    const g = grafico(c, 700, 260);
+    if (pontosTemp(c).length >= 2) h += g.svg + `<div style="font-size:11px">${g.info}</div>`;
+    if (dias.length) {
+      h += `<table><tr><th>Data</th><th>Dia</th><th>Fluxo</th><th>Temp. (°C)</th><th>Muco</th><th>Sintomas</th><th>Remédios</th><th>Obs.</th></tr>`;
+      dias.forEach(d => {
+        const r = S.days[d];
+        h += `<tr><td>${brc(d)}</td><td>${diff(c.start, d) + 1}</td><td>${esc(r.fluxo || '')}</td>
+          <td>${r.temp ? num(r.temp) + (r.hora ? ' <small>(' + esc(r.hora) + ')</small>' : '') : ''}</td>
+          <td>${esc(r.muco || '')}</td><td>${esc((r.sintomas || []).join(', '))}</td>
+          <td>${esc((r.remedios || []).join(', '))}</td><td>${esc(r.nota || '')}</td></tr>`;
+      });
+      h += `</table>`;
+    } else h += `<div>Sem registros diários neste ciclo.</div>`;
+    h += `</div>`;
+  });
+  document.getElementById('report').innerHTML = h;
+  setTimeout(() => window.print(), 100);
+}
+
+/* ================== INÍCIO ================== */
+ir('hoje');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
