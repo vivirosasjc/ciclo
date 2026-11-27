@@ -96,6 +96,29 @@ textarea{min-height:70px;resize:vertical}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .hide{display:none!important}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:10px;font:600 14px var(--hd);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--rose);color:#fff}
+.calhd b{font:600 17px var(--hd);color:var(--wine);text-transform:capitalize}
+.calhd .nav{width:38px;height:38px;border-radius:12px;border:0;background:var(--blush);color:var(--wine);font-size:22px;line-height:1;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal.sem div{text-align:center;font:600 12px var(--hd);color:var(--muted)}
+.cal .dia{aspect-ratio:1/1.08;border:0;border-radius:12px;background:#FCF6F7;color:var(--ink);font:500 15px var(--hd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0;position:relative}
+.cal .dia.fut{background:#fff;color:#9b8890}
+.cal .dia.menst{background:#F7A8BB;color:var(--wine)}
+.cal .dia.escape{background:#FDE7EC}
+.cal .dia.d1{background:var(--wine);color:#fff}
+.cal .dia.prev{background:#fff;outline:1.5px dashed var(--rose);outline-offset:-3px;color:var(--rose)}
+.cal .dia.hoje{box-shadow:0 0 0 2px var(--rose)}
+.cal .dots{display:flex;gap:3px;height:6px}
+.cal .dots i{width:6px;height:6px;border-radius:50%;display:block}
+.cal .dots i.m{background:#9C6A99}
+.cal .dots i.m.vazio{background:none;box-shadow:inset 0 0 0 1.3px #9C6A99}
+.cal .dots i.t{background:var(--wine)}
+.cal .dots i.s{background:var(--rose)}
+.cal .dia.d1 .dots i,.cal .dia.menst .dots i.t{box-shadow:0 0 0 1px #fff}
+.d.lst{padding:10px 12px;border-radius:12px;background:#FCF3F5;margin-top:8px;cursor:pointer}
+.dnav{width:46px;flex:none;border:0;border-radius:12px;background:var(--blush);color:var(--wine);font-size:22px;cursor:pointer}
 #report{display:none}
 @media print{
   body{background:#fff}
@@ -127,7 +150,11 @@ textarea{min-height:70px;resize:vertical}
   <section id="v-reg" class="hide">
     <div class="card">
       <label class="f" style="margin-top:0">Data</label>
-      <input type="date" id="rData">
+      <div class="row" style="flex-wrap:nowrap;gap:8px">
+        <button class="dnav" onclick="pularDia(-1)" aria-label="Dia anterior">‹</button>
+        <input type="date" id="rData">
+        <button class="dnav" onclick="pularDia(1)" aria-label="Próximo dia">›</button>
+      </div>
       <div class="muted" id="rInfo" style="margin-top:6px"></div>
       <label class="check"><input type="checkbox" id="rDia1"> Dia 1 do ciclo (menstruação começou)</label>
 
@@ -329,7 +356,10 @@ const temRegistro = r => r && (r.fluxo || r.muco || r.temp || r.nota || (r.sinto
 /* ================== NAVEGAÇÃO ================== */
 let viewAtual = 'hoje';
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
+let voltar = 'hoje';
 function ir(v, opt) {
+  if (v === 'reg' && viewAtual !== 'reg') voltar = viewAtual;
+  if (v === 'hist' && opt?.modo) modoHist = opt.modo;
   viewAtual = v;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   ['hoje', 'reg', 'graf', 'hist', 'mais'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
@@ -437,7 +467,7 @@ function renderHoje() {
     <div class="ring">${anel(dia, m ? m.val : 0, c)}
       ${dia > 1 ? `<button class="btn sec sm" onclick="marcarDia1Hoje()">Menstruou hoje? Marcar dia 1</button>` : ''}</div>
     <div class="tiles">
-      <button class="tile" onclick="ir('hist')">${ICON.cal}Calendário</button>
+      <button class="tile" onclick="ir('hist',{modo:'cal'})">${ICON.cal}Calendário</button>
       <button class="tile" onclick="ir('graf')">${ICON.bars}Estatísticas</button>
       <button class="tile" onclick="ir('reg')">${ICON.heart}Sintomas</button>
       <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
@@ -516,6 +546,7 @@ document.getElementById('rData').onchange = e => {
   const manter = document.getElementById('rDia1').checked && !F.data;   // vindo de "dia 1 antigo"
   abrirRegistro(v, { dia1: manter });
 };
+function pularDia(n) { if (F.data) abrirRegistro(addD(F.data, n)); }
 function infoData() {
   const c = cicloDe(F.data);
   let t = sem(F.data) + ', ' + br(F.data);
@@ -561,13 +592,13 @@ function salvarRegistro() {
   if (!dia1) S.starts = S.starts.filter(x => x !== d);
   limpar(d); save();
   toast('Salvo ✓');
-  ir('hoje');
+  ir(voltar);
 }
 function apagarRegistro() {
   if (!confirm('Apagar os registros de ' + br(F.data) + '?' + (S.starts.includes(F.data) ? '\nEste dia também deixa de ser dia 1 de ciclo.' : ''))) return;
   delete S.days[F.data];
   S.starts = S.starts.filter(x => x !== F.data);
-  save(); toast('Apagado'); ir('hoje');
+  save(); toast('Apagado'); ir(voltar);
 }
 function limpar(d) {
   const r = S.days[d];
@@ -650,13 +681,104 @@ function grafico(c, W, H) {
   return { svg: s, info };
 }
 
-/* ================== HISTÓRICO ================== */
+/* ================== CICLO: CALENDÁRIO / LISTA / CICLOS ================== */
 let abertos = new Set();
+let modoHist = 'cal';
+let calMes = hoje().slice(0, 7);          // AAAA-MM exibido no calendário
+let listaLimite = 40;
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function modo(m) { modoHist = m; renderHist(); }
+function mudaMes(n) {
+  let [y, mo] = calMes.split('-').map(Number); mo += n;
+  if (mo < 1) { mo = 12; y--; } if (mo > 12) { mo = 1; y++; }
+  calMes = y + '-' + pad(mo); renderHist();
+}
 function renderHist() {
   const el = document.getElementById('v-hist');
+  const seg = `<div class="seg">
+    <button class="${modoHist === 'cal' ? 'on' : ''}" onclick="modo('cal')">Calendário</button>
+    <button class="${modoHist === 'lista' ? 'on' : ''}" onclick="modo('lista')">Lista</button>
+    <button class="${modoHist === 'ciclos' ? 'on' : ''}" onclick="modo('ciclos')">Ciclos</button></div>`;
+  el.innerHTML = seg + (modoHist === 'cal' ? htmlCalendario() : modoHist === 'lista' ? htmlLista() : htmlCiclos());
+}
+function previstos() {
+  // dias previstos da próxima menstruação (5 dias a partir do próximo dia 1 estimado)
+  const m = media(), cs = ciclos(); const set = new Set();
+  if (!m || !cs.length) return set;
+  const ini = addD(cs[cs.length - 1].start, m.val);
+  for (let i = 0; i < 5; i++) set.add(addD(ini, i));
+  return set;
+}
+function htmlCalendario() {
+  const [y, mo] = calMes.split('-').map(Number);
+  const primeiro = calMes + '-01';
+  const nDias = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const offset = new Date(utc(primeiro)).getUTCDay();
+  const t = hoje(), prev = previstos(), starts = new Set(S.starts);
+  let cells = '';
+  for (let i = 0; i < offset; i++) cells += '<div></div>';
+  for (let d = 1; d <= nDias; d++) {
+    const ds = calMes + '-' + pad(d), r = S.days[ds], c = cicloDe(ds);
+    const cls = ['dia'];
+    if (r?.fluxo && r.fluxo !== 'Escape') cls.push('menst');
+    else if (r?.fluxo === 'Escape') cls.push('escape');
+    if (starts.has(ds)) cls.push('d1');
+    if (ds === t) cls.push('hoje');
+    if (prev.has(ds) && !starts.has(ds) && !(r?.fluxo)) cls.push('prev');
+    if (ds > t) cls.push('fut');
+    let medPlan = false;
+    if (c) { const j = janelaMed(c); medPlan = ds >= j.ini && ds <= j.fim; }
+    let dots = '';
+    if (tomou(ds)) dots += '<i class="m"></i>'; else if (medPlan && ds >= t) dots += '<i class="m vazio"></i>';
+    if (r?.temp) dots += '<i class="t"></i>';
+    if (r && (r.muco || r.nota || (r.sintomas || []).length)) dots += '<i class="s"></i>';
+    cells += `<button class="${cls.join(' ')}" onclick="ir('reg',{data:'${ds}'})"><span>${d}</span><div class="dots">${dots}</div></button>`;
+  }
+  return `<div class="card">
+    <div class="row between calhd">
+      <button class="nav" onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button>
+      <b>${MESES[mo - 1]} ${y}</b>
+      <button class="nav" onclick="mudaMes(1)" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="cal sem">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<div>${x}</div>`).join('')}</div>
+    <div class="cal">${cells}</div>
+    ${calMes !== t.slice(0, 7) ? `<button class="btn sec sm" style="margin-top:10px" onclick="calMes=hoje().slice(0,7);renderHist()">Voltar para hoje</button>` : ''}
+    <div class="legend" style="margin-top:12px">
+      <span><i style="background:#F7A8BB"></i>Menstruação</span>
+      <span><i style="background:#8B2E4F"></i>Dia 1</span>
+      <span><i style="border:1.5px dashed #D4547A;background:none"></i>Previsão</span>
+      <span><i style="background:#9C6A99;border-radius:50%"></i>${esc(S.cfg.med)}</span>
+      <span><i style="background:#8B2E4F;border-radius:50%"></i>Temperatura</span>
+      <span><i style="background:#D4547A;border-radius:50%"></i>Sintomas/muco</span>
+    </div>
+    <div class="muted" style="margin-top:8px">Toque em um dia para ver, editar ou registrar.</div>
+  </div>`;
+}
+function htmlLista() {
+  const datas = Object.keys(S.days).filter(d => temRegistro(S.days[d])).sort().reverse();
+  if (!datas.length) return `<div class="card"><div class="muted">Nenhum registro ainda.</div></div>`;
+  let h = '', mesAtual = '';
+  datas.slice(0, listaLimite).forEach(d => {
+    const mk = d.slice(0, 7);
+    if (mk !== mesAtual) {
+      if (mesAtual) h += '</div>';
+      const [y, mo] = mk.split('-').map(Number);
+      h += `<div class="card"><h2>${MESES[mo - 1]} ${y}</h2>`;
+      mesAtual = mk;
+    }
+    const c = cicloDe(d);
+    h += `<div class="d lst" onclick="ir('reg',{data:'${d}'})">
+      <div class="row between"><b>${sem(d)}, ${brc(d)}</b><span class="muted">${c ? 'dia ' + (diff(c.start, d) + 1) + ' do ciclo' : ''}${S.starts.includes(d) ? ' · <b style="color:var(--rose)">dia 1</b>' : ''}</span></div>
+      ${resumoDia(S.days[d])}</div>`;
+  });
+  h += '</div>';
+  if (datas.length > listaLimite) h += `<button class="btn sec full" onclick="listaLimite+=40;renderHist()">Mostrar mais</button>`;
+  return h;
+}
+function htmlCiclos() {
   const cs = ciclos().reverse();
   const m = media();
-  let h = `<div class="card"><div class="row between"><h2 style="margin:0">Ciclos</h2><button class="btn sec" onclick="ir('reg',{vazio:true})">+ Dia 1 antigo</button></div>`;
+  let h = `<div class="card"><div class="row between"><h2 style="margin:0">Ciclos</h2><button class="btn sec sm" onclick="ir('reg',{vazio:true})">+ Dia 1 antigo</button></div>`;
   if (m) h += `<div class="muted" style="margin-top:6px">Média: ${m.val} dias (variação ${m.min}–${m.max}) nos últimos ${m.n}</div>`;
   if (!cs.length) h += `<div class="muted" style="margin-top:10px">Nenhum ciclo registrado ainda.</div>`;
   h += `<div class="list" style="margin-top:6px">`;
@@ -674,8 +796,7 @@ function renderHist() {
       </div>` : ''}
     </div>`;
   });
-  h += `</div></div>`;
-  el.innerHTML = h;
+  return h + `</div></div>`;
 }
 function abrirCiclo(s) { abertos.has(s) ? abertos.delete(s) : abertos.add(s); renderHist(); }
 

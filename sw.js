@@ -1,5 +1,5 @@
 // Meu Ciclo — service worker (rede primeiro, cache como reserva offline)
-const CACHE = 'meuciclo-v2';
+const CACHE = 'meuciclo-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo.svg'];
 
 self.addEventListener('install', e => {
