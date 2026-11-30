@@ -119,6 +119,47 @@ textarea{min-height:70px;resize:vertical}
 .cal .dia.d1 .dots i,.cal .dia.menst .dots i.t{box-shadow:0 0 0 1px #fff}
 .d.lst{padding:10px 12px;border-radius:12px;background:#FCF3F5;margin-top:8px;cursor:pointer}
 .dnav{width:46px;flex:none;border:0;border-radius:12px;background:var(--blush);color:var(--wine);font-size:22px;cursor:pointer}
+.seg{overflow-x:auto;scrollbar-width:none}
+.seg button{white-space:nowrap;padding:9px 8px;font-size:13px}
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fases button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 4px;font:600 13px var(--hd);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.fases button span{font-size:24px}
+.fases button.on{background:var(--blush);border-color:var(--rose);color:var(--wine)}
+.bar{height:10px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:99px}
+.aviso{background:#FFF4E5;border:1px solid #F5C98B;color:#7a4a0c;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;flex:none;border-radius:12px;border:0;background:var(--blush);color:var(--wine);font-size:24px;cursor:pointer}
+.stepper b{font:700 24px var(--hd);min-width:36px;text-align:center;color:var(--wine)}
+.bebe{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.bebe svg{width:150px;height:150px;display:block}
+.bebe .fruit{font-size:44px;line-height:1}
+.bebe b.fr{font:600 18px/1.25 var(--hd);color:var(--wine);display:block}
+.hb{display:grid;grid-template-columns:minmax(90px,1.1fr) 2fr auto;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.hb .tr{height:8px;background:var(--blush);border-radius:99px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--rose);border-radius:99px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.chk input{width:20px;height:20px;accent-color:var(--rose);margin-top:2px;flex:none}
+.chk .t{flex:1}
+.chk.done .t{color:var(--muted)}
+.chk.done .t>:first-child,.chk.done .t{text-decoration-color:var(--muted)}
+.chk .x{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fotos .ft{position:relative;cursor:pointer}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.fotos .ft span{position:absolute;left:4px;bottom:4px;background:rgba(139,46,79,.8);color:#fff;font-size:10.5px;padding:2px 6px;border-radius:8px}
+.overlay{position:fixed;inset:0;background:rgba(40,15,25,.92);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.overlay img{max-width:100%;max-height:68vh;border-radius:12px}
+.mrs .q{padding:12px 0;border-top:1px solid var(--line)}
+.mrs .opts{display:flex;gap:4px;margin-top:8px}
+.mrs .opts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-size:11.5px;cursor:pointer;color:var(--ink)}
+.mrs .opts button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.chip .lv{font-size:11.5px;opacity:.9;margin-left:4px}
+.chip.int1{background:#FBD3DE;border-color:#F7A8BB;color:var(--wine)}
+.chip.int2{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.int3{background:var(--wine);border-color:var(--wine);color:#fff}
+.cal .dots i.c{background:#C9A227}
+.btn.fogbtn{background:linear-gradient(135deg,#F48FAA,#D4547A 60%,#B83C63);font-size:17px;padding:16px}
 #report{display:none}
 @media print{
   body{background:#fff}
@@ -156,24 +197,36 @@ textarea{min-height:70px;resize:vertical}
         <button class="dnav" onclick="pularDia(1)" aria-label="Próximo dia">›</button>
       </div>
       <div class="muted" id="rInfo" style="margin-top:6px"></div>
-      <label class="check"><input type="checkbox" id="rDia1"> Dia 1 do ciclo (menstruação começou)</label>
+      <label class="check" data-f="ciclo meno"><input type="checkbox" id="rDia1"> Dia 1 do ciclo (menstruação começou)</label>
 
-      <label class="f">Fluxo menstrual</label>
-      <div class="chips" id="rFluxo"></div>
+      <div data-f="ciclo meno"><label class="f">Fluxo menstrual</label><div class="chips" id="rFluxo"></div></div>
 
       <label class="f">Sintomas</label>
+      <div class="muted hide" data-f="meno" style="margin:-2px 0 8px;font-size:12.5px">Toque de novo para mudar a intensidade: leve → moderado → forte → desmarcar</div>
       <div class="chips" id="rSint"></div>
 
-      <label class="f">Muco cervical</label>
-      <div class="chips" id="rMuco"></div>
+      <div data-f="meno"><label class="f">Fogachos (ondas de calor)</label>
+        <div class="stepper"><button onclick="fog(-1)" aria-label="Menos">−</button><b id="rFogN">0</b><button onclick="fog(1)" aria-label="Mais">+</button>
+          <input type="time" id="rFogHora" style="flex:1;min-width:0" title="Horário (opcional)"></div>
+        <div class="muted" style="font-size:12.5px;margin-top:4px">Escolha o horário antes do + (se deixar vazio e for hoje, usa a hora atual)</div>
+        <div class="muted" id="rFogT" style="margin-top:4px"></div></div>
+      <div data-f="meno"><label class="f">Como foi o sono</label><div class="chips" id="rSono"></div></div>
+      <div data-f="meno"><label class="f">Possíveis gatilhos do dia</label><div class="chips" id="rGat"></div></div>
 
-      <label class="f">Temperatura basal (°C)</label>
+      <div data-f="ciclo"><label class="f">Muco cervical</label><div class="chips" id="rMuco"></div></div>
+
+      <div data-f="ciclo gest"><label class="f" id="rTempLbl">Temperatura basal (°C)</label>
       <div class="two">
-        <input type="number" id="rTemp" step="0.01" min="34" max="40" inputmode="decimal" placeholder="ex.: 36,45">
+        <input type="number" id="rTemp" step="0.01" min="34" max="42" inputmode="decimal" placeholder="ex.: 36,45">
         <input type="time" id="rHora" title="Hora da medição">
-      </div>
+      </div></div>
 
-      <label class="f">Remédios tomados</label>
+      <div data-f="gest meno"><label class="f">Peso (kg)</label><input type="number" id="rPeso" step="0.1" inputmode="decimal" placeholder="ex.: 62,5"></div>
+
+      <div data-f="gest"><label class="f">Movimentos do bebê</label>
+        <div class="stepper"><button onclick="chute(-1)" aria-label="Menos">−</button><b id="rChutesN">0</b><button onclick="chute(1)" aria-label="Mais">+</button><span class="muted" style="font-size:13px">toque a cada movimento</span></div></div>
+
+      <label class="f">Remédios e vitaminas</label>
       <div class="chips" id="rRem"></div>
 
       <label class="f">Observações</label>
@@ -188,7 +241,7 @@ textarea{min-height:70px;resize:vertical}
 
   <!-- GRÁFICO -->
   <section id="v-graf" class="hide">
-    <div class="card">
+    <div class="card" id="gTempCard">
       <h2>Temperatura basal</h2>
       <select id="gCiclo" onchange="renderGrafico()"></select>
       <div class="chartwrap" id="gChart" style="margin-top:12px"></div>
@@ -199,23 +252,23 @@ textarea{min-height:70px;resize:vertical}
       </div>
       <div class="muted" id="gInfo" style="margin-top:10px"></div>
     </div>
+    <div id="gExtra"></div>
   </section>
 
   <!-- HISTÓRICO -->
   <section id="v-hist" class="hide"></section>
+  <section id="v-cons" class="hide"></section>
+  <section id="v-mrs" class="hide"></section>
 
   <!-- MAIS -->
   <section id="v-mais" class="hide">
+    <div class="card"><h2>Fase atual</h2><div class="fases" id="cFases"></div><div class="muted" id="cFaseInfo" style="margin-top:10px"></div></div>
+    <div class="card hide" id="cGestCard"></div>
+
     <div class="card">
-      <h2>Relatório para a médica</h2>
-      <div class="muted">Gera uma página pronta para imprimir ou salvar em PDF, com a duração dos ciclos, gráficos de temperatura e todos os registros do período.</div>
-      <label class="f">Período</label>
-      <select id="repQtd">
-        <option value="3">Últimos 3 ciclos</option>
-        <option value="6" selected>Últimos 6 ciclos</option>
-        <option value="12">Últimos 12 ciclos</option>
-        <option value="0">Todos os ciclos</option>
-      </select>
+      <h2 id="repTit">Relatório para a médica</h2>
+      <div class="muted" id="repDesc"></div>
+      <div id="repPerWrap"><label class="f">Período</label><select id="repQtd"></select></div>
       <button class="btn full" style="margin-top:12px" onclick="gerarRelatorio()">Gerar relatório / PDF</button>
     </div>
 
@@ -224,7 +277,7 @@ textarea{min-height:70px;resize:vertical}
       <input type="text" id="cNome" placeholder="Nome" onchange="S.cfg.nome=this.value.trim();save()">
     </div>
 
-    <div class="card">
+    <div class="card" id="cPlanoCard">
       <h2>Plano do remédio</h2>
       <div class="muted">O app calcula em cada ciclo quando começar e quando parar.</div>
       <label class="f">Remédio</label>
@@ -236,16 +289,25 @@ textarea{min-height:70px;resize:vertical}
     </div>
 
     <div class="card">
-      <h2>Lista de sintomas</h2>
+      <h2 id="cSintTit">Lista de sintomas</h2>
       <div class="chips" id="cSint"></div>
       <div class="row" style="margin-top:10px;flex-wrap:nowrap">
         <input type="text" id="cSintNovo" placeholder="Novo sintoma">
-        <button class="btn sec" onclick="addLista('sintomas','cSintNovo')">Adicionar</button>
+        <button class="btn sec" onclick="addLista(sintKey(),'cSintNovo')">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card" id="cGatCard">
+      <h2>Lista de gatilhos</h2>
+      <div class="chips" id="cGat"></div>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap">
+        <input type="text" id="cGatNovo" placeholder="Novo gatilho">
+        <button class="btn sec" onclick="addLista('gatilhos','cGatNovo')">Adicionar</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Lista de remédios</h2>
+      <h2>Lista de remédios e vitaminas</h2>
       <div class="chips" id="cRem"></div>
       <div class="row" style="margin-top:10px;flex-wrap:nowrap">
         <input type="text" id="cRemNovo" placeholder="ex.: Ácido fólico 400mcg">
@@ -255,7 +317,7 @@ textarea{min-height:70px;resize:vertical}
 
     <div class="card">
       <h2>Backup</h2>
-      <div class="muted">Seus dados ficam só neste aparelho. Faça um backup de vez em quando (ou para passar para outro celular).</div>
+      <div class="muted">Seus dados ficam só neste aparelho. Faça um backup de vez em quando (ou para passar para outro celular). As fotos do ultrassom não entram no backup.</div>
       <div class="row" style="margin-top:12px">
         <button class="btn sec" onclick="exportar()">Baixar backup</button>
         <button class="btn ghost" onclick="document.getElementById('imp').click()">Restaurar backup</button>
@@ -272,7 +334,7 @@ textarea{min-height:70px;resize:vertical}
 
 <nav id="nav">
   <button data-v="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
-  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Ciclo</button>
+  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="navHistLbl">Ciclo</span></button>
   <button data-v="reg" class="fab" aria-label="Registrar"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-v="graf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg>Insights</button>
   <button data-v="mais"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Mais</button>
@@ -294,7 +356,18 @@ const DEF = {
     med: 'Utrogestan', medInicio: 18, medDias: 10,
     sintomas: ['Cólica', 'Dor de cabeça', 'Inchaço', 'Seios sensíveis', 'Náusea', 'Dor lombar', 'Cansaço', 'Irritabilidade', 'Acne', 'Enxaqueca'],
     remedios: ['Utrogestan'],
-    ultimoBackup: null
+    ultimoBackup: null,
+    fase: 'ciclo',
+    sintomasGest: ['Enjoo', 'Vômito', 'Azia', 'Tontura', 'Dor de cabeça', 'Dor de cabeça forte', 'Cansaço', 'Cólica', 'Contrações', 'Sangramento', 'Perda de líquido', 'Corrimento diferente', 'Inchaço', 'Inchaço súbito', 'Dor nas costas', 'Câimbras', 'Falta de ar', 'Visão embaçada', 'Ardência ao urinar', 'Bebê mexendo menos'],
+    sintomasMeno: ['Suor noturno', 'Insônia', 'Palpitações', 'Ansiedade', 'Irritabilidade', 'Humor baixo', 'Névoa mental', 'Cansaço', 'Dor nas articulações', 'Dor de cabeça', 'Secura vaginal', 'Libido baixa', 'Pele seca', 'Inchaço', 'Perda de urina'],
+    gatilhos: ['Café', 'Álcool', 'Estresse', 'Comida apimentada', 'Calor', 'Dormi mal', 'Doces']
+  },
+  gest: null,
+  gestHist: [],
+  meno: {
+    tratamentos: [], mrs: [],
+    exames: [{ id: 'e1', nome: 'Mamografia', ultima: '', meses: 12 }, { id: 'e2', nome: 'Densitometria óssea', ultima: '', meses: 24 },
+             { id: 'e3', nome: 'Preventivo (Papanicolau)', ultima: '', meses: 12 }, { id: 'e4', nome: 'Exames de sangue de rotina', ultima: '', meses: 12 }]
   }
 };
 let S = load();
@@ -302,7 +375,8 @@ let S = load();
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    if (d) return { starts: d.starts || [], days: d.days || {}, cfg: Object.assign(JSON.parse(JSON.stringify(DEF.cfg)), d.cfg || {}) };
+    if (d) return { starts: d.starts || [], days: d.days || {}, cfg: Object.assign(JSON.parse(JSON.stringify(DEF.cfg)), d.cfg || {}),
+      gest: d.gest || null, gestHist: d.gestHist || [], meno: Object.assign(JSON.parse(JSON.stringify(DEF.meno)), d.meno || {}) };
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEF));
 }
@@ -351,7 +425,7 @@ function diasDoCiclo(c) {
   if (!c.end) Object.keys(S.days).filter(k => k > fim).sort().forEach(k => out.push(k));
   return out;
 }
-const temRegistro = r => r && (r.fluxo || r.muco || r.temp || r.nota || (r.sintomas || []).length || (r.remedios || []).length);
+const temRegistro = r => !!r && !!(r.fluxo || r.muco || r.temp || r.nota || r.peso || r.chutes || r.sono || (r.sintomas || []).length || (r.remedios || []).length || (r.fogT || []).length || (r.gat || []).length);
 
 /* ================== NAVEGAÇÃO ================== */
 let viewAtual = 'hoje';
@@ -361,18 +435,21 @@ function ir(v, opt) {
   if (v === 'reg' && viewAtual !== 'reg') voltar = viewAtual;
   if (v === 'hist' && opt?.modo) modoHist = opt.modo;
   viewAtual = v;
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  ['hoje', 'reg', 'graf', 'hist', 'mais'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
+  const navV = { cons: 'hist', mrs: 'graf' }[v] || v;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === navV));
+  ['hoje', 'reg', 'graf', 'hist', 'mais', 'cons', 'mrs'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
   window.scrollTo(0, 0);
   if (v === 'hoje') renderHoje();
   if (v === 'reg') abrirRegistro(opt?.vazio ? '' : (opt?.data || hoje()), opt);
   if (v === 'graf') prepGrafico(opt?.ciclo);
   if (v === 'hist') renderHist();
   if (v === 'mais') renderMais();
+  if (v === 'cons') abrirConsulta(opt?.id);
+  if (v === 'mrs') abrirMRS();
   renderHeader();
 }
 function renderHeader() {
-  const c = cicloDe(hoje());
+  document.getElementById('navHistLbl').textContent = fase() === 'gest' ? 'Gestação' : 'Ciclo';
   document.getElementById('hdrSub').textContent = 'Seu ciclo, sua saúde, seu bem-estar';
 }
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
@@ -406,7 +483,7 @@ function anel(dia, total, c) {
     <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" fill="#8B2E4F">do seu ciclo</text></svg>`;
   return s;
 }
-function renderHoje() {
+function renderHojeCiclo() {
   const el = document.getElementById('v-hoje');
   const t = hoje();
   const c = cicloDe(t);
@@ -486,7 +563,12 @@ function renderHoje() {
 function resumoDia(r) {
   const p = [];
   if (r.fluxo) p.push(`<span class="pill">Fluxo ${esc(r.fluxo.toLowerCase())}</span>`);
-  (r.sintomas || []).forEach(s => p.push(`<span class="pill">${esc(s)}</span>`));
+  if ((r.fogT || []).length) p.push(`<span class="pill">🔥 ${pl(r.fogT.length, 'fogacho', 'fogachos')}</span>`);
+  (r.sintomas || []).forEach(s => p.push(`<span class="pill">${esc(s)}${r.int?.[s] ? ' · ' + NIV[r.int[s]] : ''}</span>`));
+  if (r.sono) p.push(`<span class="pill teal">Sono ${esc(r.sono.toLowerCase())}</span>`);
+  (r.gat || []).forEach(s => p.push(`<span class="pill lav">⚡ ${esc(s)}</span>`));
+  if (r.peso) p.push(`<span class="pill teal">${num(r.peso, 1)} kg</span>`);
+  if (r.chutes) p.push(`<span class="pill">👣 ${pl(r.chutes, 'movimento', 'movimentos')}</span>`);
   if (r.muco) p.push(`<span class="pill teal">Muco: ${esc(r.muco.toLowerCase())}</span>`);
   if (r.temp) p.push(`<span class="pill teal">${num(r.temp)} °C${r.hora ? ' · ' + esc(r.hora) : ''}</span>`);
   (r.remedios || []).forEach(s => p.push(`<span class="pill lav">${esc(s)}</span>`));
@@ -514,31 +596,29 @@ function marcarDia1Hoje() {
 
 /* ================== REGISTRAR ================== */
 let F = {};
+const NIV = ['', 'leve', 'moderado', 'forte'];
+function sintKey() { const f = fase(); return f === 'gest' ? 'sintomasGest' : f === 'meno' ? 'sintomasMeno' : 'sintomas'; }
+function aplicarFaseForm() {
+  const f = fase();
+  document.querySelectorAll('#v-reg [data-f]').forEach(el => el.classList.toggle('hide', !el.dataset.f.split(' ').includes(f)));
+  document.getElementById('rTempLbl').textContent = f === 'gest' ? 'Temperatura (°C) — se teve febre' : 'Temperatura basal (°C)';
+}
 function abrirRegistro(data, opt) {
-  if (!data) {   // "dia 1 antigo": usuária escolhe a data
-    F = { data: '', fluxo: '', sintomas: [], muco: '', remedios: [] };
-    ['rData', 'rTemp', 'rHora', 'rNota'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('rDia1').checked = true;
-    document.getElementById('rDel').classList.add('hide');
-    document.getElementById('rInfo').textContent = 'Escolha a data do dia 1 acima.';
-    desenharChips();
-    return;
-  }
-  const r = S.days[data] || {};
+  aplicarFaseForm();
+  const r = (data && S.days[data]) || {};
   F = {
-    data,
-    fluxo: r.fluxo || '',
-    sintomas: [...(r.sintomas || [])],
-    muco: r.muco || '',
-    remedios: [...(r.remedios || [])]
+    data: data || '', fluxo: r.fluxo || '', sintomas: [...(r.sintomas || [])], int: { ...(r.int || {}) }, muco: r.muco || '',
+    remedios: [...(r.remedios || [])], fogT: [...(r.fogT || [])], sono: r.sono || '', gat: [...(r.gat || [])], chutes: r.chutes || 0
   };
-  document.getElementById('rData').value = data;
-  document.getElementById('rDia1').checked = S.starts.includes(data) || !!opt?.dia1;
+  document.getElementById('rData').value = data || '';
+  document.getElementById('rDia1').checked = data ? (S.starts.includes(data) || !!opt?.dia1) : true;
   document.getElementById('rTemp').value = r.temp ?? '';
   document.getElementById('rHora').value = r.hora || '';
+  document.getElementById('rPeso').value = r.peso ?? '';
+  document.getElementById('rFogHora').value = '';
   document.getElementById('rNota').value = r.nota || '';
-  document.getElementById('rDel').classList.toggle('hide', !temRegistro(r) && !S.starts.includes(data));
-  infoData();
+  document.getElementById('rDel').classList.toggle('hide', !data || (!temRegistro(r) && !S.starts.includes(data)));
+  if (data) infoData(); else document.getElementById('rInfo').textContent = 'Escolha a data do dia 1 acima.';
   desenharChips();
 }
 document.getElementById('rData').onchange = e => {
@@ -548,49 +628,99 @@ document.getElementById('rData').onchange = e => {
 };
 function pularDia(n) { if (F.data) abrirRegistro(addD(F.data, n)); }
 function infoData() {
-  const c = cicloDe(F.data);
   let t = sem(F.data) + ', ' + br(F.data);
-  if (c) {
-    t += ` · dia ${diff(c.start, F.data) + 1} do ciclo`;
-    const j = janelaMed(c);
-    if (F.data >= j.ini && F.data <= j.fim) t += ` · ${S.cfg.med} (dia ${diff(j.ini, F.data) + 1}/${S.cfg.medDias})`;
+  if (fase() === 'gest') {
+    const x = ig(F.data);
+    if (x.n >= 0) t += ` · ${igTxt(x)} de gestação`;
+  } else {
+    const c = cicloDe(F.data);
+    if (c) {
+      t += ` · dia ${diff(c.start, F.data) + 1} do ciclo`;
+      const j = janelaMed(c);
+      if (fase() === 'ciclo' && F.data >= j.ini && F.data <= j.fim) t += ` · ${S.cfg.med} (dia ${diff(j.ini, F.data) + 1}/${S.cfg.medDias})`;
+    }
   }
   document.getElementById('rInfo').textContent = t;
 }
+const jsq = o => JSON.stringify(o).replace(/"/g, '&quot;');
 function chipsHtml(opts, sel, cls, key, multi) {
   return opts.map(o => {
     const on = multi ? sel.includes(o) : sel === o;
-    return `<button type="button" class="chip ${cls} ${on ? 'on' : ''}" onclick="tg('${key}', ${JSON.stringify(o).replace(/"/g, '&quot;')}, ${multi})">${esc(o)}</button>`;
+    return `<button type="button" class="chip ${cls} ${on ? 'on' : ''}" onclick="tg('${key}', ${jsq(o)}, ${multi})">${esc(o)}</button>`;
   }).join('');
 }
 function desenharChips() {
+  const f = fase();
   document.getElementById('rFluxo').innerHTML = chipsHtml(FLUXO, F.fluxo, '', 'fluxo', false);
-  const sint = [...new Set([...S.cfg.sintomas, ...F.sintomas])];
-  document.getElementById('rSint').innerHTML = chipsHtml(sint, F.sintomas, '', 'sintomas', true);
+  const sint = [...new Set([...S.cfg[sintKey()], ...F.sintomas])];
+  if (f === 'meno') {
+    document.getElementById('rSint').innerHTML = sint.map(o => {
+      const n = F.sintomas.includes(o) ? (F.int[o] || 1) : 0;
+      return `<button type="button" class="chip ${n ? 'int' + n : ''}" onclick="tgInt(${jsq(o)})">${esc(o)}${n ? `<span class="lv">· ${NIV[n]}</span>` : ''}</button>`;
+    }).join('');
+  } else document.getElementById('rSint').innerHTML = chipsHtml(sint, F.sintomas, '', 'sintomas', true);
   document.getElementById('rMuco').innerHTML = chipsHtml(MUCO, F.muco, 'teal', 'muco', false);
   const rem = [...new Set([...S.cfg.remedios, ...F.remedios])];
   document.getElementById('rRem').innerHTML = chipsHtml(rem, F.remedios, 'lav', 'remedios', true);
+  document.getElementById('rSono').innerHTML = chipsHtml(['Bom', 'Regular', 'Ruim'], F.sono, 'teal', 'sono', false);
+  const gat = [...new Set([...S.cfg.gatilhos, ...F.gat])];
+  document.getElementById('rGat').innerHTML = chipsHtml(gat, F.gat, 'lav', 'gat', true);
+  document.getElementById('rFogN').textContent = F.fogT.length;
+  const hs = F.fogT.filter(Boolean);
+  document.getElementById('rFogT').textContent = hs.length ? 'Horários: ' + hs.join(', ') : '';
+  document.getElementById('rChutesN').textContent = F.chutes;
 }
 function tg(key, val, multi) {
   if (multi) { const i = F[key].indexOf(val); i >= 0 ? F[key].splice(i, 1) : F[key].push(val); }
   else F[key] = F[key] === val ? '' : val;
   desenharChips();
 }
+function tgInt(o) {   // menopausa: toque alterna leve → moderado → forte → desmarcado
+  const i = F.sintomas.indexOf(o);
+  if (i < 0) { F.sintomas.push(o); F.int[o] = 1; }
+  else if ((F.int[o] || 1) < 3) F.int[o] = (F.int[o] || 1) + 1;
+  else { F.sintomas.splice(i, 1); delete F.int[o]; }
+  desenharChips();
+}
+const agoraHM = () => { const a = new Date(); return pad(a.getHours()) + ':' + pad(a.getMinutes()); };
+function fog(n) {
+  if (n > 0) {
+    const inp = document.getElementById('rFogHora');
+    F.fogT.push(inp.value || (F.data === hoje() ? agoraHM() : ''));
+    inp.value = '';
+    F.fogT.sort((a, b) => (a || '99').localeCompare(b || '99'));
+  } else F.fogT.pop();
+  desenharChips();
+}
+function chute(n) { F.chutes = Math.max(0, F.chutes + n); desenharChips(); }
 function salvarRegistro() {
   const d = F.data;
   if (!d) { alert('Escolha a data.'); return; }
+  const f = fase();
   const tempRaw = document.getElementById('rTemp').value.replace(',', '.');
   const temp = tempRaw ? parseFloat(tempRaw) : null;
-  if (temp !== null && (isNaN(temp) || temp < 34 || temp > 40)) { alert('Confira a temperatura (ex.: 36,45).'); return; }
+  if (temp !== null && (isNaN(temp) || temp < 34 || temp > 42)) { alert('Confira a temperatura (ex.: 36,45).'); return; }
+  const pesoRaw = document.getElementById('rPeso').value.replace(',', '.');
+  const peso = pesoRaw ? parseFloat(pesoRaw) : null;
+  if (peso !== null && (isNaN(peso) || peso < 30 || peso > 250)) { alert('Confira o peso (ex.: 62,5).'); return; }
+  const int = {};
+  F.sintomas.forEach(s => { if (F.int[s]) int[s] = F.int[s]; });
   S.days[d] = {
-    fluxo: F.fluxo, sintomas: F.sintomas, muco: F.muco,
-    temp, hora: document.getElementById('rHora').value,
+    fluxo: F.fluxo, sintomas: F.sintomas, int, muco: F.muco,
+    temp, hora: document.getElementById('rHora').value, peso, chutes: F.chutes,
+    fogT: F.fogT, sono: F.sono, gat: F.gat,
     remedios: F.remedios, nota: document.getElementById('rNota').value.trim()
   };
-  const dia1 = document.getElementById('rDia1').checked;
-  if (dia1 && !S.starts.includes(d)) S.starts.push(d);
-  if (!dia1) S.starts = S.starts.filter(x => x !== d);
+  if (f !== 'gest') {
+    const dia1 = document.getElementById('rDia1').checked;
+    if (dia1 && !S.starts.includes(d)) S.starts.push(d);
+    if (!dia1) S.starts = S.starts.filter(x => x !== d);
+  }
   limpar(d); save();
+  if (f === 'gest') {
+    const av = avisosGest(S.days[d], d);
+    if (av.length) alert('Você registrou: ' + av.join(', ') + '.\n\nNa gestação, isso é motivo para avisar sua médica ou procurar atendimento.');
+  }
   toast('Salvo ✓');
   ir(voltar);
 }
@@ -602,11 +732,18 @@ function apagarRegistro() {
 }
 function limpar(d) {
   const r = S.days[d];
-  if (r) { if (!r.temp) { delete r.temp; delete r.hora; } if (!temRegistro(r)) delete S.days[d]; }
+  if (!r) return;
+  for (const k of Object.keys(r)) {
+    const v = r[k];
+    if (v === null || v === undefined || v === '' || (k === 'chutes' && !v) || (Array.isArray(v) && !v.length) ||
+        (typeof v === 'object' && v && !Array.isArray(v) && !Object.keys(v).length)) delete r[k];
+  }
+  if (!r.temp) delete r.hora;
+  if (!temRegistro(r)) delete S.days[d];
 }
 
 /* ================== GRÁFICO ================== */
-function prepGrafico(ciclo) {
+function prepGraficoCiclo(ciclo) {
   const sel = document.getElementById('gCiclo');
   const cs = ciclos().reverse();
   document.getElementById('gLegMed').textContent = S.cfg.med;
@@ -695,11 +832,24 @@ function mudaMes(n) {
 }
 function renderHist() {
   const el = document.getElementById('v-hist');
-  const seg = `<div class="seg">
-    <button class="${modoHist === 'cal' ? 'on' : ''}" onclick="modo('cal')">Calendário</button>
-    <button class="${modoHist === 'lista' ? 'on' : ''}" onclick="modo('lista')">Lista</button>
-    <button class="${modoHist === 'ciclos' ? 'on' : ''}" onclick="modo('ciclos')">Ciclos</button></div>`;
-  el.innerHTML = seg + (modoHist === 'cal' ? htmlCalendario() : modoHist === 'lista' ? htmlLista() : htmlCiclos());
+  const f = fase();
+  const modos = f === 'gest' ? [['cal', 'Calendário'], ['lista', 'Lista'], ['consultas', 'Consultas'], ['prenatal', 'Pré-natal'], ['fotos', 'Ultrassom']]
+    : f === 'meno' ? [['cal', 'Calendário'], ['lista', 'Lista'], ['ciclos', 'Ciclos'], ['saude', 'Saúde']]
+    : [['cal', 'Calendário'], ['lista', 'Lista'], ['ciclos', 'Ciclos']];
+  if (!modos.some(m => m[0] === modoHist)) modoHist = 'cal';
+  const seg = `<div class="seg">${modos.map(([k, l]) => `<button class="${modoHist === k ? 'on' : ''}" onclick="modo('${k}')">${l}</button>`).join('')}</div>`;
+  const fn = { cal: htmlCalendario, lista: htmlLista, ciclos: htmlCiclos, consultas: htmlConsultas, prenatal: htmlPrenatal, fotos: htmlFotos, saude: htmlSaude }[modoHist];
+  el.innerHTML = seg + fn();
+}
+function legendaCal() {
+  const f = fase(), it = (cor, txt, redondo) => `<span><i style="background:${cor};${redondo ? 'border-radius:50%' : ''}"></i>${txt}</span>`;
+  if (f === 'gest') return it('#9C6A99', 'Remédios', 1) + it('#8B2E4F', 'Temperatura', 1) + it('#D4547A', 'Sintomas/peso', 1) + it('#C9A227', 'Consulta', 1);
+  if (f === 'meno') return it('#F7A8BB', 'Menstruação') + it('#8B2E4F', 'Dia 1') + it('#9C6A99', 'Remédios', 1) + it('#8B2E4F', 'Fogachos', 1) + it('#D4547A', 'Sintomas/sono', 1);
+  return it('#F7A8BB', 'Menstruação') + it('#8B2E4F', 'Dia 1') + '<span><i style="border:1.5px dashed #D4547A;background:none"></i>Previsão</span>' + it('#9C6A99', esc(S.cfg.med), 1) + it('#8B2E4F', 'Temperatura', 1) + it('#D4547A', 'Sintomas/muco', 1);
+}
+function rotDia(d) {
+  if (fase() === 'gest' && d >= dumEf()) return igCurto(ig(d)) + ' de gestação';
+  const c = cicloDe(d); return c ? 'dia ' + (diff(c.start, d) + 1) + ' do ciclo' : '';
 }
 function previstos() {
   // dias previstos da próxima menstruação (5 dias a partir do próximo dia 1 estimado)
@@ -724,14 +874,16 @@ function htmlCalendario() {
     else if (r?.fluxo === 'Escape') cls.push('escape');
     if (starts.has(ds)) cls.push('d1');
     if (ds === t) cls.push('hoje');
-    if (prev.has(ds) && !starts.has(ds) && !(r?.fluxo)) cls.push('prev');
+    const f = fase();
+    if (f === 'ciclo' && prev.has(ds) && !starts.has(ds) && !(r?.fluxo)) cls.push('prev');
     if (ds > t) cls.push('fut');
     let medPlan = false;
     if (c) { const j = janelaMed(c); medPlan = ds >= j.ini && ds <= j.fim; }
     let dots = '';
-    if (tomou(ds)) dots += '<i class="m"></i>'; else if (medPlan && ds >= t) dots += '<i class="m vazio"></i>';
-    if (r?.temp) dots += '<i class="t"></i>';
-    if (r && (r.muco || r.nota || (r.sintomas || []).length)) dots += '<i class="s"></i>';
+    if (f === 'ciclo' ? tomou(ds) : (r?.remedios || []).length) dots += '<i class="m"></i>'; else if (f === 'ciclo' && medPlan && ds >= t) dots += '<i class="m vazio"></i>';
+    if (f === 'meno' ? (r?.fogT || []).length : r?.temp) dots += '<i class="t"></i>';
+    if (r && (r.muco || r.nota || r.peso || r.chutes || r.sono || (r.sintomas || []).length || (r.gat || []).length)) dots += '<i class="s"></i>';
+    if (f === 'gest' && consultaEm(ds)) dots += '<i class="c"></i>';
     cells += `<button class="${cls.join(' ')}" onclick="ir('reg',{data:'${ds}'})"><span>${d}</span><div class="dots">${dots}</div></button>`;
   }
   return `<div class="card">
@@ -743,14 +895,7 @@ function htmlCalendario() {
     <div class="cal sem">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<div>${x}</div>`).join('')}</div>
     <div class="cal">${cells}</div>
     ${calMes !== t.slice(0, 7) ? `<button class="btn sec sm" style="margin-top:10px" onclick="calMes=hoje().slice(0,7);renderHist()">Voltar para hoje</button>` : ''}
-    <div class="legend" style="margin-top:12px">
-      <span><i style="background:#F7A8BB"></i>Menstruação</span>
-      <span><i style="background:#8B2E4F"></i>Dia 1</span>
-      <span><i style="border:1.5px dashed #D4547A;background:none"></i>Previsão</span>
-      <span><i style="background:#9C6A99;border-radius:50%"></i>${esc(S.cfg.med)}</span>
-      <span><i style="background:#8B2E4F;border-radius:50%"></i>Temperatura</span>
-      <span><i style="background:#D4547A;border-radius:50%"></i>Sintomas/muco</span>
-    </div>
+    <div class="legend" style="margin-top:12px">${legendaCal()}</div>
     <div class="muted" style="margin-top:8px">Toque em um dia para ver, editar ou registrar.</div>
   </div>`;
 }
@@ -768,7 +913,7 @@ function htmlLista() {
     }
     const c = cicloDe(d);
     h += `<div class="d lst" onclick="ir('reg',{data:'${d}'})">
-      <div class="row between"><b>${sem(d)}, ${brc(d)}</b><span class="muted">${c ? 'dia ' + (diff(c.start, d) + 1) + ' do ciclo' : ''}${S.starts.includes(d) ? ' · <b style="color:var(--rose)">dia 1</b>' : ''}</span></div>
+      <div class="row between"><b>${sem(d)}, ${brc(d)}</b><span class="muted">${rotDia(d)}${S.starts.includes(d) ? ' · <b style="color:var(--rose)">dia 1</b>' : ''}</span></div>
       ${resumoDia(S.days[d])}</div>`;
   });
   h += '</div>';
@@ -802,11 +947,30 @@ function abrirCiclo(s) { abertos.has(s) ? abertos.delete(s) : abertos.add(s); re
 
 /* ================== MAIS / AJUSTES ================== */
 function renderMais() {
+  const f = fase(), fc = S.cfg.fase;
+  document.getElementById('cFases').innerHTML = [['ciclo', '🌸', 'Ciclo'], ['gest', '🤰', 'Gestação'], ['meno', '🌿', 'Menopausa']]
+    .map(([k, e, l]) => `<button class="${fc === k ? 'on' : ''}" onclick="mudarFase('${k}')"><span>${e}</span>${l}</button>`).join('');
+  document.getElementById('cFaseInfo').textContent = { ciclo: 'Ciclo, temperatura basal, muco e plano do remédio.', gest: 'Semanas, tamanho do bebê, consultas, peso e pré-natal.', meno: 'Perimenopausa e menopausa: fogachos, sintomas, sono e estatísticas.' }[fc];
+  const gc = document.getElementById('cGestCard');
+  gc.classList.toggle('hide', fc !== 'gest');
+  if (fc === 'gest') gc.innerHTML = gestCardHtml();
+  document.getElementById('repTit').textContent = f === 'gest' ? 'Relatório da gestação' : f === 'meno' ? 'Relatório da menopausa' : 'Relatório para a médica';
+  document.getElementById('repDesc').textContent = f === 'gest' ? 'Consultas, peso, perguntas, exames e todos os registros da gestação, pronto para imprimir ou salvar em PDF.'
+    : f === 'meno' ? 'Fogachos por mês e por semana, sintomas, questionário MRS, tratamentos e registros do período.'
+    : 'Duração dos ciclos, gráficos de temperatura e todos os registros do período, pronto para imprimir ou salvar em PDF.';
+  document.getElementById('repPerWrap').classList.toggle('hide', f === 'gest');
+  document.getElementById('repQtd').innerHTML = f === 'meno'
+    ? '<option value="3">Últimos 3 meses</option><option value="6" selected>Últimos 6 meses</option><option value="12">Últimos 12 meses</option>'
+    : '<option value="3">Últimos 3 ciclos</option><option value="6" selected>Últimos 6 ciclos</option><option value="12">Últimos 12 ciclos</option><option value="0">Todos os ciclos</option>';
+  document.getElementById('cPlanoCard').classList.toggle('hide', f !== 'ciclo');
+  document.getElementById('cGatCard').classList.toggle('hide', f !== 'meno');
+  document.getElementById('cSintTit').textContent = 'Lista de sintomas' + (f === 'gest' ? ' da gestação' : f === 'meno' ? ' da menopausa' : '');
+  listaChips('gatilhos', 'cGat');
   document.getElementById('cNome').value = S.cfg.nome || '';
   document.getElementById('cMed').innerHTML = S.cfg.remedios.map(r => `<option ${r === S.cfg.med ? 'selected' : ''}>${esc(r)}</option>`).join('');
   document.getElementById('cIni').value = S.cfg.medInicio;
   document.getElementById('cDias').value = S.cfg.medDias;
-  listaChips('sintomas', 'cSint');
+  listaChips(sintKey(), 'cSint');
   listaChips('remedios', 'cRem');
   document.getElementById('ultBackup').textContent = S.cfg.ultimoBackup ? 'Último backup: ' + br(S.cfg.ultimoBackup) : 'Nenhum backup feito ainda.';
 }
@@ -854,7 +1018,7 @@ function apagarTudo() {
 }
 
 /* ================== RELATÓRIO ================== */
-function gerarRelatorio() {
+function relCiclo() {
   const qtd = +document.getElementById('repQtd').value;
   let cs = ciclos();
   if (!cs.length) { alert('Ainda não há ciclos registrados.'); return; }
@@ -895,8 +1059,689 @@ function gerarRelatorio() {
     } else h += `<div>Sem registros diários neste ciclo.</div>`;
     h += `</div>`;
   });
+  return h;
+}
+
+/* ================== FASES ================== */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function fase() { return S.cfg.fase === 'gest' && S.gest ? 'gest' : S.cfg.fase === 'meno' ? 'meno' : 'ciclo'; }
+const pl = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const ultimosDias = (n, fim = hoje()) => { const o = []; for (let i = n - 1; i >= 0; i--) o.push(addD(fim, -i)); return o; };
+function addMeses(s, n) { const [y, m, d] = s.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + n, d)); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); }
+
+function renderHoje() { const f = fase(); if (f === 'gest') return renderHojeGest(); if (f === 'meno') return renderHojeMeno(); renderHojeCiclo(); }
+function prepGrafico(c) {
+  const f = fase();
+  document.getElementById('gTempCard').classList.toggle('hide', f !== 'ciclo');
+  const ex = document.getElementById('gExtra');
+  if (f === 'gest') { ex.innerHTML = insightsGest(); return; }
+  if (f === 'meno') { ex.innerHTML = insightsMeno(); return; }
+  ex.innerHTML = ''; prepGraficoCiclo(c);
+}
+function gerarRelatorio() {
+  const f = fase();
+  const h = f === 'gest' ? relGest() : f === 'meno' ? relMeno(+document.getElementById('repQtd').value || 6) : relCiclo();
+  if (!h) return;
   document.getElementById('report').innerHTML = h;
-  setTimeout(() => window.print(), 100);
+  setTimeout(() => window.print(), 150);
+}
+
+/* ---------- gráficos genéricos ---------- */
+function linha(pts, o = {}) {
+  const W = o.W || 400, H = o.H || 230;
+  if (pts.length < 2) return `<div class="muted" style="padding:16px 0;text-align:center">${o.vazio || 'Com 2 ou mais registros o gráfico aparece aqui.'}</div>`;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const x0 = o.xMin ?? Math.min(...xs); let x1 = o.xMax ?? Math.max(...xs); if (x1 <= x0) x1 = x0 + 1;
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const folga = (y1 - y0) * 0.15 || (o.folga || 1); y0 -= folga; y1 += folga;
+  if (o.yMin !== undefined) y0 = Math.max(o.yMin, y0);
+  const L = 40, R = 14, T = 16, B = 32, w = W - L - R, h = H - T - B;
+  const X = x => L + (x - x0) / (x1 - x0) * w, Y = y => T + (y1 - y) / (y1 - y0) * h;
+  const dec = o.yDec ?? 0;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,-apple-system,Segoe UI,sans-serif" font-size="11">`;
+  for (let i = 0; i <= 4; i++) {
+    const v = y0 + (y1 - y0) * i / 4;
+    s += `<line x1="${L}" x2="${L + w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#F2DDE4"/><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end" fill="#8A6F7A">${num(v, dec)}</text>`;
+  }
+  const ticks = o.xTicks || [0, 1, 2, 3, 4].map(i => x0 + (x1 - x0) * i / 4);
+  ticks.forEach(t => { s += `<text x="${X(t)}" y="${T + h + 15}" text-anchor="middle" fill="#8A6F7A">${o.xFmt ? o.xFmt(t) : Math.round(t)}</text>`; });
+  if (o.xLabel) s += `<text x="${L + w / 2}" y="${H - 2}" text-anchor="middle" fill="#8A6F7A">${o.xLabel}</text>`;
+  s += `<line x1="${L}" x2="${L + w}" y1="${T + h}" y2="${T + h}" stroke="#E3C6D0"/>`;
+  s += `<polyline fill="none" stroke="#8B2E4F" stroke-width="2.2" stroke-linejoin="round" points="${pts.map(p => X(p.x) + ',' + Y(p.y)).join(' ')}"/>`;
+  pts.forEach((p, i) => {
+    const ult = i === pts.length - 1;
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${ult ? 5.5 : 3.5}" fill="${ult ? '#D4547A' : '#8B2E4F'}" stroke="#fff" stroke-width="1.5">${p.tip ? `<title>${esc(p.tip)}</title>` : ''}</circle>`;
+  });
+  const u = pts[pts.length - 1];
+  s += `<text x="${Math.min(X(u.x), L + w - 20)}" y="${Y(u.y) - 10}" text-anchor="middle" fill="#D4547A" font-weight="700">${num(u.y, dec)}${o.un || ''}</text>`;
+  return s + '</svg>';
+}
+function barras(vals, labels, o = {}) {
+  const W = o.W || 400, H = o.H || 190, L = 30, R = 8, T = 16, B = 26, w = W - L - R, h = H - T - B;
+  const max = Math.max(1, ...vals), n = vals.length, bw = w / n;
+  const topo = Math.ceil(max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,-apple-system,Segoe UI,sans-serif" font-size="10.5">`;
+  [0, topo / 2, topo].forEach(v => {
+    const y = T + h - v / topo * h;
+    s += `<line x1="${L}" x2="${L + w}" y1="${y}" y2="${y}" stroke="#F2DDE4"/><text x="${L - 5}" y="${y + 3.5}" text-anchor="end" fill="#8A6F7A">${num(v, v % 1 ? 1 : 0)}</text>`;
+  });
+  vals.forEach((v, i) => {
+    const bh = v / topo * h, x = L + i * bw + bw * 0.14;
+    if (v > 0) s += `<rect x="${x}" y="${T + h - bh}" width="${bw * 0.72}" height="${bh}" rx="${Math.min(4, bw * 0.2)}" fill="${o.cor || '#D4547A'}"><title>${esc(labels[i])}: ${num(v, v % 1 ? 1 : 0)}</title></rect>`;
+    if (v > 0 && n <= 16) s += `<text x="${x + bw * 0.36}" y="${T + h - bh - 3}" text-anchor="middle" fill="#8B2E4F" font-size="10">${num(v, v % 1 ? 1 : 0)}</text>`;
+    if (i % (o.cada || 1) === 0) s += `<text x="${x + bw * 0.36}" y="${T + h + 14}" text-anchor="middle" fill="#8A6F7A">${esc(labels[i])}</text>`;
+  });
+  return s + '</svg>';
+}
+function listaBarras(itens, sufixo = '') {   // [[nome, valor, extra]]
+  if (!itens.length) return '<div class="muted">Nada registrado no período.</div>';
+  const max = Math.max(...itens.map(i => i[1]));
+  return itens.map(([n, v, ex]) => `<div class="hb"><span>${esc(n)}</span><div class="tr"><i style="width:${v / max * 100}%"></i></div><b>${v}${sufixo}${ex ? ` <small class="muted">${ex}</small>` : ''}</b></div>`).join('');
+}
+
+/* =============== GESTAÇÃO =============== */
+const FRUTA = {
+  4: ['🌱', 'uma semente de papoula', 0.1, null], 5: ['🌱', 'uma semente de gergelim', 0.2, null], 6: ['🫘', 'uma lentilha', 0.5, null],
+  7: ['🫐', 'um mirtilo', 1, null], 8: ['🍇', 'uma uva', 1.6, 1], 9: ['🍒', 'uma cereja', 2.3, 2], 10: ['🍓', 'um morango', 3.1, 4],
+  11: ['🍋', 'um limão pequeno', 4.1, 7], 12: ['🍑', 'um pêssego pequeno', 5.4, 14], 13: ['🫛', 'uma vagem de ervilha', 7.4, 23],
+  14: ['🍋', 'um limão-siciliano', 8.7, 43], 15: ['🍎', 'uma maçã', 10.1, 70], 16: ['🥑', 'um abacate', 11.6, 100],
+  17: ['🧅', 'uma cebola', 13, 140], 18: ['🍠', 'uma batata-doce', 14.2, 190], 19: ['🥭', 'uma manga', 15.3, 240],
+  20: ['🍌', 'uma banana', 25.6, 300], 21: ['🥕', 'uma cenoura', 26.7, 360], 22: ['🍆', 'uma berinjela pequena', 27.8, 430],
+  23: ['🍊', 'uma toranja', 28.9, 500], 24: ['🌽', 'uma espiga de milho', 30, 600], 25: ['🥦', 'uma couve-flor', 34.6, 660],
+  26: ['🥬', 'um pé de alface', 35.6, 760], 27: ['🥦', 'um brócolis', 36.6, 875], 28: ['🍆', 'uma berinjela', 37.6, 1000],
+  29: ['🎃', 'uma abóbora pequena', 38.6, 1150], 30: ['🥬', 'um repolho', 39.9, 1320], 31: ['🥥', 'um coco', 41.1, 1500],
+  32: ['🍈', 'um melão pequeno', 42.4, 1700], 33: ['🍍', 'um abacaxi', 43.7, 1900], 34: ['🍈', 'um melão cantalupo', 45, 2150],
+  35: ['🍈', 'um melão', 46.2, 2400], 36: ['🥬', 'uma alface-romana', 47.4, 2600], 37: ['🥬', 'uma acelga', 48.6, 2850],
+  38: ['🧅', 'um alho-poró', 49.8, 3100], 39: ['🍉', 'uma melancia pequena', 50.7, 3300], 40: ['🎃', 'uma abóbora', 51.2, 3450]
+};
+const SEMANA_TXT = {
+  3: 'Fase inicial: ovulação, fecundação e implantação. A contagem das semanas começa no 1º dia da última menstruação.',
+  4: 'O embrião acabou de se implantar no útero. A placenta e o saco gestacional começam a se formar.',
+  5: 'O coraçãozinho começa a se formar e o tubo neural, que vai virar cérebro e medula, está se desenvolvendo.',
+  6: 'O coração já começa a bater e pode aparecer no ultrassom. Surgem os brotos dos braços e das pernas.',
+  7: 'O cérebro cresce rápido e o rostinho começa a ganhar forma, com as aberturas dos olhos e das narinas.',
+  8: 'Os dedinhos começam a se separar e o bebê já faz pequenos movimentos, que você ainda não sente.',
+  9: 'Todos os órgãos principais já começaram a se formar e os músculos estão se desenvolvendo.',
+  10: 'Termina o período embrionário: a partir de agora o bebê é chamado de feto. Unhas e dentinhos começam a se formar.',
+  11: 'O bebê já abre e fecha as mãos e os ossos começam a endurecer.',
+  12: 'Aparecem os primeiros reflexos e os intestinos se acomodam dentro da barriga. É a época do ultrassom morfológico do 1º trimestre.',
+  13: 'Última semana do 1º trimestre. As cordas vocais estão se formando e, para muitas mulheres, os enjoos começam a melhorar.',
+  14: 'Começa o 2º trimestre! O bebê já faz caretas e o corpo passa a crescer mais rápido que a cabeça.',
+  15: 'O bebê já percebe a luz através da pele, mesmo de olhos fechados. O esqueleto continua se formando.',
+  16: 'Os músculos das costas e do pescoço ficam mais fortes. Algumas mães já sentem os primeiros movimentos, como bolhinhas.',
+  17: 'Começa a se formar a gordurinha que vai ajudar o bebê a se manter aquecido. As articulações já se movem.',
+  18: 'Os ouvidos já estão no lugar e o bebê começa a ouvir sons. Os movimentos ficam mais fáceis de perceber.',
+  19: 'A pele ganha o vérnix, uma camada protetora parecida com um creme. Os sentidos estão se desenvolvendo bastante.',
+  20: 'Metade da gestação! É a época do ultrassom morfológico do 2º trimestre. A partir de agora o tamanho é medido da cabeça aos pés.',
+  21: 'O bebê engole líquido amniótico e o sistema digestivo vai treinando. Os chutes ficam mais fortes.',
+  22: 'Sobrancelhas e cílios estão aparecendo e o bebê já sente o toque.',
+  23: 'O bebê ouve sua voz e as batidas do seu coração. Os pulmões estão se preparando para respirar.',
+  24: 'Os pulmões começam a produzir surfactante, uma substância importante para respirar depois do nascimento.',
+  25: 'O bebê está ganhando peso e a pele vai ficando menos enrugada. As mãos já exploram o rosto e o cordão.',
+  26: 'Os olhos começam a se abrir. O bebê reage a sons e pode se assustar com barulhos altos.',
+  27: 'Última semana do 2º trimestre. O bebê já tem ciclos de sono e vigília e pode ter soluços.',
+  28: 'Começa o 3º trimestre! O bebê já pisca e o cérebro está se desenvolvendo muito. Bom momento para prestar atenção nos movimentos.',
+  29: 'Músculos e pulmões continuam amadurecendo, e a cabeça cresce para acompanhar o cérebro.',
+  30: 'O bebê ganha peso rapidamente e a medula óssea já produz as células do sangue.',
+  31: 'O bebê já vira a cabeça de um lado para o outro e todos os sentidos estão funcionando.',
+  32: 'O bebê treina a respiração e muitos já ficam de cabeça para baixo.',
+  33: 'Os ossos endurecem, mas os do crânio continuam flexíveis para facilitar o parto.',
+  34: 'O sistema nervoso e os pulmões continuam amadurecendo.',
+  35: 'O espaço no útero está apertado: você pode sentir mais empurrões e rolagens do que chutes.',
+  36: 'O bebê ganha camadinhas de gordura e se prepara para descer na pelve.',
+  37: 'Os órgãos estão praticamente prontos; o bebê continua ganhando peso.',
+  38: 'O bebê continua ganhando peso e treinando sugar e engolir.',
+  39: 'Bebê a termo! Ele pode nascer a qualquer momento.',
+  40: 'Chegou a data provável do parto. Poucos bebês nascem exatamente nesse dia — mantenha contato com sua médica.',
+  41: 'Passou da data provável: sua médica vai acompanhar de perto e orientar os próximos passos.'
+};
+const ALERTA_GEST = ['Sangramento', 'Perda de líquido', 'Visão embaçada', 'Bebê mexendo menos', 'Ardência ao urinar', 'Inchaço súbito', 'Dor de cabeça forte'];
+const CHECK_DEF = [
+  ['Exames de sangue do 1º trimestre', 'início do pré-natal'], ['Urina e urocultura', '1º trimestre'],
+  ['Ultrassom inicial', '6 a 10 semanas'], ['Ultrassom morfológico do 1º trimestre', '11 a 14 semanas'],
+  ['Ultrassom morfológico do 2º trimestre', '20 a 24 semanas'], ['Curva glicêmica (TOTG)', '24 a 28 semanas'],
+  ['Vacina dTpa', 'a partir de 20 semanas'], ['Vacina da gripe', 'na campanha'],
+  ['Exames de sangue do 3º trimestre', '28 a 32 semanas'], ['Ultrassom do 3º trimestre', '32 a 36 semanas'],
+  ['Exame de estreptococo B', '35 a 37 semanas'], ['Mala da maternidade', 'até 34 semanas'], ['Plano de parto', '3º trimestre']
+];
+function dumEf() { const g = S.gest; return g.us?.data ? addD(g.us.data, -(g.us.sem * 7 + (g.us.dias || 0))) : g.dum; }
+function ig(d = hoje()) { const n = diff(dumEf(), d); return { n, s: Math.floor(n / 7), d: ((n % 7) + 7) % 7 }; }
+const igTxt = x => x.n < 0 ? 'antes da gestação' : pl(x.s, 'semana', 'semanas') + (x.d ? ' e ' + pl(x.d, 'dia', 'dias') : '');
+const igCurto = x => x.n < 0 ? '—' : `${x.s}s${x.d}d`;
+function mesGest(s) { let m = 1; [4, 8, 13, 17, 22, 27, 31, 35].forEach(l => { if (s > l) m++; }); return m; }
+const triGest = s => s < 14 ? 1 : s < 28 ? 2 : 3;
+const dpp = () => addD(dumEf(), 280);
+const fruta = s => s < 4 ? ['✨', 'algo ainda microscópico', null, null] : FRUTA[Math.min(40, s)];
+const semTxt = s => SEMANA_TXT[Math.min(41, Math.max(3, s))];
+const cmTxt = v => v < 1 ? num(v * 10, 0) + ' mm' : num(v, v < 10 ? 1 : 0) + ' cm';
+const gTxt = g => g == null ? 'menos de 1 g' : g >= 1000 ? num(g / 1000, 2).replace(/0$/, '') + ' kg' : num(g, 0) + ' g';
+function avisosGest(r, d) {
+  if (!r) return [];
+  const a = (r.sintomas || []).filter(x => ALERTA_GEST.includes(x));
+  if ((r.sintomas || []).includes('Contrações') && ig(d).s < 37) a.push('Contrações');
+  if (r.temp >= 37.8) a.push('febre (' + num(r.temp, 1) + ' °C)');
+  return a.map(x => x.charAt(0).toLowerCase() + x.slice(1));
+}
+function bebeSVG(s) {
+  const k = Math.min(1, Math.max(0, (s - 8) / 32)), sc = 0.36 + 0.62 * k;
+  let baby = '', cord = '';
+  if (s < 8) {
+    const r = 5 + Math.max(0, s) * 1.6;
+    baby = `<g transform="translate(110 112) rotate(25)"><ellipse rx="${r}" ry="${r * 1.35}" fill="#F6C1B2"/><circle cx="${-r * 0.2}" cy="${-r * 1.15}" r="${r * 0.8}" fill="#F8C9BB"/><circle cx="${-r * 0.55}" cy="${-r * 1.2}" r="${Math.max(1.2, r * 0.12)}" fill="#8B2E4F"/></g>`;
+  } else {
+    const rot = s >= 33 ? 165 : 0, rad = rot * Math.PI / 180;
+    const px = 110 + sc * (12 * Math.cos(rad) - 30 * Math.sin(rad)), py = 115 + sc * (12 * Math.sin(rad) + 30 * Math.cos(rad));
+    cord = `<path d="M ${px} ${py} C ${px + 30} ${py + 40}, 150 120, 186 160" stroke="#E88FA8" stroke-width="${3 + 2 * sc}" fill="none" stroke-linecap="round" opacity=".9"/>`;
+    baby = `<g transform="translate(110 115) rotate(${rot}) scale(${sc})">
+      <ellipse cx="8" cy="22" rx="50" ry="62" fill="#F6C1B2"/>
+      <ellipse cx="34" cy="58" rx="32" ry="20" transform="rotate(-35 34 58)" fill="#F2B3A3"/>
+      <ellipse cx="4" cy="82" rx="16" ry="10" fill="#F2B3A3"/>
+      <circle cx="-18" cy="-50" r="46" fill="#F8C9BB"/>
+      <ellipse cx="2" cy="-46" rx="8" ry="11" fill="#F2B3A3"/>
+      <path d="M -46 -52 q 7 6 14 0" stroke="#8B2E4F" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <circle cx="-42" cy="-34" r="7" fill="#F7A8BB" opacity=".75"/>
+      <path d="M -54 -26 q 5 4 10 0" stroke="#C2405F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-24" cy="6" rx="12" ry="26" transform="rotate(28 -24 6)" fill="#F2B3A3"/>
+      <circle cx="-36" cy="-16" r="10" fill="#F2B3A3"/>
+    </g>`;
+  }
+  return `<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ut" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#FFF3F6"/><stop offset=".72" stop-color="#FBD3DE"/><stop offset="1" stop-color="#F7A8BB"/></radialGradient></defs>
+    <circle cx="110" cy="112" r="100" fill="url(#ut)"/><circle cx="110" cy="112" r="100" fill="none" stroke="#F48FAA" stroke-width="3" opacity=".45"/>${cord}${baby}</svg>`;
+}
+const consultaEm = d => S.gest && S.gest.consultas.some(c => c.data === d);
+function renderHojeGest() {
+  const el = document.getElementById('v-hoje'), t = hoje(), g = S.gest, x = ig(t), s = Math.max(0, x.s);
+  const fr = fruta(s), falta = diff(t, dpp()), pct = Math.min(100, Math.max(0, x.n / 280 * 100));
+  const ola = `<div class="hello">Olá${S.cfg.nome ? ', ' + esc(S.cfg.nome.split(' ')[0]) : ''}! 👋</div>`;
+  const hero = `<div class="hero">${ICON.wave}<div class="t">Você está com</div><div class="v" style="font-size:28px">${igTxt(x)}</div>
+    <div class="s">${mesGest(s)}º mês · ${triGest(s)}º trimestre</div>
+    <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+    <div class="s" style="margin-top:6px">${falta > 0 ? 'Faltam ' + pl(falta, 'dia', 'dias') : falta === 0 ? 'Hoje é a data provável do parto!' : 'Passou ' + pl(-falta, 'dia', 'dias') + ' da data provável'} · DPP ${br(dpp())}</div></div>`;
+  const bebe = `<div class="card"><div class="bebe"><div>${bebeSVG(s)}</div>
+    <div><div class="fruit">${fr[0]}</div><div class="muted" style="margin-top:6px">Do tamanho de</div><b class="fr">${fr[1]}</b>
+    ${fr[2] ? `<div class="muted">~${cmTxt(fr[2])} · ~${gTxt(fr[3])}</div>` : '<div class="muted">as medidas aparecem a partir da 4ª semana</div>'}</div></div>
+    <div class="muted" style="font-size:11.5px;margin-top:8px">Medidas médias de referência${s < 20 ? ' (até a 19ª semana, medidas da cabeça ao bumbum)' : ''}. Os números do seu ultrassom podem ser diferentes.</div></div>`;
+  const semana = `<div class="card"><h2>Com ${pl(s, 'semana', 'semanas')}</h2><div>${semTxt(s)}</div></div>`;
+  // avisos dos últimos 3 dias
+  let avisos = [];
+  ultimosDias(3).forEach(d => avisosGest(S.days[d], d).forEach(a => avisos.push(a + ' (' + brc(d) + ')')));
+  const aviso = avisos.length ? `<div class="aviso"><b>Atenção:</b> você registrou ${avisos.join(', ')}. Na gestação, vale avisar sua médica ou procurar atendimento.</div>` : '';
+  const prox = g.consultas.filter(c => c.retorno && c.retorno >= t).map(c => c.retorno).sort()[0];
+  const pend = g.perguntas.filter(p => !p.ok).length;
+  const consCard = `<div class="card linkcard"><div class="ic">${ICON.calHeart}</div><div style="flex:1"><b>${prox ? 'Próxima consulta: ' + brc(prox) : 'Nenhum retorno marcado'}</b>
+    <span class="muted">${prox ? sem(prox) + ' · ' + (diff(t, prox) === 0 ? 'hoje' : 'em ' + pl(diff(t, prox), 'dia', 'dias')) + ' · ' : ''}${pl(pend, 'pergunta anotada', 'perguntas anotadas')}</span></div>
+    <button class="btn sec sm" onclick="ir('hist',{modo:'prenatal'})">Perguntas</button></div>`;
+  const ch = S.days[t]?.chutes || 0;
+  const mov = s >= 16 ? `<div class="card"><div class="row between"><div><h2 style="margin:0">Movimentos do bebê</h2><div class="muted">Hoje: ${pl(ch, 'movimento', 'movimentos')}</div></div>
+    <button class="btn" onclick="chuteHoje()">+1 👣</button></div></div>` : '';
+  const r = S.days[t];
+  el.innerHTML = ola + hero + aviso + bebe + semana + consCard + mov + `
+    <div class="tiles">
+      <button class="tile" onclick="ir('hist',{modo:'consultas'})">${ICON.calHeart}Consultas</button>
+      <button class="tile" onclick="ir('graf')">${ICON.bars}Peso</button>
+      <button class="tile" onclick="ir('hist',{modo:'fotos'})">${ICON.heart}Ultrassom</button>
+      <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
+    </div>
+    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+      <div style="margin-top:10px">${temRegistro(r) ? resumoDia(r) : '<span class="muted">Nada registrado hoje ainda. Anote enjoos, febre, remédios, peso…</span>'}</div></div>`;
+}
+function chuteHoje() { const t = hoje(); const r = S.days[t] || (S.days[t] = {}); r.chutes = (r.chutes || 0) + 1; save(); renderHoje(); toast('Movimento registrado 👣'); }
+
+/* consultas */
+function htmlConsultas() {
+  const cs = [...S.gest.consultas].sort((a, b) => b.data.localeCompare(a.data));
+  let h = `<div class="card"><div class="row between"><h2 style="margin:0">Consultas e exames</h2><button class="btn sec sm" onclick="ir('cons')">+ Nova</button></div>`;
+  if (!cs.length) h += `<div class="muted" style="margin-top:10px">Nenhuma consulta registrada. Depois de cada consulta ou ultrassom, anote aqui o que a médica disse.</div>`;
+  cs.forEach(c => {
+    const p = [];
+    if (c.peso) p.push(`<span class="pill">${num(c.peso, 1)} kg</span>`);
+    if (c.pa) p.push(`<span class="pill">PA ${esc(c.pa)}</span>`);
+    if (c.bcf) p.push(`<span class="pill">❤️ ${esc(c.bcf)} bpm</span>`);
+    if (c.au) p.push(`<span class="pill">AU ${num(c.au, 0)} cm</span>`);
+    if (c.usPeso) p.push(`<span class="pill lav">Bebê ~${gTxt(+c.usPeso)}</span>`);
+    if (c.usComp) p.push(`<span class="pill lav">${num(c.usComp, 1)} cm</span>`);
+    h += `<div class="d lst" onclick="ir('cons',{id:'${c.id}'})">
+      <div class="row between"><b>${br(c.data)}</b><span class="muted">${esc(c.tipo)} · ${igCurto(ig(c.data))}</span></div>
+      ${c.prof ? `<div class="muted">${esc(c.prof)}</div>` : ''}
+      ${p.length ? `<div class="chips" style="margin-top:6px">${p.join('')}</div>` : ''}
+      ${c.exames ? `<div class="muted" style="margin-top:6px">Exames: ${esc(c.exames)}</div>` : ''}
+      ${c.notas ? `<div class="muted" style="margin-top:4px">${esc(c.notas)}</div>` : ''}
+      ${c.retorno ? `<div style="margin-top:6px;font-size:13.5px;color:var(--rose)">Retorno: ${br(c.retorno)}</div>` : ''}</div>`;
+  });
+  return h + '</div>';
+}
+let consId = null;
+function abrirConsulta(id) {
+  consId = id || null;
+  const c = (id && S.gest.consultas.find(x => x.id === id)) || { data: hoje(), tipo: 'Consulta' };
+  const v = k => esc(c[k] ?? '');
+  document.getElementById('v-cons').innerHTML = `<div class="card">
+    <h2>${id ? 'Editar consulta' : 'Nova consulta / exame'}</h2>
+    <label class="f">Data</label><input type="date" id="kData" value="${v('data')}" onchange="document.getElementById('kIG').textContent=this.value?igTxt(ig(this.value))+' de gestação':''">
+    <div class="muted" id="kIG" style="margin-top:6px">${c.data ? igTxt(ig(c.data)) + ' de gestação' : ''}</div>
+    <div class="two"><div><label class="f">Tipo</label><select id="kTipo">${['Consulta', 'Ultrassom', 'Exames', 'Pronto-atendimento', 'Outro'].map(o => `<option ${o === c.tipo ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+      <div><label class="f">Médica / local</label><input type="text" id="kProf" value="${v('prof')}"></div></div>
+    <div class="two"><div><label class="f">Seu peso (kg)</label><input type="number" step="0.1" inputmode="decimal" id="kPeso" value="${v('peso')}"></div>
+      <div><label class="f">Pressão</label><input type="text" id="kPA" placeholder="ex.: 12x8" value="${v('pa')}"></div></div>
+    <div class="two"><div><label class="f">Batimentos do bebê (bpm)</label><input type="number" inputmode="numeric" id="kBCF" value="${v('bcf')}"></div>
+      <div><label class="f">Altura uterina (cm)</label><input type="number" step="0.5" inputmode="decimal" id="kAU" value="${v('au')}"></div></div>
+    <label class="f">Ultrassom — medidas do bebê</label>
+    <div class="two"><input type="number" inputmode="numeric" id="kUsPeso" placeholder="Peso estimado (g)" value="${v('usPeso')}">
+      <input type="number" step="0.1" inputmode="decimal" id="kUsComp" placeholder="Comprimento (cm)" value="${v('usComp')}"></div>
+    <label class="f">Exames pedidos / resultados</label><textarea id="kExames">${v('exames')}</textarea>
+    <label class="f">O que a médica disse / anotações</label><textarea id="kNotas">${v('notas')}</textarea>
+    <label class="f">Próximo retorno</label><input type="date" id="kRetorno" value="${v('retorno')}">
+    <div class="row" style="margin-top:16px">
+      <button class="btn" style="flex:1" onclick="salvarConsulta()">Salvar</button>
+      ${id ? `<button class="btn danger" onclick="excluirConsulta()">Excluir</button>` : ''}
+      <button class="btn ghost" onclick="ir('hist',{modo:'consultas'})">Cancelar</button>
+    </div></div>`;
+}
+function salvarConsulta() {
+  const val = id => document.getElementById(id).value.trim();
+  const nn = id => { const x = val(id).replace(',', '.'); return x ? parseFloat(x) : null; };
+  if (!val('kData')) { alert('Escolha a data.'); return; }
+  const c = { id: consId || uid(), data: val('kData'), tipo: val('kTipo'), prof: val('kProf'), peso: nn('kPeso'), pa: val('kPA'), bcf: nn('kBCF'), au: nn('kAU'),
+    usPeso: nn('kUsPeso'), usComp: nn('kUsComp'), exames: val('kExames'), notas: val('kNotas'), retorno: val('kRetorno') };
+  Object.keys(c).forEach(k => { if (c[k] === null || c[k] === '') delete c[k]; });
+  const i = S.gest.consultas.findIndex(x => x.id === c.id);
+  if (i >= 0) S.gest.consultas[i] = c; else S.gest.consultas.push(c);
+  save(); toast('Consulta salva ✓'); ir('hist', { modo: 'consultas' });
+}
+function excluirConsulta() {
+  if (!confirm('Excluir esta consulta?')) return;
+  S.gest.consultas = S.gest.consultas.filter(x => x.id !== consId); save(); ir('hist', { modo: 'consultas' });
+}
+
+/* perguntas e checklist */
+let verFeitas = false;
+function chkHtml(lista, it) {
+  return `<div class="chk ${it.ok ? 'done' : ''}"><input type="checkbox" ${it.ok ? 'checked' : ''} onchange="tgItem('${lista}','${it.id}')">
+    <div class="t">${esc(it.texto)}${it.dica ? `<div class="muted" style="font-size:12.5px">${esc(it.dica)}</div>` : ''}${it.ok && it.quando ? `<div class="muted" style="font-size:12px">✓ ${brc(it.quando)}</div>` : ''}</div>
+    <button class="x" onclick="delItem('${lista}','${it.id}')" aria-label="Remover">✕</button></div>`;
+}
+function htmlPrenatal() {
+  const g = S.gest, pend = g.perguntas.filter(p => !p.ok), feitas = g.perguntas.filter(p => p.ok);
+  return `<div class="card"><h2>Perguntas para a próxima consulta</h2>
+    <div class="row" style="flex-wrap:nowrap"><input type="text" id="pNova" placeholder="O que quer perguntar?" onkeydown="if(event.key==='Enter')addItem('perguntas','pNova')"><button class="btn sec" onclick="addItem('perguntas','pNova')">Anotar</button></div>
+    <div style="margin-top:8px">${pend.map(p => chkHtml('perguntas', p)).join('') || '<div class="muted" style="padding:8px 0">Nenhuma pergunta pendente.</div>'}</div>
+    ${feitas.length ? `<button class="btn ghost sm" style="margin-top:8px" onclick="verFeitas=!verFeitas;renderHist()">${verFeitas ? 'Esconder' : 'Ver'} respondidas (${feitas.length})</button>${verFeitas ? feitas.map(p => chkHtml('perguntas', p)).join('') : ''}` : ''}
+  </div>
+  <div class="card"><h2>Exames e vacinas do pré-natal</h2>
+    <div class="muted" style="font-size:13px">Lista de referência — marque, remova ou acrescente conforme o que sua médica pedir.</div>
+    <div style="margin-top:6px">${g.check.map(c => chkHtml('check', c)).join('')}</div>
+    <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input type="text" id="cNovo" placeholder="Outro exame ou tarefa" onkeydown="if(event.key==='Enter')addItem('check','cNovo')"><button class="btn sec" onclick="addItem('check','cNovo')">Adicionar</button></div>
+  </div>`;
+}
+function tgItem(l, id) { const it = S.gest[l].find(x => x.id === id); if (!it) return; it.ok = !it.ok; it.quando = it.ok ? hoje() : null; save(); renderHist(); }
+function delItem(l, id) { const it = S.gest[l].find(x => x.id === id); if (!it || !confirm('Remover "' + it.texto + '"?')) return; S.gest[l] = S.gest[l].filter(x => x.id !== id); save(); renderHist(); }
+function addItem(l, inpId) { const v = document.getElementById(inpId).value.trim(); if (!v) return; S.gest[l].push({ id: uid(), texto: v, ok: false, criado: hoje() }); save(); renderHist(); }
+
+/* fotos (IndexedDB) */
+let _db, _urls = [];
+function idb() {
+  return _db || (_db = new Promise((res, rej) => {
+    const r = indexedDB.open('meuciclo-fotos', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+}
+async function fotosTodas() {
+  const db = await idb();
+  return new Promise(res => { const out = []; const c = db.transaction('fotos').objectStore('fotos').openCursor();
+    c.onsuccess = e => { const cur = e.target.result; if (cur) { out.push(cur.value); cur.continue(); } else res(out); }; c.onerror = () => res(out); });
+}
+async function fotoOp(op, v) {
+  const db = await idb();
+  return new Promise((res, rej) => { const tx = db.transaction('fotos', 'readwrite'); const st = tx.objectStore('fotos'); op === 'put' ? st.put(v) : st.delete(v); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+}
+function htmlFotos() {
+  setTimeout(carregarFotos, 0);
+  return `<div class="card"><div class="row between"><h2 style="margin:0">Fotos do ultrassom</h2><button class="btn sec sm" onclick="document.getElementById('fotoIn').click()">+ Adicionar</button></div>
+    <input type="file" id="fotoIn" accept="image/*" multiple class="hide" onchange="addFotos(this)">
+    <div class="muted" style="font-size:12.5px;margin-top:6px">As fotos ficam só neste aparelho e não entram no backup — guarde as originais também.</div>
+    <div class="fotos" id="fotosGrid" style="margin-top:12px"><span class="muted">Carregando…</span></div></div>`;
+}
+async function carregarFotos() {
+  const el = document.getElementById('fotosGrid'); if (!el) return;
+  _urls.forEach(u => URL.revokeObjectURL(u)); _urls = [];
+  let fs = [];
+  try { fs = (await fotosTodas()).filter(f => !f.gest || f.gest === S.gest.inicio).sort((a, b) => b.data.localeCompare(a.data)); } catch (e) {}
+  if (!fs.length) { el.innerHTML = '<span class="muted">Nenhuma foto ainda.</span>'; return; }
+  el.innerHTML = fs.map(f => { const u = URL.createObjectURL(f.blob); _urls.push(u);
+    return `<div class="ft" onclick="verFoto('${f.id}')"><img src="${u}" alt=""><span>${brc(f.data)} · ${igCurto(ig(f.data))}</span></div>`; }).join('');
+}
+async function reduzir(file) {
+  try {
+    const bmp = await createImageBitmap(file); const m = 1600, k = Math.min(1, m / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(b => r(b || file), 'image/jpeg', 0.85));
+  } catch (e) { return file; }
+}
+async function addFotos(inp) {
+  const files = [...inp.files]; inp.value = ''; if (!files.length) return;
+  let d = prompt('Data do ultrassom (dd/mm/aaaa):', br(hoje()));
+  if (d === null) return;
+  const m = d.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const data = m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : hoje();
+  toast('Salvando…');
+  for (const f of files) { try { await fotoOp('put', { id: uid(), data, legenda: '', gest: S.gest.inicio, blob: await reduzir(f) }); } catch (e) { alert('Não foi possível salvar uma das fotos.'); } }
+  toast('Foto salva ✓'); carregarFotos();
+}
+async function verFoto(id) {
+  const f = (await fotosTodas()).find(x => x.id === id); if (!f) return;
+  const u = URL.createObjectURL(f.blob);
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<img src="${u}" alt=""><div style="color:#fff;margin:10px 0 6px">${br(f.data)} · ${igTxt(ig(f.data))}</div>
+    <input type="text" id="fLeg" placeholder="Legenda (ex.: morfológico)" value="${esc(f.legenda || '')}" style="max-width:420px">
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="fSal">Salvar legenda</button><button class="btn danger" id="fDel">Excluir</button><button class="btn ghost" id="fFec" style="color:#fff">Fechar</button></div>`;
+  document.body.appendChild(ov);
+  const fechar = () => { URL.revokeObjectURL(u); ov.remove(); };
+  ov.querySelector('#fFec').onclick = fechar;
+  ov.querySelector('#fSal').onclick = async () => { f.legenda = ov.querySelector('#fLeg').value.trim(); await fotoOp('put', f); toast('Legenda salva'); fechar(); };
+  ov.querySelector('#fDel').onclick = async () => { if (!confirm('Excluir esta foto?')) return; await fotoOp('del', f.id); fechar(); carregarFotos(); };
+}
+
+/* insights da gestação */
+function pontosPeso() {
+  const ini = dumEf(), m = {};
+  Object.keys(S.days).forEach(d => { if (d >= ini && S.days[d].peso) m[d] = S.days[d].peso; });
+  S.gest.consultas.forEach(c => { if (c.peso && c.data >= ini) m[c.data] = c.peso; });
+  return Object.keys(m).sort().map(d => ({ x: ig(d).n / 7, y: m[d], d, tip: br(d) + ' · ' + num(m[d], 1) + ' kg' }));
+}
+function insightsGest() {
+  const g = S.gest, pts = pontosPeso(), t = hoje();
+  let resumo = '';
+  if (pts.length) {
+    const u = pts[pts.length - 1], base = g.pesoPre || pts[0].y, ganho = u.y - base;
+    resumo = `<div class="two" style="margin-bottom:10px"><div class="stat"><b>${num(u.y, 1)} kg</b><span>último registro (${brc(u.d)})</span></div>
+      <div class="stat"><b>${ganho >= 0 ? '+' : ''}${num(ganho, 1)} kg</b><span>${g.pesoPre ? 'desde antes da gestação' : 'desde ' + brc(pts[0].d)}</span></div></div>`;
+  }
+  const xMax = Math.max(12, Math.ceil(Math.max(ig(t).n / 7, ...pts.map(p => p.x))));
+  const peso = `<div class="card"><h2>Peso na gestação</h2>${resumo}<div class="chartwrap">${linha(pts, { xFmt: v => Math.round(v) + 's', xLabel: 'semanas de gestação', yDec: 1, un: ' kg', folga: 1,
+    xMin: Math.max(0, Math.floor(Math.min(...pts.map(p => p.x), 99)) - 1), xMax, vazio: 'Registre seu peso (no + ou nas consultas) para ver o gráfico.' })}</div>
+    <div class="muted" style="font-size:12px;margin-top:6px">${g.pesoPre ? '' : 'Dica: informe o peso de antes da gestação em Mais para ver o ganho total. '}Sua médica é quem avalia se o ganho está adequado para você.</div></div>`;
+  const dias14 = ultimosDias(14);
+  const mov = ig(t).s >= 16 ? `<div class="card"><h2>Movimentos — últimos 14 dias</h2><div class="chartwrap">${barras(dias14.map(d => S.days[d]?.chutes || 0), dias14.map(d => d.slice(8)), { cada: 2 })}</div></div>` : '';
+  const cnt = {};
+  ultimosDias(28).forEach(d => (S.days[d]?.sintomas || []).forEach(s => cnt[s] = (cnt[s] || 0) + 1));
+  const sint = `<div class="card"><h2>Sintomas — últimas 4 semanas</h2>${listaBarras(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10), 'd')}</div>`;
+  const pa = g.consultas.filter(c => c.pa).sort((a, b) => a.data.localeCompare(b.data)).slice(-8);
+  const paCard = pa.length ? `<div class="card"><h2>Pressão nas consultas</h2>${pa.map(c => `<div class="row between" style="padding:6px 0;border-top:1px solid var(--line)"><span>${br(c.data)} <span class="muted">· ${igCurto(ig(c.data))}</span></span><b>${esc(c.pa)}</b></div>`).join('')}</div>` : '';
+  return peso + mov + sint + paCard;
+}
+
+/* configuração da gestação (em Mais) */
+function gestCardHtml() {
+  const g = S.gest;
+  if (!g) {
+    const ult = [...S.starts].sort().pop() || '';
+    return `<h2>Começar acompanhamento da gestação 🤰</h2>
+      <div class="muted">A idade gestacional é contada a partir do 1º dia da última menstruação (DUM).</div>
+      <label class="f">Data da última menstruação (DUM)</label><input type="date" id="gDum" value="${ult}">
+      <label class="f">Seu peso antes de engravidar (kg) — opcional</label><input type="number" step="0.1" inputmode="decimal" id="gPesoPre">
+      <button class="btn full" style="margin-top:14px" onclick="iniciarGest()">Começar</button>`;
+  }
+  const x = ig();
+  return `<h2>Dados da gestação</h2>
+    <div class="muted">Hoje: <b>${igTxt(x)}</b> · DPP: <b>${br(dpp())}</b></div>
+    <label class="f">Data da última menstruação (DUM)</label><input type="date" id="gDum" value="${g.dum}">
+    <label class="f">Peso antes de engravidar (kg)</label><input type="number" step="0.1" inputmode="decimal" id="gPesoPre" value="${g.pesoPre ?? ''}">
+    <label class="f">Correção pelo ultrassom (opcional)</label>
+    <div class="muted" style="font-size:12.5px;margin-bottom:6px">Se a médica ajustou a idade gestacional pelo 1º ultrassom, informe a data do exame e a idade que ele mostrou.</div>
+    <input type="date" id="gUsData" value="${g.us?.data || ''}">
+    <div class="two" style="margin-top:8px"><div><label class="f" style="margin:0 0 4px">Semanas</label><input type="number" id="gUsSem" min="0" max="42" value="${g.us?.sem ?? ''}"></div><div><label class="f" style="margin:0 0 4px">Dias</label><input type="number" id="gUsDias" min="0" max="6" value="${g.us?.dias ?? ''}"></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn" style="flex:1" onclick="salvarGestDados()">Salvar</button><button class="btn danger" onclick="encerrarGest()">Encerrar gestação</button></div>`;
+}
+function iniciarGest() {
+  const dum = document.getElementById('gDum').value;
+  if (!dum) { alert('Informe a data da última menstruação.'); return; }
+  const pp = parseFloat(document.getElementById('gPesoPre').value.replace(',', '.'));
+  S.gest = { inicio: hoje(), dum, pesoPre: isNaN(pp) ? null : pp, us: null, consultas: [], perguntas: [], check: CHECK_DEF.map(([t, d]) => ({ id: uid(), texto: t, dica: d, ok: false })) };
+  S.cfg.fase = 'gest'; save(); toast('Parabéns! 💕'); ir('hoje');
+}
+function salvarGestDados() {
+  const g = S.gest, v = id => document.getElementById(id).value;
+  if (v('gDum')) g.dum = v('gDum');
+  const pp = parseFloat(v('gPesoPre').replace(',', '.')); g.pesoPre = isNaN(pp) ? null : pp;
+  g.us = v('gUsData') && v('gUsSem') !== '' ? { data: v('gUsData'), sem: +v('gUsSem'), dias: +(v('gUsDias') || 0) } : null;
+  save(); toast('Dados salvos'); renderMais();
+}
+function encerrarGest(silencioso) {
+  if (!silencioso && !confirm('Encerrar o acompanhamento desta gestação? Tudo fica guardado no histórico e o app volta para o modo Ciclo.')) return;
+  S.gest.fim = hoje(); S.gestHist.push(S.gest); S.gest = null; S.cfg.fase = 'ciclo'; save();
+  if (!silencioso) { toast('Gestação encerrada'); ir('hoje'); }
+}
+function mudarFase(k) {
+  if (k === S.cfg.fase) return;
+  if (S.gest && S.cfg.fase === 'gest') {
+    if (!confirm('Há uma gestação em acompanhamento. Encerrar a gestação e mudar de fase?\n(Os registros ficam guardados.)')) return;
+    encerrarGest(true);
+  }
+  S.cfg.fase = k; save(); renderMais(); renderHeader();
+  if (k === 'gest' && !S.gest) setTimeout(() => document.getElementById('cGestCard').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+  else toast('Fase alterada');
+}
+
+function relGest() {
+  const g = S.gest, x = ig(), nome = S.cfg.nome ? ' — ' + esc(S.cfg.nome) : '';
+  let h = `<h1>Acompanhamento da gestação${nome}</h1>
+    <div>Gerado em ${br(hoje())} · <b>${igTxt(x)}</b> (${mesGest(Math.max(0, x.s))}º mês, ${triGest(Math.max(0, x.s))}º trimestre)</div>
+    <div>DUM: ${br(g.dum)}${g.us ? ` · idade gestacional corrigida pelo ultrassom de ${br(g.us.data)} (${g.us.sem}s${g.us.dias || 0}d)` : ''} · DPP: <b>${br(dpp())}</b></div>
+    ${g.pesoPre ? `<div>Peso antes da gestação: ${num(g.pesoPre, 1)} kg</div>` : ''}`;
+  const cs = [...g.consultas].sort((a, b) => a.data.localeCompare(b.data));
+  h += `<h3>Consultas e exames</h3>`;
+  h += cs.length ? `<table><tr><th>Data</th><th>IG</th><th>Tipo</th><th>Peso</th><th>PA</th><th>BCF</th><th>AU</th><th>Ultrassom</th><th>Exames</th><th>Anotações</th><th>Retorno</th></tr>
+    ${cs.map(c => `<tr><td>${brc(c.data)}</td><td>${igCurto(ig(c.data))}</td><td>${esc(c.tipo)}${c.prof ? '<br><small>' + esc(c.prof) + '</small>' : ''}</td><td>${c.peso ? num(c.peso, 1) : ''}</td><td>${esc(c.pa || '')}</td><td>${c.bcf || ''}</td><td>${c.au || ''}</td>
+    <td>${[c.usPeso ? gTxt(+c.usPeso) : '', c.usComp ? num(c.usComp, 1) + ' cm' : ''].filter(Boolean).join(' · ')}</td><td>${esc(c.exames || '')}</td><td>${esc(c.notas || '')}</td><td>${c.retorno ? brc(c.retorno) : ''}</td></tr>`).join('')}</table>` : '<div>Nenhuma consulta registrada.</div>';
+  const pts = pontosPeso();
+  if (pts.length >= 2) h += `<h3>Peso</h3>${linha(pts, { W: 700, H: 220, xFmt: v => Math.round(v) + 's', xLabel: 'semanas de gestação', yDec: 1, un: ' kg' })}`;
+  const pend = g.perguntas.filter(p => !p.ok);
+  if (pend.length) h += `<h3>Perguntas para a consulta</h3><ul>${pend.map(p => `<li>${esc(p.texto)}</li>`).join('')}</ul>`;
+  h += `<h3>Exames e vacinas</h3><table><tr><th>Item</th><th>Quando</th><th>Situação</th></tr>${g.check.map(c => `<tr><td>${esc(c.texto)}</td><td>${esc(c.dica || '')}</td><td>${c.ok ? 'feito' + (c.quando ? ' em ' + brc(c.quando) : '') : 'pendente'}</td></tr>`).join('')}</table>`;
+  const dias = Object.keys(S.days).filter(d => d >= dumEf() && temRegistro(S.days[d])).sort();
+  h += `<h3>Registros diários</h3>`;
+  h += dias.length ? `<table><tr><th>Data</th><th>IG</th><th>Sintomas</th><th>Temp.</th><th>Peso</th><th>Movim.</th><th>Remédios</th><th>Obs.</th></tr>
+    ${dias.map(d => { const r = S.days[d], av = avisosGest(r, d).length;
+      return `<tr${av ? ' style="font-weight:600"' : ''}><td>${brc(d)}</td><td>${igCurto(ig(d))}</td><td>${esc((r.sintomas || []).join(', '))}</td><td>${r.temp ? num(r.temp, 1) : ''}</td><td>${r.peso ? num(r.peso, 1) : ''}</td><td>${r.chutes || ''}</td><td>${esc((r.remedios || []).join(', '))}</td><td>${esc(r.nota || '')}</td></tr>`; }).join('')}</table>` : '<div>Sem registros diários.</div>';
+  return h;
+}
+
+/* =============== PERIMENOPAUSA / MENOPAUSA =============== */
+const MRS_Q = [
+  ['Ondas de calor, suor', 'episódios de suor, calorões'],
+  ['Desconforto no coração', 'batimento acelerado, palpitação, aperto no peito'],
+  ['Problemas de sono', 'dificuldade para dormir, acordar durante a noite ou cedo demais'],
+  ['Humor depressivo', 'sentir-se para baixo, triste, sem ânimo, vontade de chorar'],
+  ['Irritabilidade', 'nervosismo, tensão, sentir-se agressiva'],
+  ['Ansiedade', 'inquietação, sensação de pânico'],
+  ['Esgotamento físico e mental', 'cansaço, dificuldade de memória e concentração'],
+  ['Problemas sexuais', 'mudança no desejo, na atividade e na satisfação sexual'],
+  ['Problemas na bexiga', 'dificuldade para urinar, mais vontade de urinar, perda de urina'],
+  ['Ressecamento vaginal', 'sensação de secura ou ardor, dificuldade na relação'],
+  ['Desconforto muscular e nas articulações', 'dores nas juntas, dores reumáticas']
+];
+const MRS_OPT = ['Nenhum', 'Leve', 'Moderado', 'Forte', 'Muito forte'];
+function mrsScore(r) { const s = ix => ix.reduce((a, i) => a + r[i], 0); return { total: s([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), som: s([0, 1, 2, 10]), psi: s([3, 4, 5, 6]), uro: s([7, 8, 9]) }; }
+let MR = [];
+function abrirMRS() {
+  MR = new Array(11).fill(null);
+  document.getElementById('v-mrs').innerHTML = `<div class="card mrs"><h2>Questionário de sintomas (MRS)</h2>
+    <div class="muted">Escala usada por médicos para acompanhar os sintomas da menopausa. Marque como cada um esteve <b>nas últimas semanas</b>.</div>
+    ${MRS_Q.map((q, i) => `<div class="q"><b>${i + 1}. ${q[0]}</b><div class="muted" style="font-size:12.5px">${q[1]}</div>
+      <div class="opts" id="mq${i}">${MRS_OPT.map((o, v) => `<button onclick="mrsSel(${i},${v})">${o}</button>`).join('')}</div></div>`).join('')}
+    <div class="row" style="margin-top:14px"><button class="btn" style="flex:1" onclick="salvarMRS()">Salvar respostas</button><button class="btn ghost" onclick="ir('graf')">Cancelar</button></div></div>`;
+}
+function mrsSel(i, v) { MR[i] = v; document.querySelectorAll('#mq' + i + ' button').forEach((b, k) => b.classList.toggle('on', k === v)); }
+function salvarMRS() {
+  if (MR.some(v => v === null)) { alert('Responda todas as perguntas (pode ser "Nenhum").'); return; }
+  S.meno.mrs = S.meno.mrs.filter(m => m.data !== hoje()); S.meno.mrs.push({ data: hoje(), r: [...MR] });
+  save(); toast('Respostas salvas ✓'); ir('graf');
+}
+function ultimaMenst() { let u = null; Object.keys(S.days).forEach(d => { if (S.days[d].fluxo && (!u || d > u)) u = d; }); S.starts.forEach(d => { if (!u || d > u) u = d; }); return u; }
+const fogDia = d => (S.days[d]?.fogT || []).length;
+function resumoSemana() {
+  const a = ultimosDias(7), b = ultimosDias(7, addD(hoje(), -7));
+  const fa = a.reduce((s, d) => s + fogDia(d), 0), fb = b.reduce((s, d) => s + fogDia(d), 0);
+  const suor = a.filter(d => (S.days[d]?.sintomas || []).includes('Suor noturno')).length;
+  const sonoRuim = a.filter(d => S.days[d]?.sono === 'Ruim').length;
+  const cnt = {}; a.forEach(d => (S.days[d]?.sintomas || []).forEach(s => cnt[s] = (cnt[s] || 0) + 1));
+  const top = Object.entries(cnt).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  return { fa, fb, suor, sonoRuim, top, reg: a.filter(d => temRegistro(S.days[d])).length };
+}
+function htmlResumoSemana() {
+  const r = resumoSemana(), dlt = r.fa - r.fb;
+  const comp = r.fb || r.fa ? (dlt === 0 ? 'igual à semana anterior' : `${Math.abs(dlt)} a ${dlt > 0 ? 'mais' : 'menos'} que a semana anterior`) : 'sem registros';
+  return `<div class="card"><h2>Sua semana</h2>
+    <div class="two"><div class="stat"><b>🔥 ${r.fa}</b><span>fogachos · ${comp}</span></div>
+    <div class="stat"><b>${r.suor}</b><span>${r.suor === 1 ? 'noite' : 'noites'} com suor noturno</span></div>
+    <div class="stat"><b>${r.sonoRuim}</b><span>${r.sonoRuim === 1 ? 'noite' : 'noites'} de sono ruim</span></div>
+    <div class="stat"><b>${r.reg}/7</b><span>dias com registro</span></div></div>
+    ${r.top.length ? `<div class="muted" style="margin-top:10px">Mais frequentes: ${r.top.map(([n, c]) => `${esc(n)} (${c}d)`).join(', ')}</div>` : ''}</div>`;
+}
+function renderHojeMeno() {
+  const el = document.getElementById('v-hoje'), t = hoje(), u = ultimaMenst(), dsm = u ? diff(u, t) : null;
+  const ola = `<div class="hello">Olá${S.cfg.nome ? ', ' + esc(S.cfg.nome.split(' ')[0]) : ''}! 👋</div>`;
+  let hero;
+  if (u === null) hero = `<div class="hero">${ICON.wave}<div class="t">Para começar</div><div class="v" style="font-size:24px">registre sua última menstruação</div><div class="s"><button class="btn sm" style="margin-top:8px" onclick="ir('reg',{vazio:true})">Registrar</button></div></div>`;
+  else hero = `<div class="hero">${ICON.wave}<div class="t">${dsm === 0 ? 'Menstruação' : 'Sem menstruar há'}</div><div class="v">${dsm === 0 ? 'hoje' : dsm < 60 ? pl(dsm, 'dia', 'dias') : pl(Math.floor(dsm / 30.44), 'mês', 'meses')}</div>
+    <div class="s">Última: ${br(u)}${dsm >= 60 ? ' · ' + dsm + ' dias' : ''}</div><div class="drop">${ICON.drop}</div></div>`;
+  const marco = dsm >= 365 ? `<div class="card" style="border-color:var(--pink)"><b style="color:var(--wine)">12 meses ou mais sem menstruar</b><div class="muted">Pela definição médica, isso caracteriza a menopausa. Vale conversar com sua médica.</div></div>` : '';
+  const ft = S.days[t]?.fogT || [], uh = ft.filter(Boolean).pop();
+  const fogCard = `<div class="card"><button class="btn full fogbtn" onclick="fogAgora()">🔥 Registrar fogacho agora</button>
+    <div class="muted" style="text-align:center;margin-top:8px">Hoje: ${pl(ft.length, 'fogacho', 'fogachos')}${uh ? ' · último às ' + uh : ''}</div></div>`;
+  const ultMrs = S.meno.mrs.map(m => m.data).sort().pop();
+  const mrsCard = !ultMrs || diff(ultMrs, t) >= 30 ? `<div class="card linkcard"><div class="ic">${ICON.doc}</div><div style="flex:1"><b>Questionário do mês</b><span class="muted">${ultMrs ? 'Último em ' + br(ultMrs) : 'Leva 1 minuto'} · ajuda a ver a evolução</span></div><button class="btn sec sm" onclick="ir('mrs')">Responder</button></div>` : '';
+  const venc = S.meno.exames.map(e => ({ e, p: e.ultima ? addMeses(e.ultima, +e.meses || 12) : null })).filter(x => x.p && diff(t, x.p) <= 30).sort((a, b) => a.p.localeCompare(b.p));
+  const exCard = venc.length ? `<div class="card"><h2>Lembretes de exames</h2>${venc.map(x => `<div class="row between" style="padding:5px 0"><span>${esc(x.e.nome)}</span><span class="${x.p < t ? '' : 'muted'}" style="${x.p < t ? 'color:#a33;font-weight:600' : ''}">${x.p < t ? 'atrasado desde ' : 'vence '}${brc(x.p)}</span></div>`).join('')}
+    <button class="btn sec sm" style="margin-top:8px" onclick="ir('hist',{modo:'saude'})">Atualizar</button></div>` : '';
+  const trat = S.meno.tratamentos.filter(x => !x.fim);
+  const tratCard = trat.length ? `<div class="card linkcard"><div class="ic" style="background:var(--lav-soft)"><span style="color:var(--lav);display:flex">${ICON.pill}</span></div><div><b style="color:var(--lav)">Em tratamento</b><span class="muted">${trat.map(x => esc(x.nome) + ' desde ' + brc(x.inicio)).join(' · ')}</span></div></div>` : '';
+  const r = S.days[t];
+  el.innerHTML = ola + hero + marco + fogCard + htmlResumoSemana() + mrsCard + exCard + tratCard + `
+    <div class="tiles">
+      <button class="tile" onclick="ir('hist',{modo:'cal'})">${ICON.cal}Calendário</button>
+      <button class="tile" onclick="ir('graf')">${ICON.bars}Estatísticas</button>
+      <button class="tile" onclick="ir('reg')">${ICON.heart}Sintomas</button>
+      <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
+    </div>
+    ${dsm !== 0 ? `<div style="text-align:center;margin-bottom:12px"><button class="btn sec sm" onclick="marcarDia1Hoje()">Menstruou hoje? Registrar</button></div>` : ''}
+    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+      <div style="margin-top:10px">${temRegistro(r) ? resumoDia(r) : '<span class="muted">Nada registrado hoje ainda.</span>'}</div></div>`;
+}
+function fogAgora() { const t = hoje(), h = agoraHM(); const r = S.days[t] || (S.days[t] = {}); r.fogT = [...(r.fogT || []), h].sort(); save(); renderHoje(); toast('Fogacho registrado 🔥 ' + h); }
+function insightsMeno() {
+  const t = hoje();
+  const d30 = ultimosDias(30);
+  const fog30 = `<div class="card"><h2>Fogachos por dia — últimos 30 dias</h2><div class="chartwrap">${barras(d30.map(fogDia), d30.map(d => d.slice(8)), { cada: 5 })}</div>
+    <div class="muted" style="margin-top:6px">Total: ${d30.reduce((s, d) => s + fogDia(d), 0)} · média ${num(d30.reduce((s, d) => s + fogDia(d), 0) / 30, 1)} por dia</div></div>`;
+  const bins = new Array(12).fill(0);
+  ultimosDias(90).forEach(d => (S.days[d]?.fogT || []).forEach(h => { if (h) bins[Math.floor(+h.slice(0, 2) / 2)]++; }));
+  const totH = bins.reduce((a, b) => a + b, 0), pico = bins.indexOf(Math.max(...bins));
+  const horas = `<div class="card"><h2>Em que horário os fogachos acontecem</h2>${totH ? `<div class="chartwrap">${barras(bins, bins.map((_, i) => i * 2 + 'h'), { cor: '#8B2E4F' })}</div>
+    <div class="muted" style="margin-top:6px">Mais frequentes entre ${pico * 2}h e ${pico * 2 + 2}h (últimos 90 dias, ${totH} com horário).</div>` : '<div class="muted">Use o botão "Registrar fogacho agora" no Início para guardar os horários.</div>'}</div>`;
+  // gatilhos
+  const comReg = ultimosDias(90).filter(d => temRegistro(S.days[d]));
+  const gl = S.cfg.gatilhos.map(gt => {
+    const com = comReg.filter(d => (S.days[d].gat || []).includes(gt)), sem_ = comReg.filter(d => !(S.days[d].gat || []).includes(gt));
+    if (com.length < 2 || !sem_.length) return null;
+    const mc = com.reduce((s, d) => s + fogDia(d), 0) / com.length, ms = sem_.reduce((s, d) => s + fogDia(d), 0) / sem_.length;
+    return { gt, mc, ms, n: com.length };
+  }).filter(Boolean).sort((a, b) => (b.mc - b.ms) - (a.mc - a.ms));
+  const gat = `<div class="card"><h2>Possíveis gatilhos</h2>${gl.length ? gl.map(x => `<div style="padding:7px 0;border-top:1px solid var(--line)"><div class="row between"><b>${esc(x.gt)}</b><span class="muted">${pl(x.n, 'dia', 'dias')}</span></div>
+    <div class="muted">${num(x.mc, 1)} fogachos/dia com · ${num(x.ms, 1)} sem${x.mc > x.ms * 1.2 ? ' · <span style="color:var(--rose);font-weight:600">mais fogachos</span>' : ''}</div></div>`).join('') +
+    '<div class="muted" style="font-size:12px;margin-top:6px">Associação não prova causa, mas ajuda a observar padrões (últimos 90 dias).</div>' : '<div class="muted">Marque os gatilhos do dia ao registrar (café, álcool, estresse…). Com alguns dias de registro, a comparação aparece aqui.</div>'}</div>`;
+  // sintomas 30 dias
+  const cnt = {}, soma = {};
+  d30.forEach(d => { const r = S.days[d]; (r?.sintomas || []).forEach(s => { cnt[s] = (cnt[s] || 0) + 1; soma[s] = (soma[s] || 0) + (r.int?.[s] || 1); }); });
+  const sint = `<div class="card"><h2>Sintomas — últimos 30 dias</h2>${listaBarras(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([n, c]) => [n, c, NIV[Math.round(soma[n] / c)]]), 'd')}</div>`;
+  const sn = { Bom: 0, Regular: 0, Ruim: 0 }; d30.forEach(d => { const s = S.days[d]?.sono; if (s) sn[s]++; });
+  const sono = sn.Bom + sn.Regular + sn.Ruim ? `<div class="card"><h2>Sono — últimos 30 dias</h2>${listaBarras(Object.entries(sn).filter(x => x[1]), ' noites')}</div>` : '';
+  // MRS
+  const mrs = [...S.meno.mrs].sort((a, b) => a.data.localeCompare(b.data));
+  const ul = mrs[mrs.length - 1], sc = ul && mrsScore(ul.r);
+  const mrsCard = `<div class="card"><div class="row between"><h2 style="margin:0">Questionário MRS</h2><button class="btn sec sm" onclick="ir('mrs')">Responder</button></div>
+    ${ul ? `<div class="two" style="margin-top:10px"><div class="stat"><b>${sc.total}<small style="font-size:13px"> /44</small></b><span>pontuação em ${brc(ul.data)}</span></div>
+      <div class="stat" style="font-size:13px;line-height:1.6">Físicos <b style="display:inline;font-size:15px">${sc.som}</b>/16<br>Emocionais <b style="display:inline;font-size:15px">${sc.psi}</b>/16<br>Urogenitais <b style="display:inline;font-size:15px">${sc.uro}</b>/12</div></div>
+      <div class="chartwrap" style="margin-top:8px">${linha(mrs.map(m => ({ x: diff('2020-01-01', m.data), y: mrsScore(m.r).total, tip: br(m.data) })), { xFmt: v => brc(addD('2020-01-01', Math.round(v))), yMin: 0, vazio: 'Responda mensalmente para ver a evolução.' })}</div>
+      <div class="muted" style="font-size:12px">Quanto maior a pontuação, mais intensos os sintomas.</div>` : '<div class="muted" style="margin-top:8px">Responda uma vez por mês para acompanhar a evolução.</div>'}</div>`;
+  // ciclos
+  const cs = ciclos().filter(c => c.len && c.start >= addD(t, -400));
+  const u = ultimaMenst();
+  const cic = `<div class="card"><h2>Ciclos no último ano</h2>
+    ${u ? `<div class="muted" style="margin-bottom:8px">Última menstruação: ${br(u)} (${pl(diff(u, t), 'dia', 'dias')})</div>` : ''}
+    ${cs.length ? `<div class="two"><div class="stat"><b>${Math.min(...cs.map(c => c.len))}–${Math.max(...cs.map(c => c.len))}</b><span>variação (dias)</span></div>
+      <div class="stat"><b>${cs.filter(c => c.len > 60).length}</b><span>ciclos com mais de 60 dias</span></div></div>
+      <div class="muted" style="margin-top:8px">${cs.slice(-8).map(c => brc(c.start) + ': ' + c.len + 'd').join(' · ')}</div>` : '<div class="muted">Registre o dia 1 de cada menstruação para acompanhar a variação.</div>'}</div>`;
+  // tratamentos
+  const tr = S.meno.tratamentos.map(x => {
+    const antes = ultimosDias(30, addD(x.inicio, -1)), fimD = x.fim || t, dep = [];
+    for (let d = x.inicio; d <= fimD && dep.length < 60; d = addD(d, 1)) dep.push(d);
+    const media_ = ds => { const r = ds.filter(d => temRegistro(S.days[d])); return r.length ? r.reduce((s, d) => s + fogDia(d), 0) / r.length : null; };
+    const ma = media_(antes), md = media_(dep);
+    const ma2 = mrs.filter(m => m.data < x.inicio).pop(), md2 = mrs.filter(m => m.data >= x.inicio).pop();
+    return `<div style="padding:7px 0;border-top:1px solid var(--line)"><b>${esc(x.nome)}</b> <span class="muted">desde ${brc(x.inicio)}${x.fim ? ' até ' + brc(x.fim) : ''}</span>
+      <div class="muted">Fogachos/dia: ${ma !== null ? num(ma, 1) : '—'} antes → ${md !== null ? num(md, 1) : '—'} depois${ma2 && md2 ? ` · MRS: ${mrsScore(ma2.r).total} → ${mrsScore(md2.r).total}` : ''}</div></div>`;
+  }).join('');
+  const trCard = tr ? `<div class="card"><h2>Tratamentos: antes e depois</h2>${tr}<div class="muted" style="font-size:12px;margin-top:6px">Compara os 30 dias antes do início com o período depois (até 60 dias).</div></div>` : '';
+  return htmlResumoSemana() + fog30 + horas + gat + sint + sono + mrsCard + cic + trCard;
+}
+function htmlSaude() {
+  const t = hoje(), m = S.meno;
+  const trat = `<div class="card"><h2>Tratamentos</h2><div class="muted" style="font-size:13px">Terapia hormonal ou outro tratamento indicado pela médica — o app compara os sintomas antes e depois.</div>
+    ${m.tratamentos.map(x => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><div><b>${esc(x.nome)}</b><div class="muted">desde ${br(x.inicio)}${x.fim ? ' até ' + br(x.fim) : ''}</div></div>
+      <div class="row">${x.fim ? '' : `<button class="btn ghost sm" onclick="fimTrat('${x.id}')">Encerrar</button>`}<button class="btn ghost sm" onclick="delTrat('${x.id}')">✕</button></div></div>`).join('')}
+    <label class="f">Novo tratamento</label><input type="text" id="tNome" placeholder="Nome e dose">
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="date" id="tIni" value="${t}"><button class="btn sec" onclick="addTrat()">Adicionar</button></div></div>`;
+  const ex = `<div class="card"><h2>Lembretes de exames</h2><div class="muted" style="font-size:13px">Informe quando fez cada exame e de quanto em quanto tempo sua médica pede.</div>
+    ${m.exames.map(e => { const p = e.ultima ? addMeses(e.ultima, +e.meses || 12) : null;
+      return `<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row between"><b>${esc(e.nome)}</b><button class="btn ghost sm" onclick="delExame('${e.id}')">✕</button></div>
+      <div class="two" style="margin-top:6px"><div><label class="f" style="margin:0 0 4px">Último</label><input type="date" value="${e.ultima || ''}" onchange="setExame('${e.id}','ultima',this.value)"></div>
+      <div><label class="f" style="margin:0 0 4px">A cada (meses)</label><input type="number" min="1" value="${e.meses || 12}" onchange="setExame('${e.id}','meses',+this.value||12)"></div></div>
+      ${p ? `<div style="margin-top:6px;font-size:13.5px;${p < t ? 'color:#a33;font-weight:600' : 'color:var(--muted)'}">Próximo: ${br(p)}${p < t ? ' (atrasado)' : ''}</div>` : ''}</div>`; }).join('')}
+    <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input type="text" id="eNome" placeholder="Outro exame"><button class="btn sec" onclick="addExame()">Adicionar</button></div></div>`;
+  return trat + ex;
+}
+function addTrat() { const n = document.getElementById('tNome').value.trim(), i = document.getElementById('tIni').value; if (!n || !i) { alert('Informe o nome e a data de início.'); return; } S.meno.tratamentos.push({ id: uid(), nome: n, inicio: i }); save(); renderHist(); }
+function fimTrat(id) { const x = S.meno.tratamentos.find(y => y.id === id); if (x && confirm('Marcar "' + x.nome + '" como encerrado hoje?')) { x.fim = hoje(); save(); renderHist(); } }
+function delTrat(id) { if (confirm('Remover este tratamento?')) { S.meno.tratamentos = S.meno.tratamentos.filter(y => y.id !== id); save(); renderHist(); } }
+function setExame(id, k, v) { const e = S.meno.exames.find(y => y.id === id); if (e) { e[k] = v; save(); renderHist(); } }
+function delExame(id) { if (confirm('Remover este exame da lista?')) { S.meno.exames = S.meno.exames.filter(y => y.id !== id); save(); renderHist(); } }
+function addExame() { const n = document.getElementById('eNome').value.trim(); if (!n) return; S.meno.exames.push({ id: uid(), nome: n, ultima: '', meses: 12 }); save(); renderHist(); }
+
+function relMeno(meses) {
+  const t = hoje(), ini = addD(t, -Math.round(meses * 30.44)), nome = S.cfg.nome ? ' — ' + esc(S.cfg.nome) : '';
+  const dias = Object.keys(S.days).filter(d => d >= ini && d <= t && temRegistro(S.days[d])).sort();
+  const u = ultimaMenst();
+  let h = `<h1>Perimenopausa / menopausa${nome}</h1><div>Gerado em ${br(t)} · período: ${br(ini)} a ${br(t)}</div>
+    ${u ? `<div>Última menstruação: <b>${br(u)}</b> (${pl(diff(u, t), 'dia', 'dias')} sem menstruar)</div>` : ''}`;
+  const cs = ciclos().filter(c => c.start >= ini);
+  if (cs.length) h += `<h3>Ciclos no período</h3><table><tr><th>Dia 1</th><th>Duração</th></tr>${cs.map(c => `<tr><td>${br(c.start)}</td><td>${c.len ? c.len + ' dias' : 'em andamento'}</td></tr>`).join('')}</table>`;
+  // por mês
+  const porMes = {};
+  dias.forEach(d => { const k = d.slice(0, 7), r = S.days[d]; const o = porMes[k] || (porMes[k] = { dias: 0, fog: 0, suor: 0, sono: 0 });
+    o.dias++; o.fog += (r.fogT || []).length; if ((r.sintomas || []).includes('Suor noturno')) o.suor++; if (r.sono === 'Ruim') o.sono++; });
+  const ks = Object.keys(porMes).sort();
+  if (ks.length) h += `<h3>Fogachos e sono por mês</h3><table><tr><th>Mês</th><th>Dias com registro</th><th>Fogachos</th><th>Média/dia</th><th>Noites com suor</th><th>Noites de sono ruim</th></tr>
+    ${ks.map(k => { const o = porMes[k], [y, mo] = k.split('-'); return `<tr><td>${MESES[+mo - 1]}/${y}</td><td>${o.dias}</td><td>${o.fog}</td><td>${num(o.fog / o.dias, 1)}</td><td>${o.suor}</td><td>${o.sono}</td></tr>`; }).join('')}</table>`;
+  // semanal
+  const sem_ = [];
+  for (let s = ini; s <= t; s = addD(s, 7)) { let f = 0; for (let i = 0; i < 7; i++) f += fogDia(addD(s, i)); sem_.push([brc(s), f]); }
+  if (sem_.some(x => x[1])) h += `<h3>Fogachos por semana</h3>${barras(sem_.map(x => x[1]), sem_.map(x => x[0]), { W: 700, H: 200, cada: Math.ceil(sem_.length / 10) })}`;
+  const cnt = {}, soma = {};
+  dias.forEach(d => { const r = S.days[d]; (r.sintomas || []).forEach(s => { cnt[s] = (cnt[s] || 0) + 1; soma[s] = (soma[s] || 0) + (r.int?.[s] || 1); }); });
+  const se = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  if (se.length) h += `<h3>Sintomas</h3><table><tr><th>Sintoma</th><th>Dias</th><th>Intensidade média</th></tr>${se.map(([n, c]) => `<tr><td>${esc(n)}</td><td>${c}</td><td>${NIV[Math.round(soma[n] / c)]}</td></tr>`).join('')}</table>`;
+  const mrs = S.meno.mrs.filter(m => m.data >= ini).sort((a, b) => a.data.localeCompare(b.data));
+  if (mrs.length) h += `<h3>Questionário MRS (Menopause Rating Scale)</h3><table><tr><th>Data</th><th>Total (0–44)</th><th>Físicos</th><th>Emocionais</th><th>Urogenitais</th></tr>
+    ${mrs.map(m => { const s = mrsScore(m.r); return `<tr><td>${br(m.data)}</td><td>${s.total}</td><td>${s.som}</td><td>${s.psi}</td><td>${s.uro}</td></tr>`; }).join('')}</table>`;
+  if (S.meno.tratamentos.length) h += `<h3>Tratamentos</h3><ul>${S.meno.tratamentos.map(x => `<li>${esc(x.nome)} — desde ${br(x.inicio)}${x.fim ? ' até ' + br(x.fim) : ''}</li>`).join('')}</ul>`;
+  h += `<h3>Registros diários</h3>`;
+  h += dias.length ? `<table><tr><th>Data</th><th>Fluxo</th><th>Fogachos</th><th>Sono</th><th>Sintomas</th><th>Gatilhos</th><th>Peso</th><th>Remédios</th><th>Obs.</th></tr>
+    ${dias.map(d => { const r = S.days[d]; return `<tr><td>${brc(d)}</td><td>${esc(r.fluxo || '')}</td><td>${(r.fogT || []).length || ''}${(r.fogT || []).filter(Boolean).length ? '<br><small>' + r.fogT.filter(Boolean).join(', ') + '</small>' : ''}</td><td>${esc(r.sono || '')}</td>
+      <td>${esc((r.sintomas || []).map(s => s + (r.int?.[s] ? ' (' + NIV[r.int[s]] + ')' : '')).join(', '))}</td><td>${esc((r.gat || []).join(', '))}</td><td>${r.peso ? num(r.peso, 1) : ''}</td><td>${esc((r.remedios || []).join(', '))}</td><td>${esc(r.nota || '')}</td></tr>`; }).join('')}</table>` : '<div>Sem registros no período.</div>';
+  return h;
 }
 
 /* ================== INÍCIO ================== */
