@@ -160,6 +160,44 @@ textarea{min-height:70px;resize:vertical}
 .chip.int3{background:var(--wine);border-color:var(--wine);color:#fff}
 .cal .dots i.c{background:#C9A227}
 .btn.fogbtn{background:linear-gradient(135deg,#F48FAA,#D4547A 60%,#B83C63);font-size:17px;padding:16px}
+.apr p{margin:8px 0}
+.apr h3{font:600 15px var(--hd);color:var(--wine);margin:16px 0 6px}
+.apr ul{padding-left:20px;margin:6px 0} .apr li{margin:4px 0}
+.apr-it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.apr-it:first-child{border-top:0}
+.apr-it b{font:600 15px var(--hd);color:var(--wine)}
+.apr-ic{width:42px;height:42px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.apr-seta{font-size:24px;color:var(--rose)}
+.ilu{margin:12px 0;text-align:center}
+.ilu svg{width:100%;max-width:380px;height:auto}
+.ilu figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:6px}
+.ilu figcaption i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fase{border-left:5px solid;border-radius:12px;background:#FCF6F7;padding:10px 12px;margin:10px 0}
+.fase p{margin:4px 0 0;font-size:14.5px}
+.tap{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tap td,.tap th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.tap th{color:var(--wine);font-family:var(--hd);font-weight:600;background:var(--blush)}
+.box-ap{background:var(--blush);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.box-ap.aviso-ap{background:#FFF4E5;border:1px solid #F5C98B;color:#6b4210}
+.fbar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.fbar div{border-radius:8px;text-align:center;font:600 12.5px var(--hd);padding:7px 0;position:relative}
+.fbar b{position:absolute;top:-3px;right:3px;font-size:10px;color:#F7D774}
+.muco .mi{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.muco .mi:first-child{border-top:0}
+.muco svg{width:30px;height:40px;flex:none}
+.muco b{font:600 14.5px var(--hd);color:var(--wine)}
+.lista-ap li{padding:3px 0}
+.lhbox{position:relative;touch-action:none;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.lhbox canvas{width:100%;display:block;touch-action:none;cursor:crosshair}
+.lhsel{position:absolute;border:2.5px solid #D4547A;background:rgba(212,84,122,.14);border-radius:6px;pointer-events:none}
+.lhit{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.lhit img,.lhit .semfoto{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#FFF1DC;display:flex;align-items:center;justify-content:center;font-size:24px}
+.lhit b{font:600 14.5px var(--hd);color:var(--wine)}
+.lhres{font:600 12.5px var(--hd);padding:4px 10px;border-radius:99px;background:var(--blush);color:var(--wine)}
+.lhres.pos{background:#E6A23C;color:#fff}
+.lhres.inv{background:#fbe4e4;color:#a33}
+.cal .dots i.l{box-shadow:inset 0 0 0 1.5px #E6A23C}
+.cal .dots i.l.p{background:#E6A23C;box-shadow:none}
 #report{display:none}
 @media print{
   body{background:#fff}
@@ -249,6 +287,7 @@ textarea{min-height:70px;resize:vertical}
         <span><i style="background:#FBDDE5"></i>Menstruação</span>
         <span><i style="background:var(--lav-soft)"></i><span id="gLegMed">Utrogestan</span></span>
         <span><i style="background:var(--amber);border-radius:50%"></i>Pico</span>
+        <span><i style="background:#E6A23C;width:3px"></i>LH positivo</span>
       </div>
       <div class="muted" id="gInfo" style="margin-top:10px"></div>
     </div>
@@ -259,11 +298,14 @@ textarea{min-height:70px;resize:vertical}
   <section id="v-hist" class="hide"></section>
   <section id="v-cons" class="hide"></section>
   <section id="v-mrs" class="hide"></section>
+  <section id="v-apr" class="hide"></section>
+  <section id="v-lh" class="hide"></section>
 
   <!-- MAIS -->
   <section id="v-mais" class="hide">
     <div class="card"><h2>Fase atual</h2><div class="fases" id="cFases"></div><div class="muted" id="cFaseInfo" style="margin-top:10px"></div></div>
     <div class="card hide" id="cGestCard"></div>
+    <div class="card linkcard" style="cursor:pointer" onclick="ir('apr')"><div class="ic" style="font-size:24px">📚</div><div style="flex:1"><b>Aprenda sobre o seu corpo</b><span class="muted">Fases do ciclo, ovulação, menopausa e mais</span></div><span class="apr-seta">›</span></div>
 
     <div class="card">
       <h2 id="repTit">Relatório para a médica</h2>
@@ -276,6 +318,8 @@ textarea{min-height:70px;resize:vertical}
       <h2>Seu nome (aparece no relatório)</h2>
       <input type="text" id="cNome" placeholder="Nome" onchange="S.cfg.nome=this.value.trim();save()">
     </div>
+
+    <div class="card" id="cLHCard"></div>
 
     <div class="card" id="cPlanoCard">
       <h2>Plano do remédio</h2>
@@ -360,6 +404,7 @@ const DEF = {
     fase: 'ciclo',
     sintomasGest: ['Enjoo', 'Vômito', 'Azia', 'Tontura', 'Dor de cabeça', 'Dor de cabeça forte', 'Cansaço', 'Cólica', 'Contrações', 'Sangramento', 'Perda de líquido', 'Corrimento diferente', 'Inchaço', 'Inchaço súbito', 'Dor nas costas', 'Câimbras', 'Falta de ar', 'Visão embaçada', 'Ardência ao urinar', 'Bebê mexendo menos'],
     sintomasMeno: ['Suor noturno', 'Insônia', 'Palpitações', 'Ansiedade', 'Irritabilidade', 'Humor baixo', 'Névoa mental', 'Cansaço', 'Dor nas articulações', 'Dor de cabeça', 'Secura vaginal', 'Libido baixa', 'Pele seca', 'Inchaço', 'Perda de urina'],
+    lhAtivo: true, lhCiclo: 0, lhDias: 5,
     gatilhos: ['Café', 'Álcool', 'Estresse', 'Comida apimentada', 'Calor', 'Dormi mal', 'Doces']
   },
   gest: null,
@@ -425,19 +470,19 @@ function diasDoCiclo(c) {
   if (!c.end) Object.keys(S.days).filter(k => k > fim).sort().forEach(k => out.push(k));
   return out;
 }
-const temRegistro = r => !!r && !!(r.fluxo || r.muco || r.temp || r.nota || r.peso || r.chutes || r.sono || (r.sintomas || []).length || (r.remedios || []).length || (r.fogT || []).length || (r.gat || []).length);
+const temRegistro = r => !!r && !!(r.fluxo || r.muco || r.temp || r.nota || r.peso || r.chutes || r.sono || (r.sintomas || []).length || (r.remedios || []).length || (r.lh || []).length || (r.fogT || []).length || (r.gat || []).length);
 
 /* ================== NAVEGAÇÃO ================== */
 let viewAtual = 'hoje';
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
 let voltar = 'hoje';
 function ir(v, opt) {
-  if (v === 'reg' && viewAtual !== 'reg') voltar = viewAtual;
+  if ((v === 'reg' || v === 'lh') && viewAtual !== 'reg' && viewAtual !== 'lh') voltar = viewAtual;
   if (v === 'hist' && opt?.modo) modoHist = opt.modo;
   viewAtual = v;
-  const navV = { cons: 'hist', mrs: 'graf' }[v] || v;
+  const navV = { cons: 'hist', mrs: 'graf', apr: 'mais', lh: 'reg' }[v] || v;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === navV));
-  ['hoje', 'reg', 'graf', 'hist', 'mais', 'cons', 'mrs'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
+  ['hoje', 'reg', 'graf', 'hist', 'mais', 'cons', 'mrs', 'apr', 'lh'].forEach(x => document.getElementById('v-' + x).classList.toggle('hide', x !== v));
   window.scrollTo(0, 0);
   if (v === 'hoje') renderHoje();
   if (v === 'reg') abrirRegistro(opt?.vazio ? '' : (opt?.data || hoje()), opt);
@@ -446,6 +491,8 @@ function ir(v, opt) {
   if (v === 'mais') renderMais();
   if (v === 'cons') abrirConsulta(opt?.id);
   if (v === 'mrs') abrirMRS();
+  if (v === 'apr') renderAprenda(opt?.t);
+  if (v === 'lh') abrirLH(opt || {});
   renderHeader();
 }
 function renderHeader() {
@@ -550,6 +597,7 @@ function renderHojeCiclo() {
       <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
     </div>
     ${medCard}
+    ${lhCard(c)}
     ${fertCard}
     <div class="card"><h2>Duração dos ciclos</h2>
       <div class="two">
@@ -557,7 +605,7 @@ function renderHojeCiclo() {
         <div class="stat"><b>${m ? m.val + ' dias' : '—'}</b><span>${m ? `média (${m.min}–${m.max})` : 'média'}</span></div>
       </div>
     </div>
-    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+    ${aprCard()}<div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
       <div style="margin-top:10px">${temRegistro(r) ? resumoDia(r) : '<span class="muted">Nada registrado hoje ainda.</span>'}</div></div>`;
 }
 function resumoDia(r) {
@@ -568,6 +616,7 @@ function resumoDia(r) {
   if (r.sono) p.push(`<span class="pill teal">Sono ${esc(r.sono.toLowerCase())}</span>`);
   (r.gat || []).forEach(s => p.push(`<span class="pill lav">⚡ ${esc(s)}</span>`));
   if (r.peso) p.push(`<span class="pill teal">${num(r.peso, 1)} kg</span>`);
+  (r.lh || []).forEach(t => p.push(`<span class="pill" style="${t.res === 'Positivo' ? 'background:#E6A23C;color:#fff' : 'background:#FFF1DC;color:#B9772A'}">🧪 LH ${t.res.toLowerCase()}${t.h ? ' ' + t.h : ''}</span>`));
   if (r.chutes) p.push(`<span class="pill">👣 ${pl(r.chutes, 'movimento', 'movimentos')}</span>`);
   if (r.muco) p.push(`<span class="pill teal">Muco: ${esc(r.muco.toLowerCase())}</span>`);
   if (r.temp) p.push(`<span class="pill teal">${num(r.temp)} °C${r.hora ? ' · ' + esc(r.hora) : ''}</span>`);
@@ -788,6 +837,10 @@ function grafico(c, W, H) {
     s += `<rect x="${a}" y="${T}" width="${b - a}" height="${h}" fill="#F3E8F2" opacity=".9"/>`;
     s += `<text x="${a + 3}" y="${T - 8}" fill="#8B4F87" font-size="10">${esc(S.cfg.med)} (dia ${mi}–${mf})</text>`;
   }
+  for (let x = 1; x <= xMax; x++) {
+    if (lhDoDia(addD(c.start, x - 1)).some(t => t.res === 'Positivo'))
+      s += `<line x1="${L + (x - 0.5) * colW}" x2="${L + (x - 0.5) * colW}" y1="${T}" y2="${T + h}" stroke="#E6A23C" stroke-width="2" stroke-dasharray="4 3"/><text x="${L + (x - 0.5) * colW}" y="${T + h - 5}" text-anchor="middle" fill="#B9772A" font-size="10" font-weight="700">LH+</text>`;
+  }
   // grade horizontal
   const passo = (yMax - yMin) > 1.2 ? 0.2 : 0.1;
   for (let v = yMin; v <= yMax + 1e-9; v += passo) {
@@ -835,17 +888,17 @@ function renderHist() {
   const f = fase();
   const modos = f === 'gest' ? [['cal', 'Calendário'], ['lista', 'Lista'], ['consultas', 'Consultas'], ['prenatal', 'Pré-natal'], ['fotos', 'Ultrassom']]
     : f === 'meno' ? [['cal', 'Calendário'], ['lista', 'Lista'], ['ciclos', 'Ciclos'], ['saude', 'Saúde']]
-    : [['cal', 'Calendário'], ['lista', 'Lista'], ['ciclos', 'Ciclos']];
+    : [['cal', 'Calendário'], ['lista', 'Lista'], ['ciclos', 'Ciclos'], ['lh', 'Testes LH']];
   if (!modos.some(m => m[0] === modoHist)) modoHist = 'cal';
   const seg = `<div class="seg">${modos.map(([k, l]) => `<button class="${modoHist === k ? 'on' : ''}" onclick="modo('${k}')">${l}</button>`).join('')}</div>`;
-  const fn = { cal: htmlCalendario, lista: htmlLista, ciclos: htmlCiclos, consultas: htmlConsultas, prenatal: htmlPrenatal, fotos: htmlFotos, saude: htmlSaude }[modoHist];
+  const fn = { lh: htmlLH, cal: htmlCalendario, lista: htmlLista, ciclos: htmlCiclos, consultas: htmlConsultas, prenatal: htmlPrenatal, fotos: htmlFotos, saude: htmlSaude }[modoHist];
   el.innerHTML = seg + fn();
 }
 function legendaCal() {
   const f = fase(), it = (cor, txt, redondo) => `<span><i style="background:${cor};${redondo ? 'border-radius:50%' : ''}"></i>${txt}</span>`;
   if (f === 'gest') return it('#9C6A99', 'Remédios', 1) + it('#8B2E4F', 'Temperatura', 1) + it('#D4547A', 'Sintomas/peso', 1) + it('#C9A227', 'Consulta', 1);
   if (f === 'meno') return it('#F7A8BB', 'Menstruação') + it('#8B2E4F', 'Dia 1') + it('#9C6A99', 'Remédios', 1) + it('#8B2E4F', 'Fogachos', 1) + it('#D4547A', 'Sintomas/sono', 1);
-  return it('#F7A8BB', 'Menstruação') + it('#8B2E4F', 'Dia 1') + '<span><i style="border:1.5px dashed #D4547A;background:none"></i>Previsão</span>' + it('#9C6A99', esc(S.cfg.med), 1) + it('#8B2E4F', 'Temperatura', 1) + it('#D4547A', 'Sintomas/muco', 1);
+  return it('#F7A8BB', 'Menstruação') + it('#8B2E4F', 'Dia 1') + '<span><i style="border:1.5px dashed #D4547A;background:none"></i>Previsão</span>' + it('#9C6A99', esc(S.cfg.med), 1) + it('#8B2E4F', 'Temperatura', 1) + it('#D4547A', 'Sintomas/muco', 1) + it('#E6A23C', 'LH positivo', 1);
 }
 function rotDia(d) {
   if (fase() === 'gest' && d >= dumEf()) return igCurto(ig(d)) + ' de gestação';
@@ -884,6 +937,7 @@ function htmlCalendario() {
     if (f === 'meno' ? (r?.fogT || []).length : r?.temp) dots += '<i class="t"></i>';
     if (r && (r.muco || r.nota || r.peso || r.chutes || r.sono || (r.sintomas || []).length || (r.gat || []).length)) dots += '<i class="s"></i>';
     if (f === 'gest' && consultaEm(ds)) dots += '<i class="c"></i>';
+    if (lhDoDia(ds).length) dots += `<i class="l${lhDoDia(ds).some(x => x.res === 'Positivo') ? ' p' : ''}"></i>`;
     cells += `<button class="${cls.join(' ')}" onclick="ir('reg',{data:'${ds}'})"><span>${d}</span><div class="dots">${dots}</div></button>`;
   }
   return `<div class="card">
@@ -963,6 +1017,8 @@ function renderMais() {
     ? '<option value="3">Últimos 3 meses</option><option value="6" selected>Últimos 6 meses</option><option value="12">Últimos 12 meses</option>'
     : '<option value="3">Últimos 3 ciclos</option><option value="6" selected>Últimos 6 ciclos</option><option value="12">Últimos 12 ciclos</option><option value="0">Todos os ciclos</option>';
   document.getElementById('cPlanoCard').classList.toggle('hide', f !== 'ciclo');
+  document.getElementById('cLHCard').classList.toggle('hide', f !== 'ciclo');
+  if (f === 'ciclo') document.getElementById('cLHCard').innerHTML = lhMaisCard();
   document.getElementById('cGatCard').classList.toggle('hide', f !== 'meno');
   document.getElementById('cSintTit').textContent = 'Lista de sintomas' + (f === 'gest' ? ' da gestação' : f === 'meno' ? ' da menopausa' : '');
   listaChips('gatilhos', 'cGat');
@@ -1029,7 +1085,7 @@ function relCiclo() {
     <div>Gerado em ${br(hoje())} · período: ${br(cs[0].start)} a ${br(hoje())}</div>
     <div>Plano: ${esc(S.cfg.med)} do dia ${S.cfg.medInicio} ao dia ${S.cfg.medInicio + S.cfg.medDias - 1} do ciclo (${S.cfg.medDias} dias)</div>
     <h3>Resumo dos ciclos</h3>
-    <table><tr><th>Dia 1</th><th>Duração</th><th>${esc(S.cfg.med)} (previsto)</th><th>${esc(S.cfg.med)} registrado</th><th>Temperaturas</th><th>Pico da temperatura</th></tr>`;
+    <table><tr><th>Dia 1</th><th>Duração</th><th>${esc(S.cfg.med)} (previsto)</th><th>${esc(S.cfg.med)} registrado</th><th>Temperaturas</th><th>Pico da temperatura</th><th>LH positivo</th></tr>`;
   cs.forEach(c => {
     const j = janelaMed(c);
     let tom = 0; diasDoCiclo(c).forEach(d => { if (tomou(d)) tom++; });
@@ -1037,7 +1093,7 @@ function relCiclo() {
     const pico = pts.length ? pts.reduce((a, b) => b.y > a.y ? b : a) : null;
     h += `<tr><td>${br(c.start)}</td><td>${c.len ? c.len + ' dias' : 'em andamento (dia ' + (diff(c.start, hoje()) + 1) + ')'}</td>
       <td>${brc(j.ini)} a ${brc(j.fim)}</td><td>${tom} dia${tom !== 1 ? 's' : ''}</td><td>${pts.length}</td>
-      <td>${pico ? num(pico.y) + ' °C (dia ' + pico.x + ')' : '—'}</td></tr>`;
+      <td>${pico ? num(pico.y) + ' °C (dia ' + pico.x + ')' : '—'}</td><td>${(() => { const lp = lhPositivoNoCiclo(c); return lp ? brc(lp.d) + ' (dia ' + (diff(c.start, lp.d) + 1) + ')' : '—'; })()}</td></tr>`;
   });
   h += `</table>`;
   if (m) h += `<div>Duração média: <b>${m.val} dias</b> (mín. ${m.min}, máx. ${m.max}; últimos ${m.n} ciclos completos)</div>`;
@@ -1047,12 +1103,12 @@ function relCiclo() {
     const g = grafico(c, 700, 260);
     if (pontosTemp(c).length >= 2) h += g.svg + `<div style="font-size:11px">${g.info}</div>`;
     if (dias.length) {
-      h += `<table><tr><th>Data</th><th>Dia</th><th>Fluxo</th><th>Temp. (°C)</th><th>Muco</th><th>Sintomas</th><th>Remédios</th><th>Obs.</th></tr>`;
+      h += `<table><tr><th>Data</th><th>Dia</th><th>Fluxo</th><th>Temp. (°C)</th><th>Muco</th><th>Teste LH</th><th>Sintomas</th><th>Remédios</th><th>Obs.</th></tr>`;
       dias.forEach(d => {
         const r = S.days[d];
         h += `<tr><td>${brc(d)}</td><td>${diff(c.start, d) + 1}</td><td>${esc(r.fluxo || '')}</td>
           <td>${r.temp ? num(r.temp) + (r.hora ? ' <small>(' + esc(r.hora) + ')</small>' : '') : ''}</td>
-          <td>${esc(r.muco || '')}</td><td>${esc((r.sintomas || []).join(', '))}</td>
+          <td>${esc(r.muco || '')}</td><td>${esc((r.lh || []).map(t => t.res + (t.h ? ' ' + t.h : '') + (t.ratio != null ? ' (T/C ' + Math.round(t.ratio * 100) + '%)' : '')).join('; '))}</td><td>${esc((r.sintomas || []).join(', '))}</td>
           <td>${esc((r.remedios || []).join(', '))}</td><td>${esc(r.nota || '')}</td></tr>`;
       });
       h += `</table>`;
@@ -1282,7 +1338,7 @@ function renderHojeGest() {
       <button class="tile" onclick="ir('hist',{modo:'fotos'})">${ICON.heart}Ultrassom</button>
       <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
     </div>
-    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+    ${aprCard()}<div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
       <div style="margin-top:10px">${temRegistro(r) ? resumoDia(r) : '<span class="muted">Nada registrado hoje ainda. Anote enjoos, febre, remédios, peso…</span>'}</div></div>`;
 }
 function chuteHoje() { const t = hoje(); const r = S.days[t] || (S.days[t] = {}); r.chutes = (r.chutes || 0) + 1; save(); renderHoje(); toast('Movimento registrado 👣'); }
@@ -1406,7 +1462,7 @@ async function carregarFotos() {
   const el = document.getElementById('fotosGrid'); if (!el) return;
   _urls.forEach(u => URL.revokeObjectURL(u)); _urls = [];
   let fs = [];
-  try { fs = (await fotosTodas()).filter(f => !f.gest || f.gest === S.gest.inicio).sort((a, b) => b.data.localeCompare(a.data)); } catch (e) {}
+  try { fs = (await fotosTodas()).filter(f => f.tipo !== 'lh' && (!f.gest || f.gest === S.gest.inicio)).sort((a, b) => b.data.localeCompare(a.data)); } catch (e) {}
   if (!fs.length) { el.innerHTML = '<span class="muted">Nenhuma foto ainda.</span>'; return; }
   el.innerHTML = fs.map(f => { const u = URL.createObjectURL(f.blob); _urls.push(u);
     return `<div class="ft" onclick="verFoto('${f.id}')"><img src="${u}" alt=""><span>${brc(f.data)} · ${igCurto(ig(f.data))}</span></div>`; }).join('');
@@ -1416,7 +1472,7 @@ async function reduzir(file) {
     const bmp = await createImageBitmap(file); const m = 1600, k = Math.min(1, m / Math.max(bmp.width, bmp.height));
     const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
     cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-    return await new Promise(r => cv.toBlob(b => r(b || file), 'image/jpeg', 0.85));
+    return canvasBlob(cv) || file;
   } catch (e) { return file; }
 }
 async function addFotos(inp) {
@@ -1627,7 +1683,7 @@ function renderHojeMeno() {
       <button class="tile" onclick="ir('mais')">${ICON.doc}Relatório</button>
     </div>
     ${dsm !== 0 ? `<div style="text-align:center;margin-bottom:12px"><button class="btn sec sm" onclick="marcarDia1Hoje()">Menstruou hoje? Registrar</button></div>` : ''}
-    <div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
+    ${aprCard()}<div class="card"><div class="row between"><h2 style="margin:0">Hoje</h2><button class="btn sec sm" onclick="ir('reg')">${temRegistro(r) ? 'Editar' : 'Registrar'}</button></div>
       <div style="margin-top:10px">${temRegistro(r) ? resumoDia(r) : '<span class="muted">Nada registrado hoje ainda.</span>'}</div></div>`;
 }
 function fogAgora() { const t = hoje(), h = agoraHM(); const r = S.days[t] || (S.days[t] = {}); r.fogT = [...(r.fogT || []), h].sort(); save(); renderHoje(); toast('Fogacho registrado 🔥 ' + h); }
@@ -1742,6 +1798,504 @@ function relMeno(meses) {
     ${dias.map(d => { const r = S.days[d]; return `<tr><td>${brc(d)}</td><td>${esc(r.fluxo || '')}</td><td>${(r.fogT || []).length || ''}${(r.fogT || []).filter(Boolean).length ? '<br><small>' + r.fogT.filter(Boolean).join(', ') + '</small>' : ''}</td><td>${esc(r.sono || '')}</td>
       <td>${esc((r.sintomas || []).map(s => s + (r.int?.[s] ? ' (' + NIV[r.int[s]] + ')' : '')).join(', '))}</td><td>${esc((r.gat || []).join(', '))}</td><td>${r.peso ? num(r.peso, 1) : ''}</td><td>${esc((r.remedios || []).join(', '))}</td><td>${esc(r.nota || '')}</td></tr>`; }).join('')}</table>` : '<div>Sem registros no período.</div>';
   return h;
+}
+
+/* ================== APRENDA ================== */
+const COR = { menst: '#D4547A', fol: '#F7A8BB', ov: '#8B2E4F', lut: '#C9A8D4', fert: '#FBD3DE' };
+const gau = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
+function arco(cx, cy, r0, r1, a0, a1) {
+  const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const big = a1 - a0 > Math.PI ? 1 : 0;
+  const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1), [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
+  return `M${x0} ${y0} A${r1} ${r1} 0 ${big} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${big} 0 ${x3} ${y3}Z`;
+}
+function iluRoda() {
+  const N = 28, ang = d => -Math.PI / 2 + (d - 1) / N * 2 * Math.PI, gap = 0.012;
+  const seg = [[1, 5, COR.menst, 'Menstruação'], [6, 13, COR.fol, 'Fase folicular'], [14, 14, COR.ov, 'Ovulação'], [15, 28, COR.lut, 'Fase lútea']];
+  let s = `<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif">`;
+  seg.forEach(([a, b, c]) => { s += `<path d="${arco(140, 140, 78, 112, ang(a) + gap, ang(b + 1) - gap)}" fill="${c}"/>`; });
+  [1, 5, 14, 21, 28].forEach(d => {
+    const a = ang(d + 0.5), x = 140 + 128 * Math.cos(a), y = 140 + 128 * Math.sin(a);
+    s += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" fill="#8A6F7A">${d}</text>`;
+  });
+  s += `<text x="140" y="134" text-anchor="middle" font-size="15" font-weight="600" fill="#8B2E4F">Ciclo de 28 dias</text>
+    <text x="140" y="154" text-anchor="middle" font-size="12" fill="#8A6F7A">(exemplo)</text></svg>`;
+  return `<figure class="ilu">${s}<figcaption>${seg.map(x => `<span><i style="background:${x[2]}"></i>${x[3]}</span>`).join('')}</figcaption></figure>`;
+}
+function iluHormonios() {
+  const W = 360, H = 210, L = 14, R = 10, T = 14, B = 46, w = W - L - R, h = H - T - B;
+  const X = d => L + (d - 1) / 27 * w, Y = v => T + h - v * h;
+  const curvas = [
+    ['FSH', '#E6A23C', d => 0.12 + 0.32 * gau(d, 3, 3) + 0.38 * gau(d, 13.6, 1.1)],
+    ['Estrogênio', '#D4547A', d => 0.1 + 0.78 * gau(d, 12.6, 2.6) + 0.33 * gau(d, 21, 3.6)],
+    ['LH', '#C9A227', d => 0.06 + 0.9 * gau(d, 13.6, 0.85)],
+    ['Progesterona', '#8B4F87', d => 0.05 + 0.8 * gau(d, 21, 3.8)]
+  ];
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" font-size="10.5">`;
+  s += `<line x1="${X(14)}" x2="${X(14)}" y1="${T}" y2="${T + h}" stroke="#8B2E4F" stroke-dasharray="3 3" opacity=".6"/><text x="${X(14) + 4}" y="${T + 9}" fill="#8B2E4F">ovulação</text>`;
+  curvas.forEach(([n, c, f]) => {
+    let p = ''; for (let d = 1; d <= 28; d += 0.25) p += (p ? ' L' : 'M') + X(d).toFixed(1) + ' ' + Y(f(d)).toFixed(1);
+    s += `<path d="${p}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+  });
+  const fases = [[1, 5.5, COR.menst], [5.5, 13.6, COR.fol], [13.6, 14.4, COR.ov], [14.4, 28, COR.lut]];
+  fases.forEach(([a, b, c]) => { s += `<rect x="${X(a)}" y="${T + h + 6}" width="${X(b) - X(a)}" height="8" rx="3" fill="${c}"/>`; });
+  [1, 7, 14, 21, 28].forEach(d => { s += `<text x="${X(d)}" y="${T + h + 28}" text-anchor="middle" fill="#8A6F7A">${d}</text>`; });
+  s += `<text x="${L + w / 2}" y="${H - 2}" text-anchor="middle" fill="#8A6F7A">dia do ciclo (exemplo de 28 dias)</text></svg>`;
+  return `<figure class="ilu">${s}<figcaption>${curvas.map(c => `<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</figcaption></figure>`;
+}
+function iluTemperatura() {
+  const W = 360, H = 200, L = 40, R = 12, T = 18, B = 34, w = W - L - R, h = H - T - B;
+  const ruido = [0, .05, -.04, .03, -.02, .04, -.05, .02, .01, -.03, .04, -.02, -.06, 0, .25, .3, .36, .33, .38, .34, .4, .36, .33, .37, .35, .3, .22, .08];
+  const pts = ruido.map((r, i) => ({ d: i + 1, t: 36.25 + r }));
+  const X = d => L + (d - 1) / 27 * w, Y = t => T + (36.8 - t) / 0.7 * h;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" font-size="10.5">`;
+  [36.1, 36.3, 36.5, 36.7].forEach(t => { s += `<line x1="${L}" x2="${L + w}" y1="${Y(t)}" y2="${Y(t)}" stroke="#F2DDE4"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" fill="#8A6F7A">${num(t, 1)}</text>`; });
+  s += `<rect x="${X(14.5)}" y="${T}" width="${X(28) - X(14.5)}" height="${h}" fill="#F3E8F2" opacity=".8"/>`;
+  s += `<line x1="${X(1)}" x2="${X(28)}" y1="${Y(36.45)}" y2="${Y(36.45)}" stroke="#D4547A" stroke-dasharray="4 3"/>`;
+  s += `<line x1="${X(14)}" x2="${X(14)}" y1="${T}" y2="${T + h}" stroke="#8B2E4F" stroke-dasharray="3 3" opacity=".6"/><text x="${X(14) - 4}" y="${T + 10}" text-anchor="end" fill="#8B2E4F">ovulação</text>`;
+  s += `<text x="${X(21)}" y="${T + 10}" text-anchor="middle" fill="#8B4F87">progesterona alta</text>`;
+  s += `<polyline fill="none" stroke="#8B2E4F" stroke-width="2.2" points="${pts.map(p => X(p.d) + ',' + Y(p.t)).join(' ')}"/>`;
+  pts.forEach(p => { s += `<circle cx="${X(p.d)}" cy="${Y(p.t)}" r="2.8" fill="#8B2E4F"/>`; });
+  [1, 7, 14, 21, 28].forEach(d => { s += `<text x="${X(d)}" y="${T + h + 15}" text-anchor="middle" fill="#8A6F7A">${d}</text>`; });
+  s += `<text x="${L + w / 2}" y="${H - 2}" text-anchor="middle" fill="#8A6F7A">dia do ciclo · temperatura em °C (exemplo)</text></svg>`;
+  return `<figure class="ilu">${s}<figcaption><span><i style="background:none;border-top:2px dashed #D4547A;border-radius:0;height:0;margin-top:6px"></i>linha de referência</span><span><i style="background:#F3E8F2"></i>depois da ovulação</span></figcaption></figure>`;
+}
+function iluFertil(len) {
+  const ov = len - 14, ini = ov - 5;
+  let cells = '';
+  for (let d = 1; d <= len; d++) {
+    let c = '#FCF3F5', fc = '#8A6F7A', extra = '';
+    if (d <= 5) { c = COR.menst; fc = '#fff'; }
+    if (d >= ini && d <= ov + 1) { c = COR.fert; fc = '#8B2E4F'; }
+    if (d >= ov - 2 && d <= ov) { c = '#F48FAA'; fc = '#fff'; }
+    if (d === ov) { c = COR.ov; extra = '<b>★</b>'; }
+    cells += `<div style="background:${c};color:${fc}">${d}${extra}</div>`;
+  }
+  return `<div class="fbar">${cells}</div><div class="legend" style="margin-top:6px">
+    <span><i style="background:${COR.menst}"></i>Menstruação</span><span><i style="background:${COR.fert}"></i>Período fértil</span>
+    <span><i style="background:#F48FAA"></i>Maior chance</span><span><i style="background:${COR.ov}"></i>Ovulação estimada</span></div>`;
+}
+function iluOvario() {
+  const passo = (x, titulo, conteudo) => `<g transform="translate(${x} 0)"><ellipse cx="55" cy="60" rx="48" ry="36" fill="#FBD3DE" stroke="#F7A8BB" stroke-width="2"/>${conteudo}
+    <text x="55" y="118" text-anchor="middle" font-size="11" fill="#8B2E4F" font-weight="600">${titulo}</text></g>`;
+  const s = `<svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif">
+    ${passo(0, 'Folículos crescem', '<circle cx="35" cy="50" r="7" fill="#fff" stroke="#D4547A"/><circle cx="60" cy="72" r="6" fill="#fff" stroke="#D4547A"/><circle cx="70" cy="48" r="15" fill="#fff" stroke="#D4547A" stroke-width="2"/><circle cx="74" cy="46" r="4" fill="#D4547A"/>')}
+    <text x="117" y="64" font-size="20" fill="#D4547A">›</text>
+    ${passo(125, 'Ovulação', '<circle cx="78" cy="48" r="15" fill="#fff" stroke="#D4547A" stroke-width="2" stroke-dasharray="6 4"/><circle cx="104" cy="30" r="5" fill="#D4547A"/><path d="M88 40 L99 33" stroke="#D4547A" stroke-width="2"/><circle cx="38" cy="66" r="6" fill="#fff" stroke="#D4547A"/>')}
+    <text x="242" y="64" font-size="20" fill="#D4547A">›</text>
+    ${passo(250, 'Corpo lúteo', '<circle cx="70" cy="52" r="15" fill="#E6C76A" stroke="#C9A227" stroke-width="2"/><circle cx="36" cy="66" r="6" fill="#fff" stroke="#D4547A"/>')}
+  </svg>`;
+  return `<figure class="ilu">${s}<figcaption>No ovário: um folículo amadurece, libera o óvulo e vira o corpo lúteo, que produz progesterona.</figcaption></figure>`;
+}
+function iluMuco() {
+  const tipos = [
+    ['Seco / ausente', 'Sensação de secura, quase nada na calcinha.', 0.08, 0],
+    ['Pegajoso', 'Pouco, grosso, esfarelado ou grudento. Não estica.', 0.35, 0],
+    ['Cremoso', 'Branco, tipo creme ou loção. Mais úmido.', 0.6, 0],
+    ['Aquoso', 'Bem líquido, deixa a sensação de molhado.', 0.4, 1],
+    ['Clara de ovo', 'Transparente e elástico: estica entre os dedos. Sinal dos dias mais férteis.', 0.25, 2]
+  ];
+  return `<div class="muco">${tipos.map(([n, d, op, k]) => `<div class="mi"><svg viewBox="0 0 40 52"><path d="M20 3C20 3 5 22 5 33a15 15 0 0 0 30 0C35 22 20 3 20 3z" fill="${k === 2 ? '#E9F3F7' : '#F7A8BB'}" fill-opacity="${k === 2 ? 1 : op + 0.25}" stroke="#D4547A" stroke-width="1.5"/>${k === 1 ? '<path d="M12 30 q4 4 8 0 q4 -4 8 0" stroke="#fff" stroke-width="2" fill="none"/>' : ''}${k === 2 ? '<path d="M20 48 L20 52" stroke="#8FBCD0" stroke-width="2"/><path d="M13 32 a7 7 0 0 0 5 7" stroke="#fff" stroke-width="2.4" fill="none"/>' : ''}</svg>
+    <div><b>${n}</b><div class="muted">${d}</div></div></div>`).join('')}</div>`;
+}
+function iluVida() {
+  const W = 360, H = 150, L = 18, w = W - 36, X = a => L + (a - 8) / (62 - 8) * w;
+  const seg = [[8, 15, '#FBD3DE', 'Puberdade'], [15, 45, '#F7A8BB', 'Idade fértil'], [45, 49, '#C9A8D4', 'Perimenopausa'], [49, 62, '#E5D8EC', 'Pós-menopausa']];
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif" font-size="12">`;
+  [10, 20, 30, 40, 50, 60].forEach(a => { s += `<text x="${X(a)}" y="14" text-anchor="middle" fill="#8A6F7A" font-size="11">${a}</text>`; });
+  seg.forEach(([a, b, c, n], i) => {
+    s += `<rect x="${X(a)}" y="50" width="${X(b) - X(a) - 2}" height="24" rx="6" fill="${c}"/>`;
+    const tx = Math.min(Math.max((X(a) + X(b)) / 2, 40), W - 46);
+    s += `<text x="${tx}" y="${i % 2 ? 92 : 42}" text-anchor="middle" fill="#8B2E4F" font-weight="600">${n}</text>`;
+  });
+  [[12, '1ª menstruação'], [48, 'Menopausa']].forEach(([a, n]) => {
+    s += `<line x1="${X(a)}" x2="${X(a)}" y1="46" y2="78" stroke="#8B2E4F" stroke-width="2"/><circle cx="${X(a)}" cy="62" r="5" fill="#8B2E4F"/>`;
+    const anc = a < 20 ? 'start' : 'middle', tx = a < 20 ? 2 : X(a);
+    s += `<text x="${tx}" y="120" text-anchor="${anc}" fill="#3B2530">${n}</text><text x="${tx}" y="136" text-anchor="${anc}" fill="#8A6F7A" font-size="11">por volta dos ${a} anos</text>`;
+  });
+  return `<figure class="ilu">${s}<figcaption>Idade em anos. Valores médios: variam muito de mulher para mulher.</figcaption></figure>`;
+}
+function suaMedia() {
+  const m = media();
+  if (!m) return `<div class="box-ap">Quando você tiver pelo menos um ciclo completo registrado, este quadro mostra a estimativa para o <b>seu</b> ciclo.</div>`;
+  const ov = m.val - 14;
+  return `<div class="box-ap"><b>No seu ciclo:</b> sua média é de <b>${m.val} dias</b>. A ovulação estimada fica por volta do <b>dia ${ov}</b>, e o período fértil, aproximadamente do <b>dia ${ov - 5} ao dia ${ov + 1}</b>.${m.max - m.min > 7 ? ' Seus ciclos variam bastante, então essa estimativa fica menos precisa: observar o muco e a temperatura ajuda.' : ''}</div>`;
+}
+const APRENDA = [
+  ['ciclo', '🌸', 'O ciclo em poucas palavras', 'O que é, quanto dura e o que é normal', () => `
+    <p>O ciclo menstrual é a preparação que o corpo faz, todo mês, para uma possível gravidez. Ele começa no <b>1º dia da menstruação</b> (o dia 1) e vai até o dia anterior à menstruação seguinte.</p>
+    ${iluRoda()}
+    <p>O famoso ciclo de 28 dias é só um exemplo. Cada mulher tem o seu ritmo, e ele pode mudar um pouco de um mês para o outro.</p>
+    <p><b>Exemplo:</b> se a menstruação desceu em 1º de março e a seguinte em 30 de março, o ciclo durou 29 dias.</p>
+    <h3>O que é considerado normal em adultas</h3>
+    <table class="tap"><tr><td>Duração do ciclo</td><td><b>24 a 38 dias</b></td></tr><tr><td>Dias de sangramento</td><td><b>até 8 dias</b></td></tr>
+    <tr><td>Diferença entre o ciclo mais curto e o mais longo</td><td><b>até 7 a 9 dias</b></td></tr></table>
+    ${media() ? `<div class="box-ap">Seu ciclo médio no app: <b>${media().val} dias</b> (variação de ${media().min} a ${media().max} dias).</div>` : ''}`],
+  ['fases', '🌙', 'As 4 fases do ciclo', 'Menstruação, fase folicular, ovulação e fase lútea', () => `
+    <p>O ciclo tem quatro momentos. A menstruação acontece no começo da fase folicular, e a ovulação separa as duas metades do ciclo.</p>
+    ${iluOvario()}
+    <div class="fase" style="border-color:${COR.menst}"><b>1. Menstruação</b> <span class="muted">· dias 1 a 5, em média</span>
+      <p>O revestimento do útero (endométrio), que tinha engrossado esperando uma gravidez, se desprende e sai como sangramento. Cólica, cansaço e inchaço são comuns.</p></div>
+    <div class="fase" style="border-color:${COR.fol}"><b>2. Fase folicular</b> <span class="muted">· do dia 1 até a ovulação</span>
+      <p>No ovário, os folículos (bolsinhas que guardam os óvulos) crescem e um deles amadurece. O estrogênio sobe e o endométrio volta a engrossar. Muitas mulheres sentem mais energia e disposição.</p>
+      <p>É a fase que mais varia de tamanho: é ela que faz um ciclo ter 26 ou 34 dias.</p></div>
+    <div class="fase" style="border-color:${COR.ov}"><b>3. Ovulação</b> <span class="muted">· cerca de 14 dias antes da próxima menstruação</span>
+      <p>O folículo maduro se rompe e libera o óvulo, que segue para a trompa. O muco fica transparente e elástico, e algumas mulheres sentem uma dorzinha de um lado da barriga.</p></div>
+    <div class="fase" style="border-color:${COR.lut}"><b>4. Fase lútea</b> <span class="muted">· da ovulação até a menstruação, em geral 12 a 14 dias</span>
+      <p>O folículo vazio vira o corpo lúteo e produz progesterona, que prepara o útero e sobe a temperatura basal. Sem gravidez, os hormônios caem e a menstruação desce. É quando costumam aparecer os sintomas da TPM.</p></div>
+    <h3>Exemplo com dois ciclos diferentes</h3>
+    <table class="tap"><tr><th>Fase</th><th>Ciclo de 28 dias</th><th>Ciclo de 32 dias</th></tr>
+    <tr><td>Menstruação</td><td>dias 1 a 5</td><td>dias 1 a 5</td></tr><tr><td>Fase folicular</td><td>dias 1 a 13</td><td>dias 1 a 17</td></tr>
+    <tr><td>Ovulação</td><td>~dia 14</td><td>~dia 18</td></tr><tr><td>Fase lútea</td><td>dias 15 a 28</td><td>dias 19 a 32</td></tr></table>
+    <p class="muted">Repare: a fase lútea tem tamanho parecido nos dois. O que muda é a fase folicular.</p>`],
+  ['hormonios', '✨', 'Os hormônios', 'Quem comanda cada fase', () => `
+    <p>Quatro hormônios conversam entre o cérebro e os ovários para fazer o ciclo acontecer.</p>
+    ${iluHormonios()}
+    <div class="fase" style="border-color:#E6A23C"><b>FSH</b><p>Vem do cérebro e estimula os folículos a crescerem no começo do ciclo.</p></div>
+    <div class="fase" style="border-color:#D4547A"><b>Estrogênio</b><p>Produzido pelo folículo em crescimento. Engrossa o endométrio e deixa o muco mais líquido. Chega ao pico pouco antes da ovulação.</p></div>
+    <div class="fase" style="border-color:#C9A227"><b>LH</b><p>Dá um pico rápido que dispara a ovulação cerca de 1 dia depois. É ele que os testes de ovulação de farmácia detectam.</p></div>
+    <div class="fase" style="border-color:#8B4F87"><b>Progesterona</b><p>Produzida pelo corpo lúteo depois da ovulação. Prepara o útero para receber uma gravidez, sobe a temperatura basal e deixa o muco mais espesso. Alguns remédios receitados para regular o ciclo são à base de progesterona.</p></div>
+    <p class="muted">O gráfico mostra o formato típico das curvas, não valores de exame.</p>`],
+  ['fertil', '💗', 'Ovulação e período fértil', 'Quando acontece e como estimar', () => `
+    <p>A ovulação acontece, em geral, cerca de <b>14 dias antes da próxima menstruação</b>, e não necessariamente no dia 14 do ciclo.</p>
+    <p>O óvulo sobrevive de 12 a 24 horas depois de liberado. Já os espermatozoides podem sobreviver até 5 dias no corpo da mulher. Por isso o <b>período fértil tem cerca de 6 dias</b>: os 5 dias antes da ovulação e o próprio dia. As maiores chances são no dia da ovulação e nos 2 dias anteriores.</p>
+    <h3>Exemplo: ciclo de 28 dias</h3>${iluFertil(28)}
+    <h3>Exemplo: ciclo de 32 dias</h3>${iluFertil(32)}
+    ${suaMedia()}
+    <h3>Sinais do corpo perto da ovulação</h3>
+    <ul><li>Muco transparente e elástico, tipo clara de ovo.</li><li>Teste de ovulação de farmácia positivo (detecta o LH).</li><li>Dorzinha leve de um lado da barriga, em algumas mulheres.</li><li>Depois da ovulação, a temperatura basal sobe e fica alta.</li></ul>
+    <div class="box-ap aviso-ap">A conta pelo calendário é só uma estimativa e <b>não serve como método para evitar gravidez</b>, principalmente em ciclos irregulares.</div>`],
+  ['lh', '🧪', 'Testes de ovulação (LH)', 'Quando começar e como ler', () => `
+    <p>O teste de ovulação detecta o <b>LH</b> na urina. O LH dá um pico rápido que dispara a ovulação. Com o teste positivo, a ovulação deve acontecer nas <b>próximas 24 a 48 horas</b>: são os dias de maior chance de engravidar.</p>
+    <h3>Quando começar</h3>
+    <p>Conte a partir do dia 1 da menstruação. O dia de início depende da duração do seu ciclo (tabela do manual do teste):</p>
+    <table class="tap"><tr><th>Ciclo</th><th>Começar no</th><th>Ciclo</th><th>Começar no</th></tr>
+    ${[[24, 7], [26, 9], [28, 11], [30, 13], [32, 15], [34, 17], [36, 19], [38, 21]].reduce((acc, v, i, arr) => i % 2 ? acc : acc + `<tr><td>${v[0]} dias</td><td>${v[1]}º dia</td><td>${arr[i + 1][0]} dias</td><td>${arr[i + 1][1]}º dia</td></tr>`, '')}</table>
+    <p class="muted">Ciclos de 21 a 24 dias: 6º ou 7º dia. O app calcula isso sozinho pela sua média e mostra o lembrete na tela inicial.</p>
+    ${(() => { const c = cicloDe(hoje()); if (!c) return ''; const j = janelaLH(c); return `<div class="box-ap"><b>No seu ciclo atual:</b> com ciclo de ${lhDuracao()} dias, teste de <b>${brc(j.ini)}</b> a <b>${brc(j.fim)}</b>.</div>`; })()}
+    <h3>Como fazer</h3>
+    <ul><li>Um teste por dia, durante 5 dias, sempre no mesmo horário.</li><li>Não use a primeira urina do dia e reduza os líquidos 2 horas antes.</li><li>Deixe a ponta absorvente na urina por 15 segundos, sem passar da marca MAX.</li><li>Leia o resultado em <b>3 minutos</b>. Depois de 10 minutos, o resultado não vale.</li></ul>
+    <h3>Como ler</h3>
+    <ul><li><b>Positivo:</b> duas linhas, e a linha T está <b>igual ou mais escura</b> que a linha C.</li><li><b>Negativo:</b> a linha T está mais clara que a C, ou não aparece.</li><li><b>Inválido:</b> a linha C não aparece. Repita com outro teste.</li></ul>
+    <p>No app, você pode fotografar o teste: passe o dedo sobre a janelinha das linhas e o app compara a intensidade de T e C para sugerir o resultado. Confira sempre com seus olhos.</p>
+    <div class="box-ap aviso-ap">O teste <b>não é método contraceptivo</b>. Remédios que contêm hCG ou LH (usados em alguns tratamentos de fertilidade) podem alterar o resultado.</div>`],
+  ['muco', '💧', 'Muco cervical', 'Como ele muda ao longo do ciclo', () => `
+    <p>O muco cervical é a secreção produzida pelo colo do útero. Ele muda com os hormônios e é um dos melhores sinais de que a ovulação está chegando.</p>
+    ${iluMuco()}
+    <h3>O caminho mais comum</h3>
+    <p>Depois da menstruação: <b>seco</b> → <b>pegajoso</b> → <b>cremoso</b> → <b>aquoso</b> → <b>clara de ovo</b> (perto da ovulação). Depois da ovulação, a progesterona deixa o muco espesso ou seco de novo até a próxima menstruação.</p>
+    <h3>Como observar</h3>
+    <ul><li>Repare no papel higiênico ou na calcinha ao longo do dia.</li><li>Veja a cor, a textura e se ele estica entre os dedos.</li><li>No app, anote o tipo <b>mais fértil</b> que apareceu no dia.</li></ul>
+    <p class="muted">Infecções, relações sexuais, lubrificantes e alguns remédios podem mudar o muco. Corrimento com cheiro forte, coceira ou ardor merece consulta.</p>`],
+  ['temp', '🌡️', 'Temperatura basal', 'Por que sobe depois da ovulação', () => `
+    <p>A temperatura basal é a temperatura do corpo em repouso total. Depois da ovulação, a progesterona faz ela subir cerca de <b>0,3 a 0,5 °C</b> e ficar alta até a próxima menstruação.</p>
+    ${iluTemperatura()}
+    <p>Por isso o gráfico costuma ter dois "andares": mais baixo antes da ovulação e mais alto depois.</p>
+    <p>A subida aparece só <b>depois</b> da ovulação: ela confirma que a ovulação aconteceu, mas não avisa antes. Observar alguns ciclos ajuda a conhecer o seu padrão.</p>
+    <p>Se a temperatura continuar alta por 18 dias ou mais depois da subida, pode ser sinal de gravidez. Nesse caso, vale fazer um teste.</p>
+    <h3>Como medir</h3>
+    <ul><li>Logo ao acordar, antes de levantar, falar ou beber água.</li><li>De preferência sempre no mesmo horário.</li><li>Com termômetro digital, de preferência um próprio para temperatura basal (com duas casas decimais).</li>
+    <li>Febre, álcool, noite mal dormida e remédios à base de progesterona podem alterar o valor. Anote isso nas observações do dia.</li></ul>`],
+  ['medica', '🩺', 'Quando conversar com a médica', 'Sinais que merecem atenção', () => `
+    <p>Cada corpo é de um jeito, mas alguns sinais merecem uma consulta. Leve o relatório do app: ele ajuda muito a médica.</p>
+    <ul class="lista-ap">
+      <li>Ciclos com frequência <b>menores que 24</b> ou <b>maiores que 38 dias</b>.</li>
+      <li>Menstruação que dura <b>mais de 8 dias</b>.</li>
+      <li>Diferença grande entre os ciclos (mais de 7 a 9 dias entre o mais curto e o mais longo).</li>
+      <li>Precisar trocar o absorvente em <b>3 horas ou menos</b>, ou sair coágulo maior que 2,5 cm.</li>
+      <li>Sangramento entre as menstruações ou depois da relação sexual.</li>
+      <li>Cólica tão forte que atrapalha a rotina.</li>
+      <li>Ficar <b>3 meses sem menstruar</b> sem estar grávida.</li>
+      <li>Qualquer sangramento <b>depois da menopausa</b>.</li>
+      <li>Tentando engravidar há <b>12 meses</b> sem conseguir, ou há <b>6 meses</b> a partir dos 35 anos.</li>
+    </ul>
+    <div class="box-ap aviso-ap">Dor muito forte, sangramento intenso com tontura ou desmaio, ou febre alta: procure atendimento na hora.</div>`],
+  ['vida', '🌿', 'As fases da vida', 'Da primeira menstruação à menopausa', () => `
+    <p>O ciclo muda ao longo da vida. Estas são as grandes fases:</p>
+    ${iluVida()}
+    <div class="fase" style="border-color:#FBD3DE"><b>Puberdade</b><p>A primeira menstruação costuma vir entre os 10 e os 15 anos. Nos primeiros anos, é comum o ciclo ser irregular.</p></div>
+    <div class="fase" style="border-color:#F7A8BB"><b>Idade fértil</b><p>Os ciclos tendem a ficar mais regulares. Estresse, mudanças de peso, amamentação e alguns remédios podem alterar o ciclo.</p></div>
+    <div class="fase" style="border-color:${COR.menst}"><b>Gestação</b><p>A menstruação para durante a gravidez. Depois do parto, a amamentação pode atrasar a volta dos ciclos.</p></div>
+    <div class="fase" style="border-color:#C9A8D4"><b>Perimenopausa</b><p>É a transição para a menopausa: os hormônios oscilam, os ciclos ficam irregulares e podem surgir fogachos. No Brasil, começa em média por volta dos 46 anos e pode durar alguns anos.</p></div>
+    <div class="fase" style="border-color:#8B4F87"><b>Menopausa</b><p>É a última menstruação, confirmada depois de <b>12 meses seguidos sem menstruar</b>. No Brasil, acontece em média por volta dos 48 anos. Antes dos 40 anos é considerada precoce e deve ser investigada.</p></div>
+    <div class="fase" style="border-color:#E5D8EC"><b>Pós-menopausa</b><p>A vida depois da menopausa. É um bom momento para cuidar dos ossos, do coração e manter os exames em dia.</p></div>`],
+  ['meno', '🔥', 'Perimenopausa e menopausa', 'O que muda e o que é comum sentir', () => `
+    <p>Na perimenopausa, os ovários vão diminuindo a produção de hormônios de forma irregular, com altos e baixos. Por isso os sintomas podem ir e voltar.</p>
+    <h3>O que é comum sentir</h3>
+    <ul><li>Ciclos irregulares: mais curtos, mais longos ou "pulados".</li><li>Fogachos (ondas de calor) e suor noturno.</li><li>Sono pior, irritabilidade, ansiedade ou desânimo.</li><li>Dificuldade de concentração e memória ("névoa mental").</li><li>Secura vaginal e mudança no desejo sexual.</li><li>Dores nas articulações.</li></ul>
+    <p>Os fogachos duram, em média, cerca de 7 anos, mas isso varia muito de uma mulher para outra.</p>
+    <div class="box-ap"><b>Importante:</b> ainda é possível engravidar na perimenopausa. Converse com a médica sobre contracepção até a menopausa ser confirmada.</div>
+    <h3>Como o app ajuda</h3>
+    <ul><li>No modo <b>Menopausa</b>, use o botão "Registrar fogacho agora" e anote o sono e os gatilhos do dia.</li><li>Responda o <b>questionário mensal (MRS)</b> para ver a evolução dos sintomas.</li><li>Leve o relatório para a consulta: existem tratamentos, e a decisão é sua com a médica.</li></ul>`],
+  ['gest', '🤰', 'Como se contam as semanas da gestação', 'DUM, trimestres e data provável do parto', () => `
+    <p>A gestação é contada em semanas a partir do <b>1º dia da última menstruação</b> (a DUM), e não do dia da concepção. Por isso, quando a gravidez é descoberta, a mulher costuma já estar com 4 ou 5 semanas.</p>
+    <table class="tap"><tr><th>Trimestre</th><th>Semanas</th></tr><tr><td>1º trimestre</td><td>até 13 semanas e 6 dias</td></tr><tr><td>2º trimestre</td><td>14 a 27 semanas</td></tr><tr><td>3º trimestre</td><td>28 semanas em diante</td></tr></table>
+    <p>A <b>data provável do parto</b> é a DUM mais 280 dias (40 semanas). Poucos bebês nascem exatamente nesse dia. O ultrassom do início da gestação pode ajustar essa conta, e o app permite fazer essa correção.</p>
+    <div class="box-ap aviso-ap">Na gestação, procure atendimento se houver sangramento, perda de líquido, febre, contrações antes de 37 semanas, bebê mexendo menos, ou dor de cabeça forte com visão embaçada.</div>`]
+];
+function renderAprenda(id) {
+  const el = document.getElementById('v-apr');
+  const t = APRENDA.find(x => x[0] === id);
+  if (!t) {
+    el.innerHTML = `<div class="card"><h2 style="font-size:19px">📚 Aprenda sobre o seu corpo</h2><div class="muted">Explicações simples sobre o ciclo e as fases da vida da mulher.</div></div>
+      <div class="card" style="padding:6px 16px">${APRENDA.map(([k, ic, ti, sub]) => `<div class="apr-it" onclick="ir('apr',{t:'${k}'})"><span class="apr-ic">${ic}</span><div style="flex:1"><b>${ti}</b><div class="muted">${sub}</div></div><span class="apr-seta">›</span></div>`).join('')}</div>
+      <div class="muted" style="font-size:12px;padding:0 4px 12px">Conteúdo educativo, baseado em referências como FIGO, Manual MSD, Febrasgo e Mayo Clinic. Não substitui a consulta com a sua médica.</div>`;
+    return;
+  }
+  const i = APRENDA.indexOf(t), prox = APRENDA[i + 1];
+  el.innerHTML = `<button class="btn ghost sm" style="margin-bottom:10px" onclick="ir('apr')">‹ Todos os temas</button>
+    <div class="card apr"><h2 style="font-size:20px;margin-bottom:12px">${t[1]} ${t[2]}</h2>${t[4]()}</div>
+    ${prox ? `<div class="card linkcard" style="cursor:pointer" onclick="ir('apr',{t:'${prox[0]}'})"><div class="ic" style="font-size:24px">${prox[1]}</div><div style="flex:1"><span class="muted">Próximo tema</span><b>${prox[2]}</b></div><span class="apr-seta">›</span></div>` : ''}`;
+}
+const aprCard = () => `<div class="card linkcard" style="cursor:pointer" onclick="ir('apr')"><div class="ic" style="font-size:24px">📚</div><div style="flex:1"><b>Aprenda sobre o seu corpo</b><span class="muted">${fase() === 'gest' ? 'Semanas da gestação, sinais de alerta e mais' : fase() === 'meno' ? 'Perimenopausa, menopausa e fases da vida' : 'Fases do ciclo, ovulação, muco e temperatura'}</span></div><span class="apr-seta">›</span></div>`;
+
+/* ================== TESTE DE OVULAÇÃO (LH) ================== */
+function canvasBlob(cv) {   // síncrono: mais confiável que toBlob em alguns navegadores
+  try {
+    const url = cv.toDataURL('image/jpeg', 0.85), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/jpeg' });
+  } catch (e) { return null; }
+}
+// tabela "Quando iniciar o teste" do manual do teste (duração do ciclo → dia de início)
+const LH_INICIO = { 21: 6, 22: 6, 23: 7, 24: 7, 25: 8, 26: 9, 27: 10, 28: 11, 29: 12, 30: 13, 31: 14, 32: 15, 33: 16, 34: 17, 35: 18, 36: 19, 37: 20, 38: 21 };
+const lhDuracao = () => S.cfg.lhCiclo || media()?.val || 28;
+const lhInicioDia = L => L < 21 ? 6 : L > 38 ? L - 17 : LH_INICIO[L];
+function janelaLH(c) {
+  const ini = addD(c.start, lhInicioDia(lhDuracao()) - 1);
+  return { ini, fim: addD(ini, (S.cfg.lhDias || 5) - 1) };
+}
+const lhDoDia = d => S.days[d]?.lh || [];
+function lhPositivoNoCiclo(c) {
+  for (const d of diasDoCiclo(c)) { const t = lhDoDia(d).find(x => x.res === 'Positivo'); if (t) return { d, t }; }
+  return null;
+}
+function lhCard(c) {
+  if (S.cfg.lhAtivo === false || !c) return '';
+  const t = hoje(), j = janelaLH(c), pos = lhPositivoNoCiclo(c), hojeT = lhDoDia(t);
+  if (!pos && (t < addD(j.ini, -3) || t > addD(j.fim, 1)) && !hojeT.length) return '';
+  let corpo;
+  if (pos) {
+    corpo = `<b>LH positivo em ${brc(pos.d)}${pos.t.h ? ' às ' + pos.t.h : ''}</b><span class="muted">Ovulação provável em 24 a 48 horas (${brc(addD(pos.d, 1))} a ${brc(addD(pos.d, 2))})</span>`;
+  } else if (t < j.ini) {
+    const f = diff(t, j.ini);
+    corpo = `<b>Começar ${f === 1 ? 'amanhã' : 'em ' + f + ' dias'}: ${brc(j.ini)}</b><span class="muted">${pl(S.cfg.lhDias || 5, 'teste', 'testes')}, um por dia, sempre no mesmo horário (até ${brc(j.fim)})</span>`;
+  } else if (t <= j.fim) {
+    corpo = `<b>Teste ${diff(j.ini, t) + 1} de ${S.cfg.lhDias || 5} hoje</b><span class="muted">${hojeT.length ? 'Hoje: ' + hojeT.map(x => x.res.toLowerCase() + (x.h ? ' ' + x.h : '')).join(', ') : 'Evite a primeira urina do dia e reduza líquidos 2 h antes'}</span>`;
+  } else corpo = `<b>Nenhum positivo registrado</b><span class="muted">Os testes deste ciclo terminaram em ${brc(j.fim)}</span>`;
+  return `<div class="card"><div class="linkcard"><div class="ic" style="background:#FFF1DC;font-size:22px">🧪</div><div style="flex:1"><b style="color:#B9772A;font-size:13px">Teste de ovulação (LH)</b>${corpo}</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" style="flex:1" onclick="ir('lh')">${hojeT.length ? 'Registrar outro teste' : 'Registrar teste'}</button><button class="btn sec sm" onclick="ir('hist',{modo:'lh'})">Ver testes</button></div></div>`;
+}
+
+/* análise da foto: compara a intensidade da linha T com a da linha C */
+function analisarFaixa(px, W, H, r, cFirst) {
+  const x0 = Math.round(r[0]), y0 = Math.round(r[1]), w = Math.round(r[2]), h = Math.round(r[3]);
+  const horiz = w >= h, L = horiz ? w : h, larg = horiz ? h : w;
+  const a = Math.floor(larg * 0.2), b = Math.max(a + 1, Math.ceil(larg * 0.8));
+  const prof = new Float32Array(L);
+  for (let i = 0; i < L; i++) {
+    let soma = 0, n = 0;
+    for (let j = a; j < b; j++) {
+      const x = horiz ? x0 + i : x0 + j, y = horiz ? y0 + j : y0 + i;
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const k = (y * W + x) * 4, R = px[k], G = px[k + 1], B = px[k + 2];
+      soma += Math.max(0, (R + B) / 2 - G); n++;
+    }
+    prof[i] = n ? soma / n : 0;
+  }
+  const win = Math.max(1, Math.round(L * 0.012)), sm = new Float32Array(L);
+  for (let i = 0; i < L; i++) { let s = 0, n = 0; for (let k = i - win; k <= i + win; k++) if (k >= 0 && k < L) { s += prof[k]; n++; } sm[i] = s / n; }
+  const ord = Array.from(sm).sort((p, q) => p - q), base = ord[Math.floor(L * 0.3)];
+  const sig = Array.from(sm, v => Math.max(0, v - base)), max = Math.max(...sig);
+  const MIN = 5;
+  let picos = [];
+  for (let i = 1; i < L - 1; i++) if (sig[i] >= sig[i - 1] && sig[i] > sig[i + 1] && sig[i] >= Math.max(MIN, max * 0.18)) picos.push({ i, v: sig[i] });
+  picos.sort((p, q) => q.v - p.v);
+  const esc_ = [];
+  picos.forEach(p => { if (esc_.length < 2 && esc_.every(q => Math.abs(q.i - p.i) > L * 0.08)) esc_.push(p); });
+  const out = { sig, L, picos: esc_ };
+  if (!esc_.length || max < MIN) return { ...out, res: 'Inválido', motivo: 'Nenhuma linha foi encontrada na área marcada.' };
+  if (esc_.length === 1) {
+    const p = esc_[0], ladoC = cFirst ? p.i < L / 2 : p.i >= L / 2;
+    return ladoC ? { ...out, res: 'Negativo', ratio: 0, C: p, motivo: 'Só a linha de controle (C) apareceu.' }
+      : { ...out, res: 'Inválido', T: p, motivo: 'Só apareceu uma linha, do lado do T. Se o C estiver do outro lado, toque em "Inverter C/T".' };
+  }
+  const [p1, p2] = esc_.sort((p, q) => p.i - q.i), C = cFirst ? p1 : p2, T = cFirst ? p2 : p1, ratio = T.v / C.v;
+  if (ratio >= 0.9) return { ...out, res: 'Positivo', ratio, C, T, motivo: 'A linha T está igual ou mais escura que a C.' };
+  return { ...out, res: 'Negativo', ratio, C, T, motivo: ratio >= 0.6 ? 'A linha T está quase tão escura quanto a C: o pico pode estar chegando. Continue testando.' : 'A linha T está mais clara que a C.' };
+}
+function perfilSVG(an, cFirst) {
+  const W = 340, H = 90, n = an.L, max = Math.max(1, ...an.sig);
+  const X = i => 10 + i / (n - 1) * (W - 20), Y = v => H - 18 - v / max * (H - 32);
+  let p = ''; for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 200))) p += (p ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(an.sig[i]).toFixed(1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif" font-size="11"><path d="${p}" fill="none" stroke="#D4547A" stroke-width="2"/>
+    <line x1="10" x2="${W - 10}" y1="${H - 18}" y2="${H - 18}" stroke="#E3C6D0"/>
+    <text x="10" y="${H - 4}" fill="#8A6F7A">${cFirst ? 'lado C' : 'lado T'}</text><text x="${W - 10}" y="${H - 4}" text-anchor="end" fill="#8A6F7A">${cFirst ? 'lado T' : 'lado C'}</text>`;
+  [['C', an.C], ['T', an.T]].forEach(([l, pk]) => { if (pk) s += `<circle cx="${X(pk.i)}" cy="${Y(pk.v)}" r="4" fill="#8B2E4F"/><text x="${X(pk.i)}" y="${Y(pk.v) - 7}" text-anchor="middle" fill="#8B2E4F" font-weight="700">${l}</text>`; });
+  return s + '</svg>';
+}
+
+/* formulário do teste */
+let LHS = {};
+function abrirLH(opt = {}) {
+  const data = opt.data || hoje();
+  const t = opt.id ? lhDoDia(data).find(x => x.id === opt.id) : null;
+  LHS = { data0: t ? data : null, id: t?.id || null, res: t?.res || '', sel: t?.sel || null, cFirst: t?.cFirst ?? true, foto: t?.foto || null, novaFoto: false, ratio: t?.ratio ?? null, an: null };
+  const c = cicloDe(data);
+  document.getElementById('v-lh').innerHTML = `<div class="card">
+    <h2>🧪 ${t ? 'Editar teste' : 'Novo teste'} de ovulação (LH)</h2>
+    <div class="two"><div><label class="f" style="margin-top:4px">Data</label><input type="date" id="lhData" value="${data}" onchange="lhInfo()"></div>
+      <div><label class="f" style="margin-top:4px">Horário da coleta</label><input type="time" id="lhHora" value="${t?.h || (opt.id ? '' : agoraHM())}"></div></div>
+    <div class="muted" id="lhInfo" style="margin-top:6px"></div>
+    <label class="f">Foto do teste</label>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px">Fotografe de perto, com boa luz e sem flash, de preferência sobre um fundo branco. Leia o resultado em 3 minutos (nunca depois de 10).</div>
+    <button class="btn sec full" onclick="document.getElementById('lhFotoIn').click()">📷 ${t?.foto ? 'Trocar a foto' : 'Tirar ou escolher a foto'}</button>
+    <input type="file" id="lhFotoIn" accept="image/*" capture="environment" class="hide" onchange="lhCarregar(this.files[0]);this.value=''">
+    <div id="lhArea" class="hide" style="margin-top:12px">
+      <div class="muted" style="font-size:13px;margin-bottom:6px"><b>Passe o dedo sobre a janelinha de resultado</b>, cobrindo as duas linhas (C e T), para o app analisar.</div>
+      <div class="lhbox" id="lhBox"><canvas id="lhCanvas"></canvas><div id="lhSel" class="lhsel hide"></div></div>
+      <div id="lhRes" style="margin-top:10px"></div>
+    </div>
+    <label class="f">Resultado</label>
+    <div class="chips" id="lhChips"></div>
+    <div class="muted" style="font-size:12.5px;margin-top:6px"><b>Positivo:</b> linha T igual ou mais escura que a C. <b>Negativo:</b> T mais clara ou ausente. <b>Inválido:</b> sem linha C.</div>
+    <label class="f">Observações</label><textarea id="lhNota" placeholder="ex.: coleta depois do almoço">${esc(t?.nota || '')}</textarea>
+    <div class="card" style="background:#FFF8EE;border-color:#F5DDB5;margin:14px 0 0"><div class="row between"><div><b style="color:#B9772A">⏱️ Cronômetro</b><div class="muted" id="lhTimer">Leia em 3 minutos, nunca depois de 10.</div></div>
+      <button class="btn sm" style="background:#E6A23C" onclick="lhCronometro()">Iniciar 3 min</button></div></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" style="flex:1" onclick="salvarLH()">Salvar</button>
+      ${t ? '<button class="btn danger" onclick="excluirLH()">Excluir</button>' : ''}
+      <button class="btn ghost" onclick="ir(voltar)">Cancelar</button>
+    </div></div>`;
+  lhInfo(); lhChips();
+  if (LHS.foto) fotosTodas().then(fs => { const f = fs.find(x => x.id === LHS.foto); if (f) lhCarregar(f.blob, true); });
+}
+function lhInfo() {
+  const d = document.getElementById('lhData').value; if (!d) return;
+  const c = cicloDe(d); let t = sem(d) + ', ' + br(d);
+  if (c) { t += ` · dia ${diff(c.start, d) + 1} do ciclo`; const j = janelaLH(c); if (d >= j.ini && d <= j.fim) t += ` · teste ${diff(j.ini, d) + 1} de ${S.cfg.lhDias || 5}`; }
+  document.getElementById('lhInfo').textContent = t;
+}
+function lhChips() {
+  document.getElementById('lhChips').innerHTML = ['Positivo', 'Negativo', 'Inválido'].map(o =>
+    `<button type="button" class="chip ${LHS.res === o ? 'on' : ''}" onclick="LHS.res=LHS.res==='${o}'?'':'${o}';lhChips()">${o}</button>`).join('');
+}
+async function lhCarregar(file, existente) {
+  if (!file) return;
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch (e) { alert('Não foi possível abrir a foto.'); return; }
+  const m = 1400, k = Math.min(1, m / Math.max(bmp.width, bmp.height));
+  const cv = document.getElementById('lhCanvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  document.getElementById('lhArea').classList.remove('hide');
+  if (!existente) { LHS.novaFoto = true; LHS.sel = null; LHS.an = null; document.getElementById('lhRes').innerHTML = ''; }
+  lhLigarSelecao(); lhDesenharSel();
+  if (LHS.sel) lhAnalisar(false);
+}
+function lhLigarSelecao() {
+  const cv = document.getElementById('lhCanvas'); let ini = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); ini = pos(e); };
+  cv.onpointermove = e => { if (!ini) return; const p = pos(e); LHS.sel = [Math.min(ini[0], p[0]), Math.min(ini[1], p[1]), Math.abs(p[0] - ini[0]), Math.abs(p[1] - ini[1])]; lhDesenharSel(); };
+  cv.onpointerup = () => { ini = null; if (LHS.sel && LHS.sel[2] > 8 && LHS.sel[3] > 8) lhAnalisar(true); };
+}
+function lhDesenharSel() {
+  const cv = document.getElementById('lhCanvas'), el = document.getElementById('lhSel');
+  if (!LHS.sel) { el.classList.add('hide'); return; }
+  const pw = v => (v / cv.width * 100) + '%', ph = v => (v / cv.height * 100) + '%';
+  Object.assign(el.style, { left: pw(LHS.sel[0]), top: ph(LHS.sel[1]), width: pw(LHS.sel[2]), height: ph(LHS.sel[3]) });
+  el.classList.remove('hide');
+}
+function lhAnalisar(aplicar) {
+  const cv = document.getElementById('lhCanvas');
+  const px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+  const an = analisarFaixa(px, cv.width, cv.height, LHS.sel, LHS.cFirst);
+  LHS.an = an; LHS.ratio = an.ratio ?? null;
+  if (aplicar) { LHS.res = an.res; lhChips(); }
+  const cor = { Positivo: '#2f7d4f', Negativo: '#8B2E4F', Inválido: '#a33' }[an.res];
+  document.getElementById('lhRes').innerHTML = `<div class="box-ap" style="margin:0">
+    <div class="row between"><b style="color:${cor};font-size:16px">Leitura do app: ${an.res}</b>${an.ratio != null && an.T ? `<span class="pill">T/C ${num(an.ratio * 100, 0)}%</span>` : ''}</div>
+    <div style="margin-top:4px">${an.motivo}</div>
+    <div style="margin-top:6px">${perfilSVG(an, LHS.cFirst)}</div>
+    <div class="row" style="margin-top:6px"><button class="btn ghost sm" onclick="LHS.cFirst=!LHS.cFirst;lhAnalisar(true)">Inverter C/T</button>
+    <span class="muted" style="font-size:12px;flex:1">É uma sugestão: confira com seus olhos. Vale o resultado marcado abaixo.</span></div></div>`;
+}
+let lhTimerId = null;
+function lhCronometro() {
+  clearInterval(lhTimerId); const t0 = Date.now(); let avisou = false;
+  const tick = () => {
+    const s = Math.floor((Date.now() - t0) / 1000), el = document.getElementById('lhTimer');
+    if (s >= 180 && !avisou) { avisou = true; try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} toast('⏱️ 3 minutos: pode ler o teste!'); }
+    if (el) el.innerHTML = s < 180 ? `Aguarde: <b>${Math.floor((180 - s) / 60)}:${pad((180 - s) % 60)}</b>` : s < 600 ? `<b style="color:#2f7d4f">Pode ler agora</b> · ${Math.floor((600 - s) / 60)}:${pad((600 - s) % 60)} até o limite de 10 min` : '<b style="color:#a33">Passou de 10 minutos: o resultado não vale mais.</b>';
+    if (s >= 600) clearInterval(lhTimerId);
+  };
+  tick(); lhTimerId = setInterval(tick, 1000);
+}
+async function salvarLH() {
+  const data = document.getElementById('lhData').value, h = document.getElementById('lhHora').value;
+  if (!data) { alert('Escolha a data.'); return; }
+  if (!LHS.res) { alert('Marque o resultado (Positivo, Negativo ou Inválido).'); return; }
+  let foto = LHS.foto;
+  if (LHS.novaFoto) {
+    const cv = document.getElementById('lhCanvas');
+    const blob = canvasBlob(cv);
+    if (foto) { try { await fotoOp('del', foto); } catch (e) {} }
+    foto = uid();
+    try { await fotoOp('put', { id: foto, tipo: 'lh', data, blob }); } catch (e) { alert('Não foi possível salvar a foto, mas o resultado será salvo.'); foto = null; }
+  }
+  const reg = { id: LHS.id || uid(), h, res: LHS.res, nota: document.getElementById('lhNota').value.trim() };
+  if (foto) reg.foto = foto;
+  if (LHS.sel) { reg.sel = LHS.sel.map(v => Math.round(v)); reg.cFirst = LHS.cFirst; }
+  if (LHS.ratio != null) reg.ratio = Math.round(LHS.ratio * 100) / 100;
+  if (LHS.data0) { const r0 = S.days[LHS.data0]; if (r0) { r0.lh = (r0.lh || []).filter(x => x.id !== reg.id); limpar(LHS.data0); } }
+  const r = S.days[data] || (S.days[data] = {});
+  r.lh = [...(r.lh || []).filter(x => x.id !== reg.id), reg].sort((a, b) => (a.h || '').localeCompare(b.h || ''));
+  save(); clearInterval(lhTimerId);
+  toast(reg.res === 'Positivo' ? 'LH positivo registrado 💗' : 'Teste salvo ✓');
+  ir(voltar === 'lh' ? 'hoje' : voltar);
+}
+async function excluirLH() {
+  if (!confirm('Excluir este teste?')) return;
+  const r = S.days[LHS.data0]; if (r) { r.lh = (r.lh || []).filter(x => x.id !== LHS.id); limpar(LHS.data0); }
+  if (LHS.foto) { try { await fotoOp('del', LHS.foto); } catch (e) {} }
+  save(); toast('Teste excluído'); ir(voltar === 'lh' ? 'hoje' : voltar);
+}
+function htmlLH() {
+  const itens = [];
+  Object.keys(S.days).forEach(d => lhDoDia(d).forEach(t => itens.push({ d, t })));
+  itens.sort((a, b) => (b.d + (b.t.h || '')).localeCompare(a.d + (a.t.h || '')));
+  const c = cicloDe(hoje()), j = c && janelaLH(c);
+  let h = `<div class="card"><div class="row between"><h2 style="margin:0">🧪 Testes de ovulação</h2><button class="btn sec sm" onclick="ir('lh')">+ Novo teste</button></div>
+    ${j ? `<div class="muted" style="margin-top:6px">Neste ciclo: testar de ${brc(j.ini)} a ${brc(j.fim)} (ciclo de ${lhDuracao()} dias${S.cfg.lhCiclo ? '' : ', pela sua média'}).</div>` : ''}`;
+  if (!itens.length) h += `<div class="muted" style="margin-top:10px">Nenhum teste registrado ainda.</div>`;
+  let cicloAtual = '';
+  itens.forEach(({ d, t }) => {
+    const cc = cicloDe(d), k = cc ? cc.start : '';
+    if (k !== cicloAtual) { cicloAtual = k; h += `<h3 style="font:600 14px var(--hd);color:var(--wine);margin:14px 0 2px">${cc ? 'Ciclo de ' + br(cc.start) : 'Sem ciclo'}</h3>`; }
+    const cor = t.res === 'Positivo' ? 'pos' : t.res === 'Inválido' ? 'inv' : '';
+    h += `<div class="lhit" onclick="ir('lh',{data:'${d}',id:'${t.id}'})">
+      ${t.foto ? `<img data-foto="${t.foto}" alt="">` : '<div class="semfoto">🧪</div>'}
+      <div style="flex:1"><b>${sem(d)}, ${brc(d)}${t.h ? ' · ' + t.h : ''}</b><div class="muted">${cc ? 'dia ' + (diff(cc.start, d) + 1) + ' do ciclo' : ''}${t.ratio != null ? ' · T/C ' + num(t.ratio * 100, 0) + '%' : ''}</div>${t.nota ? `<div class="muted">${esc(t.nota)}</div>` : ''}</div>
+      <span class="lhres ${cor}">${t.res}</span></div>`;
+  });
+  setTimeout(lhMiniaturas, 0);
+  return h + '</div>';
+}
+async function lhMiniaturas() {
+  const imgs = document.querySelectorAll('img[data-foto]'); if (!imgs.length) return;
+  let fs = []; try { fs = await fotosTodas(); } catch (e) { return; }
+  const mapa = {}; fs.forEach(f => mapa[f.id] = f.blob);
+  imgs.forEach(im => { const b = mapa[im.dataset.foto]; if (b) { const u = URL.createObjectURL(b); _urls.push(u); im.src = u; } });
+}
+function lhMaisCard() {
+  const m = media();
+  return `<h2>🧪 Teste de ovulação (LH)</h2>
+    <label class="check" style="margin-top:0"><input type="checkbox" ${S.cfg.lhAtivo === false ? '' : 'checked'} onchange="S.cfg.lhAtivo=this.checked;save()"> Mostrar lembrete dos testes na tela inicial</label>
+    <div class="two"><div><label class="f">Duração do ciclo para o cálculo</label><select onchange="S.cfg.lhCiclo=+this.value;save();renderMais()">
+      <option value="0" ${!S.cfg.lhCiclo ? 'selected' : ''}>Automática${m ? ' (' + m.val + ' dias)' : ''}</option>
+      ${Array.from({ length: 18 }, (_, i) => i + 21).map(v => `<option value="${v}" ${S.cfg.lhCiclo === v ? 'selected' : ''}>${v} dias</option>`).join('')}</select></div>
+      <div><label class="f">Testes por ciclo</label><input type="number" min="1" max="15" value="${S.cfg.lhDias || 5}" onchange="S.cfg.lhDias=Math.max(1,+this.value||5);save()"></div></div>
+    <div class="muted" style="margin-top:8px">Com ciclo de ${lhDuracao()} dias, comece no <b>${lhInicioDia(lhDuracao())}º dia</b> do ciclo (tabela do manual do teste).</div>`;
 }
 
 /* ================== INÍCIO ================== */
